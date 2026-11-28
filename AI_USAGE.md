@@ -17,6 +17,7 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 ## rolloj
 - City life groundwork: agents, stimuli and reactions, incident director, placeholder test scene (Claude Code)
 - 26 city incidents: ideas suggested by Claude on request and chosen by rolloj; scripts, data, figures and poses (Claude Code)
+- Main game scene (`scenes/game/`): connects city, player, city life, headlines and Photon; crowd sync, photo taking and sharing, placeholder UI (Claude Code)
 
 ## `<dev 4>`
 

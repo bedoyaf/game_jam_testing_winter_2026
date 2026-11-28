@@ -21,6 +21,15 @@ const _SLOTS: Dictionary[StringName, Slot] = {
 	&"kebab": Slot.HAND, &"sandwich": Slot.HAND, &"phone": Slot.HAND, &"handbag": Slot.HAND,
 	&"flat_sign": Slot.HAND, &"money": Slot.HAND, &"camera": Slot.HAND, &"baton": Slot.HAND,
 }
+## Every kind. The position in this list is what goes over the network.
+const KINDS: Array[StringName] = [
+	&"huge_ass", &"underpants", &"censor", &"pants_pile", &"globe", &"police_cap", &"veil",
+	&"dress", &"trenchcoat", &"tears", &"vomit_stream", &"bow_tie", &"collar", &"hearts",
+	&"granny", &"kebab", &"sandwich", &"phone", &"handbag", &"flat_sign", &"money", &"camera",
+	&"baton", &"pee_stream", &"gas_cloud", &"raccoon_driver", &"sewage_tank", &"porta_potty",
+	&"coffin", &"shaker", &"dinner_table", &"soapbox", &"poop", &"poop_lake", &"puke_puddle",
+	&"pee_puddle", &"blue_puddle", &"gull_splat", &"sewage", &"dropped_sandwich",
+]
 const _SEE_THROUGH: Array[StringName] = [&"gas_cloud"]
 
 static var _cache: Dictionary[StringName, Mesh] = {}

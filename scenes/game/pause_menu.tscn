@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/game/pause_menu.gd" id="1_aj248"]
+
+[node name="PauseMenu" type="Control" unique_id=1218217318]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_aj248")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1241712195]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1113169376]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=919903238]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1331791880]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/Margin/Box" unique_id=1484118380]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="FullscreenButton" type="Button" parent="Center/Panel/Margin/Box" unique_id=1546902132]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fullscreen on/off"
+
+[node name="VolumeLabel" type="Label" parent="Center/Panel/Margin/Box" unique_id=191462933]
+layout_mode = 2
+text = "Volume"
+
+[node name="Volume" type="HSlider" parent="Center/Panel/Margin/Box" unique_id=829229990]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="PauseLeaveButton" type="Button" parent="Center/Panel/Margin/Box" unique_id=1184162821]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave game"

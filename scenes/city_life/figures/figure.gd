@@ -6,6 +6,14 @@ const VISIBLE_RANGE: float = 110.0
 ## Beyond this distance poses update only every few frames.
 const DETAIL_RANGE: float = 45.0
 const HIDDEN: StringName = &"hidden"
+## Every pose. The position in this list is what goes over the network.
+const POSES: Array[StringName] = [
+	&"idle", &"walk", &"run", &"fly", &"downed", &"launched", &"flail", &"clench", &"squat",
+	&"puke", &"knock", &"cower", &"shock", &"flex", &"twerk", &"tpose", &"point", &"kick", &"pee",
+	&"selfie", &"kneel", &"cry", &"punch", &"cheer", &"laugh", &"preach", &"sit", &"spin",
+	&"dance", &"push", &"stare", &"hump", &"scream", &"peck", &"bounce", &"swerve", &"shake",
+	&"shake_no", &"tipped", &"hidden",
+]
 
 var action: StringName = &"idle"
 

@@ -22,11 +22,12 @@ Event spot tags: `plaza` (the eight dead ends), `road`, `park`, `wall`.
 Instance `city_life.tscn` at the city's origin, set `catalog` to `content/city_catalog.tres`, and call `start(CityMapLayout.build(), seed)`.
 
 ## Multiplayer
-- Only the simulating side should call `start()`. Set `simulating = false` elsewhere.
-- `agent_spawned` / `agent_removed` report agents, each with a stable `agent_id`. `stop()` resets the ids.
-- The visible state of an agent is `position`, `rotation.y`, `action_name`, `extras` and `tint`. Its random clothes depend only on `agent_id`.
-- `Props.dropped(kind, at)` reports splats; other clients can repeat `Props.drop(kind, at)`.
-- Creating agents on the other clients is not written yet. It depends on the authority model.
+Used by `scenes/game/crowd_sync.gd`:
+- The host calls `start()` and sends `take_snapshot()`, which holds the complete visible state of all agents.
+- Everyone else calls `start_remote()` and `apply_snapshot()`, which creates, moves and removes agents to match.
+- `take_over()` turns a displayed city into a simulated one when the host leaves.
+- `Props.dropped(kind, at)` reports splats; other clients repeat `Props.drop(kind, at)`.
+- New poses and props must be added to `Figure.POSES` / `PropLibrary.KINDS`, or other clients won't see them.
 
 ## Other features
 Call `CityLife.emit_stimulus(kind, position, radius)` to make agents notice something a player does.
