@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_77006"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_awclq"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_4qybl"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/mascot.tres" id="4_lytnh"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_ubpa7"]
+
+[sub_resource type="Resource" id="Resource_xo6yy"]
+script = ExtResource("2_awclq")
+role_name = &"mascot"
+kind = 2
+action_name = &"mascot_dance"
+
+[sub_resource type="Resource" id="Resource_ar18l"]
+script = ExtResource("1_77006")
+duration = 12.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_awclq")]([SubResource("Resource_xo6yy")])
+
+[sub_resource type="Resource" id="Resource_ww7pe"]
+script = ExtResource("2_awclq")
+role_name = &"mascot"
+action_name = &"mascot_dance"
+
+[sub_resource type="Resource" id="Resource_chpm1"]
+script = ExtResource("1_77006")
+duration = 6.0
+actions = Array[ExtResource("2_awclq")]([SubResource("Resource_ww7pe")])
+stimulus = &"spectacle"
+stimulus_role = &"mascot"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_watc1"]
+script = ExtResource("2_awclq")
+role_name = &"dancers"
+kind = 1
+target_role = &"mascot"
+stop_distance = 2.0
+ring = 2.4
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_lqrdv"]
+script = ExtResource("1_77006")
+duration = 8.0
+actions = Array[ExtResource("2_awclq")]([SubResource("Resource_watc1")])
+
+[sub_resource type="Resource" id="Resource_clhtu"]
+script = ExtResource("2_awclq")
+role_name = &"dancers"
+target_role = &"mascot"
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_vfg1s"]
+script = ExtResource("1_77006")
+duration = 10.0
+actions = Array[ExtResource("2_awclq")]([SubResource("Resource_clhtu")])
+stimulus = &"spectacle"
+stimulus_role = &"mascot"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_6sspa"]
+script = ExtResource("2_awclq")
+role_name = &"dancers"
+target_role = &"mascot"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_ynli3"]
+script = ExtResource("2_awclq")
+role_name = &"mascot"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_db644"]
+script = ExtResource("1_77006")
+duration = 4.0
+actions = Array[ExtResource("2_awclq")]([SubResource("Resource_6sspa"), SubResource("Resource_ynli3")])
+
+[sub_resource type="Resource" id="Resource_8b6xe"]
+script = ExtResource("3_4qybl")
+role_name = &"mascot"
+source = 1
+definition = ExtResource("4_lytnh")
+spawn_distance = 10.0
+
+[sub_resource type="Resource" id="Resource_fiyr8"]
+script = ExtResource("3_4qybl")
+role_name = &"dancers"
+count = 3
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("5_ubpa7")
+id = &"31_mascot_dance"
+cooldown = 45.0
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 30.0
+roles = Array[ExtResource("3_4qybl")]([SubResource("Resource_8b6xe"), SubResource("Resource_fiyr8")])
+phases = Array[ExtResource("1_77006")]([SubResource("Resource_ar18l"), SubResource("Resource_chpm1"), SubResource("Resource_lqrdv"), SubResource("Resource_vfg1s"), SubResource("Resource_db644")])

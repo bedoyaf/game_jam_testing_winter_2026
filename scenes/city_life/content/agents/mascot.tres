@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_3w358"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_kyayu"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_bapbd"]
+
+[sub_resource type="Resource" id="Resource_3lvps"]
+script = ExtResource("1_3w358")
+scale = Vector3(1.12, 1.12, 1.12)
+skin = Color(0.98, 0.55, 0.12, 1)
+top = Color(0.98, 0.55, 0.12, 1)
+bottom = Color(0.98, 0.55, 0.12, 1)
+hair = Color(0.98, 0.55, 0.12, 1)
+extras = Array[StringName]([&"mascot_costume"])
+
+[resource]
+script = ExtResource("3_bapbd")
+id = &"mascot"
+tags = Array[StringName]([&"person", &"mascot"])
+looks = Array[ExtResource("1_3w358")]([SubResource("Resource_3lvps")])
+run_speed = 3.5

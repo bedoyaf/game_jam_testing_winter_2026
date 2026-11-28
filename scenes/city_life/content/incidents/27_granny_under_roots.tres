@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_e6nm1"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_c1bxx"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_gumeu"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/root_tree.tres" id="4_rvdgs"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/granny.tres" id="5_lgdvt"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_ld14p"]
+
+[sub_resource type="Resource" id="Resource_rntj6"]
+script = ExtResource("2_c1bxx")
+role_name = &"granny"
+action_name = &"stuck"
+
+[sub_resource type="Resource" id="Resource_vkwnb"]
+script = ExtResource("2_c1bxx")
+role_name = &"puller"
+kind = 1
+target_role = &"granny"
+run = true
+stop_distance = 1.0
+
+[sub_resource type="Resource" id="Resource_8xwng"]
+script = ExtResource("2_c1bxx")
+role_name = &"snapper"
+kind = 1
+target_role = &"granny"
+stop_distance = 2.6
+
+[sub_resource type="Resource" id="Resource_jmwuw"]
+script = ExtResource("1_e6nm1")
+duration = 10.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_c1bxx")]([SubResource("Resource_rntj6"), SubResource("Resource_vkwnb"), SubResource("Resource_8xwng")])
+stimulus = &"spectacle"
+stimulus_role = &"granny"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_qod72"]
+script = ExtResource("2_c1bxx")
+role_name = &"puller"
+target_role = &"granny"
+action_name = &"push"
+
+[sub_resource type="Resource" id="Resource_knnex"]
+script = ExtResource("2_c1bxx")
+role_name = &"snapper"
+target_role = &"granny"
+action_name = &"selfie"
+add_extras = Array[StringName]([&"phone"])
+
+[sub_resource type="Resource" id="Resource_xh6qt"]
+script = ExtResource("1_e6nm1")
+duration = 9.0
+actions = Array[ExtResource("2_c1bxx")]([SubResource("Resource_qod72"), SubResource("Resource_knnex")])
+stimulus = &"spectacle"
+stimulus_role = &"granny"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_udmli"]
+script = ExtResource("2_c1bxx")
+role_name = &"puller"
+target_role = &"granny"
+action_name = &"cry"
+
+[sub_resource type="Resource" id="Resource_s8n0k"]
+script = ExtResource("2_c1bxx")
+role_name = &"snapper"
+target_role = &"puller"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_vc6nq"]
+script = ExtResource("1_e6nm1")
+duration = 6.0
+actions = Array[ExtResource("2_c1bxx")]([SubResource("Resource_udmli"), SubResource("Resource_s8n0k")])
+
+[sub_resource type="Resource" id="Resource_tylbk"]
+script = ExtResource("3_gumeu")
+role_name = &"tree"
+source = 1
+definition = ExtResource("4_rvdgs")
+spawn_offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="Resource_o3bj1"]
+script = ExtResource("3_gumeu")
+role_name = &"granny"
+source = 1
+definition = ExtResource("5_lgdvt")
+spawn_offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="Resource_4cl4f"]
+script = ExtResource("3_gumeu")
+role_name = &"puller"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_1wxrd"]
+script = ExtResource("3_gumeu")
+role_name = &"snapper"
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("6_ld14p")
+id = &"27_granny_under_roots"
+cooldown = 60.0
+location = 1
+spot_tags = Array[StringName]([&"park"])
+recruit_radius = 30.0
+roles = Array[ExtResource("3_gumeu")]([SubResource("Resource_tylbk"), SubResource("Resource_o3bj1"), SubResource("Resource_4cl4f"), SubResource("Resource_1wxrd")])
+phases = Array[ExtResource("1_e6nm1")]([SubResource("Resource_jmwuw"), SubResource("Resource_xh6qt"), SubResource("Resource_vc6nq")])
