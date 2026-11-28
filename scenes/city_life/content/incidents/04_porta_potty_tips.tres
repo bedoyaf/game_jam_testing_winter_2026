@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_wtup3"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_fujgf"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_en7dv"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/porta_potty.tres" id="4_btyk3"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/pedestrian.tres" id="5_q8xvq"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_51fg1"]
+
+[sub_resource type="Resource" id="Resource_ivegi"]
+script = ExtResource("2_fujgf")
+role_name = &"potty"
+action_name = &"shake"
+
+[sub_resource type="Resource" id="Resource_p2s5g"]
+script = ExtResource("1_wtup3")
+duration = 4.0
+actions = Array[ExtResource("2_fujgf")]([SubResource("Resource_ivegi")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_6asll"]
+script = ExtResource("2_fujgf")
+role_name = &"potty"
+action_name = &"tipped"
+drop_prop = &"blue_puddle"
+
+[sub_resource type="Resource" id="Resource_6r44i"]
+script = ExtResource("1_wtup3")
+duration = 2.0
+actions = Array[ExtResource("2_fujgf")]([SubResource("Resource_6asll")])
+
+[sub_resource type="Resource" id="Resource_d8tkt"]
+script = ExtResource("2_fujgf")
+role_name = &"occupant"
+action_name = &"shock"
+tint = Color(0.2, 0.45, 1, 1)
+drop_prop = &"blue_puddle"
+
+[sub_resource type="Resource" id="Resource_utp80"]
+script = ExtResource("1_wtup3")
+duration = 7.0
+actions = Array[ExtResource("2_fujgf")]([SubResource("Resource_d8tkt")])
+stimulus = &"disgust"
+stimulus_radius = 12.0
+
+[sub_resource type="Resource" id="Resource_telhu"]
+script = ExtResource("2_fujgf")
+role_name = &"occupant"
+kind = 3
+target_role = &"potty"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_pahoe"]
+script = ExtResource("1_wtup3")
+duration = 6.0
+actions = Array[ExtResource("2_fujgf")]([SubResource("Resource_telhu")])
+
+[sub_resource type="Resource" id="Resource_kjqib"]
+script = ExtResource("3_en7dv")
+role_name = &"potty"
+source = 1
+definition = ExtResource("4_btyk3")
+
+[sub_resource type="Resource" id="Resource_y2bvh"]
+script = ExtResource("3_en7dv")
+role_name = &"occupant"
+source = 1
+definition = ExtResource("5_q8xvq")
+spawn_offset = Vector3(0, 0, -2.8)
+join_phase = 2
+
+[resource]
+script = ExtResource("6_51fg1")
+id = &"04_porta_potty_tips"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_en7dv")]([SubResource("Resource_kjqib"), SubResource("Resource_y2bvh")])
+phases = Array[ExtResource("1_wtup3")]([SubResource("Resource_p2s5g"), SubResource("Resource_6r44i"), SubResource("Resource_utp80"), SubResource("Resource_pahoe")])

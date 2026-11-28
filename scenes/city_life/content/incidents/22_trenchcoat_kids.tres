@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_7e8w4"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_mpjr2"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_8bg4l"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/trenchcoat_man.tres" id="4_eb2o8"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/kid.tres" id="5_cyqfx"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_g47ud"]
+
+[sub_resource type="Resource" id="Resource_c1aiv"]
+script = ExtResource("2_mpjr2")
+role_name = &"accusers"
+kind = 2
+run = true
+stop_distance = 0.4
+ring = 2.4
+
+[sub_resource type="Resource" id="Resource_eum7n"]
+script = ExtResource("1_7e8w4")
+duration = 18.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_mpjr2")]([SubResource("Resource_c1aiv")])
+
+[sub_resource type="Resource" id="Resource_revvt"]
+script = ExtResource("2_mpjr2")
+role_name = &"accusers"
+target_role = &"tall"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_e736l"]
+script = ExtResource("2_mpjr2")
+role_name = &"tall"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_loqe3"]
+script = ExtResource("1_7e8w4")
+duration = 4.0
+actions = Array[ExtResource("2_mpjr2")]([SubResource("Resource_revvt"), SubResource("Resource_e736l")])
+stimulus = &"spectacle"
+stimulus_radius = 14.0
+
+[sub_resource type="Resource" id="Resource_40y10"]
+script = ExtResource("2_mpjr2")
+role_name = &"tall"
+action_name = &"hidden"
+
+[sub_resource type="Resource" id="Resource_7tqyk"]
+script = ExtResource("2_mpjr2")
+role_name = &"kids"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_2om5v"]
+script = ExtResource("1_7e8w4")
+duration = 2.0
+actions = Array[ExtResource("2_mpjr2")]([SubResource("Resource_40y10"), SubResource("Resource_7tqyk")])
+
+[sub_resource type="Resource" id="Resource_hgg00"]
+script = ExtResource("2_mpjr2")
+role_name = &"kids"
+kind = 3
+target_role = &"accusers"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_31frx"]
+script = ExtResource("2_mpjr2")
+role_name = &"accusers"
+kind = 1
+target_role = &"kids"
+run = true
+stop_distance = 0.4
+ring = 1.0
+
+[sub_resource type="Resource" id="Resource_xm2wo"]
+script = ExtResource("1_7e8w4")
+duration = 12.0
+actions = Array[ExtResource("2_mpjr2")]([SubResource("Resource_hgg00"), SubResource("Resource_31frx")])
+
+[sub_resource type="Resource" id="Resource_1o3ak"]
+script = ExtResource("3_8bg4l")
+role_name = &"tall"
+source = 1
+definition = ExtResource("4_eb2o8")
+
+[sub_resource type="Resource" id="Resource_pjeaa"]
+script = ExtResource("3_8bg4l")
+role_name = &"accusers"
+count = 3
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_m42h3"]
+script = ExtResource("3_8bg4l")
+role_name = &"kids"
+source = 1
+count = 3
+definition = ExtResource("5_cyqfx")
+spawn_ring = 0.5
+join_phase = 2
+
+[resource]
+script = ExtResource("6_g47ud")
+id = &"22_trenchcoat_kids"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_8bg4l")]([SubResource("Resource_1o3ak"), SubResource("Resource_pjeaa"), SubResource("Resource_m42h3")])
+phases = Array[ExtResource("1_7e8w4")]([SubResource("Resource_eum7n"), SubResource("Resource_loqe3"), SubResource("Resource_2om5v"), SubResource("Resource_xm2wo")])

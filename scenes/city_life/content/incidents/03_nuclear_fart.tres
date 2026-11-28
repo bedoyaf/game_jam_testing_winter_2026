@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_c4lof"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_x1ybi"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_a6w68"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="4_hhl2u"]
+
+[sub_resource type="Resource" id="Resource_3fqnw"]
+script = ExtResource("2_x1ybi")
+role_name = &"victim"
+action_name = &"clench"
+
+[sub_resource type="Resource" id="Resource_43pll"]
+script = ExtResource("1_c4lof")
+duration = 2.0
+actions = Array[ExtResource("2_x1ybi")]([SubResource("Resource_3fqnw")])
+
+[sub_resource type="Resource" id="Resource_e7cm3"]
+script = ExtResource("2_x1ybi")
+role_name = &"victim"
+action_name = &"squat"
+add_extras = Array[StringName]([&"gas_cloud"])
+
+[sub_resource type="Resource" id="Resource_qq0gn"]
+script = ExtResource("1_c4lof")
+actions = Array[ExtResource("2_x1ybi")]([SubResource("Resource_e7cm3")])
+stimulus = &"fart"
+stimulus_radius = 11.0
+stimulus_role = &"victim"
+stimulus_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_6mxj3"]
+script = ExtResource("2_x1ybi")
+role_name = &"victim"
+action_name = &"laugh"
+remove_extras = Array[StringName]([&"gas_cloud"])
+
+[sub_resource type="Resource" id="Resource_ge84n"]
+script = ExtResource("1_c4lof")
+duration = 4.0
+actions = Array[ExtResource("2_x1ybi")]([SubResource("Resource_6mxj3")])
+
+[sub_resource type="Resource" id="Resource_akgo2"]
+script = ExtResource("3_a6w68")
+role_name = &"victim"
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("4_hhl2u")
+id = &"03_nuclear_fart"
+recruit_radius = 45.0
+roles = Array[ExtResource("3_a6w68")]([SubResource("Resource_akgo2")])
+phases = Array[ExtResource("1_c4lof")]([SubResource("Resource_43pll"), SubResource("Resource_qq0gn"), SubResource("Resource_ge84n")])

@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_og6x7"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_bty0b"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_ienu0"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/goose.tres" id="4_ot7xd"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/police.tres" id="5_tdscq"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_0con3"]
+
+[sub_resource type="Resource" id="Resource_gkp8h"]
+script = ExtResource("2_bty0b")
+role_name = &"goose"
+action_name = &"scream"
+
+[sub_resource type="Resource" id="Resource_kgda8"]
+script = ExtResource("2_bty0b")
+role_name = &"police"
+target_role = &"goose"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_kjfy5"]
+script = ExtResource("1_og6x7")
+duration = 4.0
+actions = Array[ExtResource("2_bty0b")]([SubResource("Resource_gkp8h"), SubResource("Resource_kgda8")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_1ytl5"]
+script = ExtResource("2_bty0b")
+role_name = &"goose"
+kind = 1
+target_role = &"police"
+run = true
+stop_distance = 0.8
+action_name = &"run"
+
+[sub_resource type="Resource" id="Resource_d00vs"]
+script = ExtResource("2_bty0b")
+role_name = &"police"
+kind = 3
+target_role = &"goose"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_go0ls"]
+script = ExtResource("1_og6x7")
+duration = 14.0
+actions = Array[ExtResource("2_bty0b")]([SubResource("Resource_1ytl5"), SubResource("Resource_d00vs")])
+stimulus = &"panic"
+stimulus_radius = 5.0
+stimulus_role = &"goose"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_u7dbc"]
+script = ExtResource("3_ienu0")
+role_name = &"goose"
+source = 1
+definition = ExtResource("4_ot7xd")
+
+[sub_resource type="Resource" id="Resource_7ow6r"]
+script = ExtResource("3_ienu0")
+role_name = &"police"
+source = 1
+count = 6
+definition = ExtResource("5_tdscq")
+spawn_ring = 2.8
+
+[resource]
+script = ExtResource("6_0con3")
+id = &"15_goose_vs_police"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_ienu0")]([SubResource("Resource_u7dbc"), SubResource("Resource_7ow6r")])
+phases = Array[ExtResource("1_og6x7")]([SubResource("Resource_kjfy5"), SubResource("Resource_go0ls")])

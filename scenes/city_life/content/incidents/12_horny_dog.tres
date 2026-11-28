@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_f4wa3"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_q1kci"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_qcgwq"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/dog.tres" id="4_ax0m8"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_msjdx"]
+
+[sub_resource type="Resource" id="Resource_kowyw"]
+script = ExtResource("2_q1kci")
+role_name = &"man"
+
+[sub_resource type="Resource" id="Resource_kw7ja"]
+script = ExtResource("2_q1kci")
+role_name = &"dog"
+kind = 1
+target_role = &"man"
+run = true
+stop_distance = 0.6
+
+[sub_resource type="Resource" id="Resource_ly3v7"]
+script = ExtResource("1_f4wa3")
+duration = 9.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_q1kci")]([SubResource("Resource_kowyw"), SubResource("Resource_kw7ja")])
+
+[sub_resource type="Resource" id="Resource_32m6o"]
+script = ExtResource("2_q1kci")
+role_name = &"man"
+action_name = &"kick"
+
+[sub_resource type="Resource" id="Resource_gi7mw"]
+script = ExtResource("2_q1kci")
+role_name = &"dog"
+target_role = &"man"
+action_name = &"hump"
+add_extras = Array[StringName]([&"hearts"])
+
+[sub_resource type="Resource" id="Resource_ludj5"]
+script = ExtResource("1_f4wa3")
+duration = 8.0
+actions = Array[ExtResource("2_q1kci")]([SubResource("Resource_32m6o"), SubResource("Resource_gi7mw")])
+stimulus = &"spectacle"
+stimulus_radius = 12.0
+stimulus_role = &"dog"
+
+[sub_resource type="Resource" id="Resource_cod8u"]
+script = ExtResource("2_q1kci")
+role_name = &"man"
+kind = 3
+target_role = &"dog"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_pbwvu"]
+script = ExtResource("2_q1kci")
+role_name = &"dog"
+kind = 1
+target_role = &"man"
+run = true
+stop_distance = 0.6
+
+[sub_resource type="Resource" id="Resource_nv1br"]
+script = ExtResource("1_f4wa3")
+duration = 8.0
+actions = Array[ExtResource("2_q1kci")]([SubResource("Resource_cod8u"), SubResource("Resource_pbwvu")])
+
+[sub_resource type="Resource" id="Resource_mctji"]
+script = ExtResource("3_qcgwq")
+role_name = &"man"
+required_tags = Array[StringName]([&"businessman"])
+
+[sub_resource type="Resource" id="Resource_h4hpv"]
+script = ExtResource("3_qcgwq")
+role_name = &"dog"
+source = 1
+definition = ExtResource("4_ax0m8")
+spawn_distance = 10.0
+
+[resource]
+script = ExtResource("5_msjdx")
+id = &"12_horny_dog"
+recruit_radius = 45.0
+roles = Array[ExtResource("3_qcgwq")]([SubResource("Resource_mctji"), SubResource("Resource_h4hpv")])
+phases = Array[ExtResource("1_f4wa3")]([SubResource("Resource_ly3v7"), SubResource("Resource_ludj5"), SubResource("Resource_nv1br")])

@@ -1,0 +1,139 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_3mqqu"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_ao0w5"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_q01io"]
+
+[sub_resource type="Resource" id="Resource_t8cl8"]
+script = ExtResource("1_3mqqu")
+scale = Vector3(0.75, 0.6, 0.75)
+skin = Color(0.82, 0.58, 0.42, 1)
+top = Color(0.95, 0.2, 0.2, 1)
+bottom = Color(0.95, 0.2, 0.2, 1)
+arm_thickness = 3.2
+
+[sub_resource type="Resource" id="Resource_ex7rm"]
+script = ExtResource("2_ao0w5")
+stimulus = &"car_hit"
+response = 4
+duration = 5.0
+launch_power = 9.0
+
+[sub_resource type="Resource" id="Resource_fyo16"]
+script = ExtResource("2_ao0w5")
+stimulus = &"butt_bump"
+response = 4
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_hgwjs"]
+script = ExtResource("2_ao0w5")
+stimulus = &"vomit"
+chance = 0.8
+cooldown = 40.0
+action_name = &"puke"
+drops_prop = &"puke_puddle"
+adds_extra = &"vomit_stream"
+emits_stimulus = &"vomit"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_nnqdd"]
+script = ExtResource("2_ao0w5")
+stimulus = &"fart"
+response = 3
+chance = 0.45
+duration = 6.0
+
+[sub_resource type="Resource" id="Resource_14smc"]
+script = ExtResource("2_ao0w5")
+stimulus = &"fart"
+response = 0
+duration = 6.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_3ap8g"]
+script = ExtResource("2_ao0w5")
+stimulus = &"disgust"
+response = 0
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_5qoku"]
+script = ExtResource("2_ao0w5")
+stimulus = &"disgust"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_s1yxc"]
+script = ExtResource("2_ao0w5")
+stimulus = &"splat"
+response = 0
+duration = 5.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_267ps"]
+script = ExtResource("2_ao0w5")
+stimulus = &"tpose"
+chance = 0.85
+duration = 10.0
+cooldown = 30.0
+action_name = &"tpose"
+emits_stimulus = &"tpose"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_p41mr"]
+script = ExtResource("2_ao0w5")
+stimulus = &"shockwave"
+response = 4
+chance = 0.3
+duration = 3.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_dhxvp"]
+script = ExtResource("2_ao0w5")
+stimulus = &"shockwave"
+duration = 5.0
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_6k6hh"]
+script = ExtResource("2_ao0w5")
+stimulus = &"sewage"
+response = 0
+duration = 6.0
+action_name = &"flail"
+tint = Color(0.42, 0.32, 0.12, 1)
+emits_stimulus = &"panic"
+
+[sub_resource type="Resource" id="Resource_gfh2p"]
+script = ExtResource("2_ao0w5")
+stimulus = &"panic"
+response = 0
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_1osdu"]
+script = ExtResource("2_ao0w5")
+stimulus = &"wall"
+response = 1
+chance = 0.7
+duration = 12.0
+cooldown = 30.0
+emits_stimulus = &"wall"
+emits_radius = 8.0
+
+[sub_resource type="Resource" id="Resource_e845r"]
+script = ExtResource("2_ao0w5")
+stimulus = &"spectacle"
+response = 1
+chance = 0.4
+duration = 7.0
+cooldown = 25.0
+
+[sub_resource type="Resource" id="Resource_wwiqw"]
+script = ExtResource("2_ao0w5")
+stimulus = &"spectacle"
+action_name = &"laugh"
+
+[resource]
+script = ExtResource("3_q01io")
+id = &"bodybuilder"
+tags = Array[StringName]([&"person"])
+looks = Array[ExtResource("1_3mqqu")]([SubResource("Resource_t8cl8")])
+reactions = Array[ExtResource("2_ao0w5")]([SubResource("Resource_ex7rm"), SubResource("Resource_fyo16"), SubResource("Resource_hgwjs"), SubResource("Resource_nnqdd"), SubResource("Resource_14smc"), SubResource("Resource_3ap8g"), SubResource("Resource_5qoku"), SubResource("Resource_s1yxc"), SubResource("Resource_267ps"), SubResource("Resource_p41mr"), SubResource("Resource_dhxvp"), SubResource("Resource_6k6hh"), SubResource("Resource_gfh2p"), SubResource("Resource_1osdu"), SubResource("Resource_e845r"), SubResource("Resource_wwiqw")])
+path_spread = 0.45

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_vfvrw"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_6eo3h"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_b7umg"]
+
+[sub_resource type="Resource" id="Resource_0pwie"]
+script = ExtResource("1_vfvrw")
+body = 1
+scale = Vector3(1.5, 1.5, 1.5)
+top = Color(0.97, 0.97, 1, 1)
+bottom = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="Resource" id="Resource_nvv3g"]
+script = ExtResource("2_6eo3h")
+stimulus = &"car_hit"
+response = 4
+launch_power = 8.0
+
+[sub_resource type="Resource" id="Resource_sfc4b"]
+script = ExtResource("2_6eo3h")
+stimulus = &"butt_bump"
+response = 4
+duration = 2.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_froed"]
+script = ExtResource("2_6eo3h")
+stimulus = &"fart"
+response = 3
+duration = 5.0
+
+[sub_resource type="Resource" id="Resource_cxogw"]
+script = ExtResource("2_6eo3h")
+stimulus = &"panic"
+response = 0
+
+[resource]
+script = ExtResource("3_b7umg")
+id = &"cow"
+tags = Array[StringName]([&"animal"])
+looks = Array[ExtResource("1_vfvrw")]([SubResource("Resource_0pwie")])
+reactions = Array[ExtResource("2_6eo3h")]([SubResource("Resource_nvv3g"), SubResource("Resource_sfc4b"), SubResource("Resource_froed"), SubResource("Resource_cxogw")])

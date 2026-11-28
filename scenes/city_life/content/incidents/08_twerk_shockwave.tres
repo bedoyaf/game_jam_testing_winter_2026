@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_l2pgo"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_5scdh"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_e1act"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/colossal_ass.tres" id="4_2gixq"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_7ijf6"]
+
+[sub_resource type="Resource" id="Resource_q4hjt"]
+script = ExtResource("2_5scdh")
+role_name = &"star"
+action_name = &"flex"
+
+[sub_resource type="Resource" id="Resource_keo43"]
+script = ExtResource("1_l2pgo")
+duration = 2.0
+actions = Array[ExtResource("2_5scdh")]([SubResource("Resource_q4hjt")])
+
+[sub_resource type="Resource" id="Resource_j5as5"]
+script = ExtResource("2_5scdh")
+role_name = &"star"
+action_name = &"twerk"
+
+[sub_resource type="Resource" id="Resource_ie58r"]
+script = ExtResource("1_l2pgo")
+duration = 10.0
+actions = Array[ExtResource("2_5scdh")]([SubResource("Resource_j5as5")])
+stimulus = &"shockwave"
+stimulus_radius = 20.0
+stimulus_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_xrgln"]
+script = ExtResource("2_5scdh")
+role_name = &"star"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_rwvxi"]
+script = ExtResource("1_l2pgo")
+duration = 3.0
+actions = Array[ExtResource("2_5scdh")]([SubResource("Resource_xrgln")])
+
+[sub_resource type="Resource" id="Resource_ftp74"]
+script = ExtResource("3_e1act")
+role_name = &"star"
+source = 1
+definition = ExtResource("4_2gixq")
+
+[resource]
+script = ExtResource("5_7ijf6")
+id = &"08_twerk_shockwave"
+location = 1
+spot_tags = Array[StringName]([&"road"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_e1act")]([SubResource("Resource_ftp74")])
+phases = Array[ExtResource("1_l2pgo")]([SubResource("Resource_keo43"), SubResource("Resource_ie58r"), SubResource("Resource_rwvxi")])

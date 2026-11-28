@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_0i4r0"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_qqeah"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_p3mu6"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/pants_thief.tres" id="4_u5u10"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_tq7j4"]
+
+[sub_resource type="Resource" id="Resource_kfgin"]
+script = ExtResource("2_qqeah")
+role_name = &"thief"
+kind = 2
+run = true
+stop_distance = 1.0
+
+[sub_resource type="Resource" id="Resource_5bci6"]
+script = ExtResource("2_qqeah")
+role_name = &"victims"
+kind = 2
+run = true
+stop_distance = 0.6
+ring = 1.3
+
+[sub_resource type="Resource" id="Resource_5qhnm"]
+script = ExtResource("1_0i4r0")
+duration = 8.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_qqeah")]([SubResource("Resource_kfgin"), SubResource("Resource_5bci6")])
+
+[sub_resource type="Resource" id="Resource_8yup3"]
+script = ExtResource("2_qqeah")
+role_name = &"thief"
+add_extras = Array[StringName]([&"pants_pile"])
+
+[sub_resource type="Resource" id="Resource_hj2hy"]
+script = ExtResource("2_qqeah")
+role_name = &"victims"
+target_role = &"thief"
+action_name = &"shock"
+add_extras = Array[StringName]([&"underpants"])
+
+[sub_resource type="Resource" id="Resource_ud4u1"]
+script = ExtResource("1_0i4r0")
+duration = 2.5
+actions = Array[ExtResource("2_qqeah")]([SubResource("Resource_8yup3"), SubResource("Resource_hj2hy")])
+
+[sub_resource type="Resource" id="Resource_hl3gu"]
+script = ExtResource("2_qqeah")
+role_name = &"thief"
+kind = 3
+target_role = &"victims"
+run = true
+action_name = &"run"
+
+[sub_resource type="Resource" id="Resource_n8516"]
+script = ExtResource("2_qqeah")
+role_name = &"victims"
+kind = 1
+target_role = &"thief"
+run = true
+stop_distance = 0.4
+ring = 0.9
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_ovrlb"]
+script = ExtResource("1_0i4r0")
+duration = 14.0
+actions = Array[ExtResource("2_qqeah")]([SubResource("Resource_hl3gu"), SubResource("Resource_n8516")])
+stimulus = &"spectacle"
+stimulus_role = &"thief"
+stimulus_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_1fn1q"]
+script = ExtResource("3_p3mu6")
+role_name = &"victims"
+count = 4
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_vgg0m"]
+script = ExtResource("3_p3mu6")
+role_name = &"thief"
+source = 1
+definition = ExtResource("4_u5u10")
+spawn_distance = 10.0
+
+[resource]
+script = ExtResource("5_tq7j4")
+id = &"10_pants_thief"
+recruit_radius = 25.0
+roles = Array[ExtResource("3_p3mu6")]([SubResource("Resource_1fn1q"), SubResource("Resource_vgg0m")])
+phases = Array[ExtResource("1_0i4r0")]([SubResource("Resource_5qhnm"), SubResource("Resource_ud4u1"), SubResource("Resource_ovrlb")])

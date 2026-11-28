@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_ih5o0"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_4dcqo"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_5b40j"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="4_eqkyn"]
+
+[sub_resource type="Resource" id="Resource_hmoal"]
+script = ExtResource("2_4dcqo")
+role_name = &"star"
+
+[sub_resource type="Resource" id="Resource_iafs1"]
+script = ExtResource("2_4dcqo")
+role_name = &"crowd"
+kind = 1
+target_role = &"star"
+run = true
+stop_distance = 0.5
+ring = 1.6
+
+[sub_resource type="Resource" id="Resource_5j1hm"]
+script = ExtResource("1_ih5o0")
+duration = 9.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_4dcqo")]([SubResource("Resource_hmoal"), SubResource("Resource_iafs1")])
+
+[sub_resource type="Resource" id="Resource_lyigl"]
+script = ExtResource("2_4dcqo")
+role_name = &"star"
+action_name = &"flex"
+
+[sub_resource type="Resource" id="Resource_pk1d4"]
+script = ExtResource("1_ih5o0")
+duration = 2.0
+actions = Array[ExtResource("2_4dcqo")]([SubResource("Resource_lyigl")])
+
+[sub_resource type="Resource" id="Resource_heiv5"]
+script = ExtResource("2_4dcqo")
+role_name = &"star"
+action_name = &"spin"
+
+[sub_resource type="Resource" id="Resource_mplde"]
+script = ExtResource("2_4dcqo")
+role_name = &"crowd"
+kind = 6
+target_role = &"star"
+
+[sub_resource type="Resource" id="Resource_q07nb"]
+script = ExtResource("1_ih5o0")
+duration = 4.0
+actions = Array[ExtResource("2_4dcqo")]([SubResource("Resource_heiv5"), SubResource("Resource_mplde")])
+stimulus = &"butt_bump"
+stimulus_radius = 3.5
+stimulus_role = &"star"
+stimulus_interval = 0.5
+
+[sub_resource type="Resource" id="Resource_sclb0"]
+script = ExtResource("2_4dcqo")
+role_name = &"star"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_x7kdk"]
+script = ExtResource("1_ih5o0")
+duration = 3.0
+actions = Array[ExtResource("2_4dcqo")]([SubResource("Resource_sclb0")])
+
+[sub_resource type="Resource" id="Resource_bgtsk"]
+script = ExtResource("3_5b40j")
+role_name = &"star"
+required_tags = Array[StringName]([&"huge_ass"])
+
+[sub_resource type="Resource" id="Resource_4hggi"]
+script = ExtResource("3_5b40j")
+role_name = &"crowd"
+count = 3
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("4_eqkyn")
+id = &"07_colossal_ass"
+recruit_radius = 30.0
+roles = Array[ExtResource("3_5b40j")]([SubResource("Resource_bgtsk"), SubResource("Resource_4hggi")])
+phases = Array[ExtResource("1_ih5o0")]([SubResource("Resource_5j1hm"), SubResource("Resource_pk1d4"), SubResource("Resource_q07nb"), SubResource("Resource_x7kdk")])

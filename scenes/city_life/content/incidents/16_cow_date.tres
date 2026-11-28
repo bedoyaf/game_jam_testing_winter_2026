@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_0k1yb"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_sjk1h"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_4pi6e"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/dinner_table.tres" id="4_4f3u7"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/tuxedo_man.tres" id="5_kxeqr"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/cow.tres" id="6_24wv2"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="7_ethks"]
+
+[sub_resource type="Resource" id="Resource_pvx3x"]
+script = ExtResource("2_sjk1h")
+role_name = &"man"
+target_role = &"cow"
+action_name = &"sit"
+
+[sub_resource type="Resource" id="Resource_2wih2"]
+script = ExtResource("2_sjk1h")
+role_name = &"cow"
+target_role = &"man"
+action_name = &"sit"
+
+[sub_resource type="Resource" id="Resource_3r5x6"]
+script = ExtResource("1_0k1yb")
+duration = 8.0
+actions = Array[ExtResource("2_sjk1h")]([SubResource("Resource_pvx3x"), SubResource("Resource_2wih2")])
+stimulus = &"spectacle"
+stimulus_radius = 12.0
+
+[sub_resource type="Resource" id="Resource_36ow7"]
+script = ExtResource("2_sjk1h")
+role_name = &"man"
+target_role = &"cow"
+action_name = &"kneel"
+add_extras = Array[StringName]([&"hearts"])
+
+[sub_resource type="Resource" id="Resource_3d0oe"]
+script = ExtResource("2_sjk1h")
+role_name = &"cow"
+target_role = &"man"
+action_name = &"sit"
+
+[sub_resource type="Resource" id="Resource_lq6ft"]
+script = ExtResource("1_0k1yb")
+duration = 10.0
+actions = Array[ExtResource("2_sjk1h")]([SubResource("Resource_36ow7"), SubResource("Resource_3d0oe")])
+
+[sub_resource type="Resource" id="Resource_fq4em"]
+script = ExtResource("3_4pi6e")
+role_name = &"table"
+source = 1
+definition = ExtResource("4_4f3u7")
+
+[sub_resource type="Resource" id="Resource_51rtd"]
+script = ExtResource("3_4pi6e")
+role_name = &"man"
+source = 1
+definition = ExtResource("5_kxeqr")
+spawn_offset = Vector3(-1.1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_im652"]
+script = ExtResource("3_4pi6e")
+role_name = &"cow"
+source = 1
+definition = ExtResource("6_24wv2")
+spawn_offset = Vector3(1.7, 0, 0)
+
+[resource]
+script = ExtResource("7_ethks")
+id = &"16_cow_date"
+location = 1
+spot_tags = Array[StringName]([&"park"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_4pi6e")]([SubResource("Resource_fq4em"), SubResource("Resource_51rtd"), SubResource("Resource_im652")])
+phases = Array[ExtResource("1_0k1yb")]([SubResource("Resource_3r5x6"), SubResource("Resource_lq6ft")])

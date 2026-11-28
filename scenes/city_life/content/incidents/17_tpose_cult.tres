@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_0hk78"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_ibmdn"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_0ncn1"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="4_e4r5p"]
+
+[sub_resource type="Resource" id="Resource_lid72"]
+script = ExtResource("2_ibmdn")
+role_name = &"first"
+
+[sub_resource type="Resource" id="Resource_au0mq"]
+script = ExtResource("1_0hk78")
+duration = 2.0
+actions = Array[ExtResource("2_ibmdn")]([SubResource("Resource_lid72")])
+
+[sub_resource type="Resource" id="Resource_47vdt"]
+script = ExtResource("2_ibmdn")
+role_name = &"first"
+action_name = &"tpose"
+
+[sub_resource type="Resource" id="Resource_fxjtf"]
+script = ExtResource("1_0hk78")
+duration = 14.0
+actions = Array[ExtResource("2_ibmdn")]([SubResource("Resource_47vdt")])
+stimulus = &"tpose"
+stimulus_radius = 8.0
+stimulus_role = &"first"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_8epmj"]
+script = ExtResource("3_0ncn1")
+role_name = &"first"
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("4_e4r5p")
+id = &"17_tpose_cult"
+recruit_radius = 45.0
+roles = Array[ExtResource("3_0ncn1")]([SubResource("Resource_8epmj")])
+phases = Array[ExtResource("1_0hk78")]([SubResource("Resource_au0mq"), SubResource("Resource_fxjtf")])

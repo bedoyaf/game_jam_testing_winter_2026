@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_74yn2"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_gyob8"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_swfwe"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/granny.tres" id="4_6mxp4"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_5xw0r"]
+
+[sub_resource type="Resource" id="Resource_6i7yo"]
+script = ExtResource("2_gyob8")
+role_name = &"red"
+target_role = &"blue"
+action_name = &"punch"
+
+[sub_resource type="Resource" id="Resource_shci3"]
+script = ExtResource("2_gyob8")
+role_name = &"blue"
+target_role = &"red"
+action_name = &"punch"
+
+[sub_resource type="Resource" id="Resource_hbk0t"]
+script = ExtResource("2_gyob8")
+role_name = &"crowd"
+kind = 2
+run = true
+stop_distance = 0.4
+ring = 2.6
+
+[sub_resource type="Resource" id="Resource_evbho"]
+script = ExtResource("1_74yn2")
+duration = 16.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_gyob8")]([SubResource("Resource_6i7yo"), SubResource("Resource_shci3"), SubResource("Resource_hbk0t")])
+
+[sub_resource type="Resource" id="Resource_b5vge"]
+script = ExtResource("2_gyob8")
+role_name = &"crowd"
+target_role = &"red"
+action_name = &"cheer"
+add_extras = Array[StringName]([&"money"])
+
+[sub_resource type="Resource" id="Resource_1uhka"]
+script = ExtResource("1_74yn2")
+duration = 9.0
+actions = Array[ExtResource("2_gyob8")]([SubResource("Resource_b5vge")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_t0amh"]
+script = ExtResource("2_gyob8")
+role_name = &"blue"
+kind = 6
+target_role = &"red"
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_vl8ea"]
+script = ExtResource("2_gyob8")
+role_name = &"red"
+action_name = &"flex"
+
+[sub_resource type="Resource" id="Resource_23bhu"]
+script = ExtResource("1_74yn2")
+actions = Array[ExtResource("2_gyob8")]([SubResource("Resource_t0amh"), SubResource("Resource_vl8ea")])
+
+[sub_resource type="Resource" id="Resource_8k2vj"]
+script = ExtResource("3_swfwe")
+role_name = &"red"
+source = 1
+definition = ExtResource("4_6mxp4")
+spawn_offset = Vector3(-0.5, 0, 0)
+
+[sub_resource type="Resource" id="Resource_c1kto"]
+script = ExtResource("3_swfwe")
+role_name = &"blue"
+source = 1
+definition = ExtResource("4_6mxp4")
+spawn_offset = Vector3(0.5, 0, 0)
+
+[sub_resource type="Resource" id="Resource_i0gmv"]
+script = ExtResource("3_swfwe")
+role_name = &"crowd"
+count = 4
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("5_5xw0r")
+id = &"24_grandma_fight_club"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_swfwe")]([SubResource("Resource_8k2vj"), SubResource("Resource_c1kto"), SubResource("Resource_i0gmv")])
+phases = Array[ExtResource("1_74yn2")]([SubResource("Resource_evbho"), SubResource("Resource_1uhka"), SubResource("Resource_23bhu")])

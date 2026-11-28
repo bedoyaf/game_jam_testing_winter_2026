@@ -13,7 +13,9 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 - Headline/ranking/results round (`scenes/headline/`): round logic, scoring, newspaper + phone UI styles, offline playtest with bots (Claude Code)
 - Test-photo generator script `tools/gen_test_photos.py` (Claude Code)
 
-## `<dev 3>`
+## rolloj
+- City life groundwork: agents, stimuli and reactions, incident director, placeholder test scene (Claude Code)
+- 26 city incidents: ideas suggested by Claude on request and chosen by rolloj; scripts, data, figures and poses (Claude Code)
 
 ## `<dev 4>`
 
@@ -22,3 +24,4 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 - `assets/sprites/test_photos/*.jpg`: **placeholder test images only**, drawn by a Python script Claude wrote (`tools/gen_test_photos.py`). Replace with real photos from the photo phase; don't ship them as content.
 - Bot headlines/names in `scenes/headline/headline_playtest.gd` and UI texts in `scenes/headline/*_skin.gd` (masthead "The Daily Mosquito", app name "skeetr", screen captions) were written by Claude: team to review/replace.
 - City 3D models and map layout (`scenes/city/`, `assets/shaders/building_windows.gdshader`): designed and built by Claude Code from primitive meshes, on request by Jaromir Prochazka. Art direction (NYC-inspired, low poly, bright saturated colours) given by Jaromir.
+- City life figures, animals, vehicles, props and poses (`scenes/city_life/`): built by Claude Code from primitive meshes, on request by rolloj.

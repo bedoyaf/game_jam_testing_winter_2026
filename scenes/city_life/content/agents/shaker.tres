@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_mlx18"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_truby"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_0i6dc"]
+
+[sub_resource type="Resource" id="Resource_ha703"]
+script = ExtResource("1_mlx18")
+body = 4
+thing = &"shaker"
+
+[resource]
+script = ExtResource("3_0i6dc")
+id = &"shaker"
+tags = Array[StringName]([&"thing"])
+looks = Array[ExtResource("1_mlx18")]([SubResource("Resource_ha703")])
+stationary = true

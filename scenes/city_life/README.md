@@ -1,0 +1,32 @@
+# City life (owner: rolloj)
+
+People, animals, vehicles and the incidents between them.
+
+**Try it:** run `test/city_life_test.tscn` with F6. Each button starts an incident and moves the camera to it. Other incidents keep starting on their own.
+
+## How it fits together
+- `CityLife` runs the agents. `IncidentDirector` (its child) picks which incident starts and when. `Props` holds splats and litter on the ground.
+- `content/city_catalog.tres` lists the population and the incidents. Incidents are in `content/incidents/`, agent types in `content/agents/`. Edit them in the inspector.
+- **Stimulus:** something agents notice nearby. An agent's `reactions` decide what it does, and a reaction can emit another stimulus, so one incident can set off others.
+- **Incident:** roles (recruited from the city or spawned) that play phases in order.
+- **Figure:** the visible body, built from simple shapes. Poses are in `figures/figure.gd` (the `action_name` values), props and worn extras in `figures/prop_library.gd`.
+
+Numbers marked `PLACEHOLDER` in the scripts, and the numbers in `content/`, are not team decisions yet.
+
+## City and environment
+`CityMapLayout.build()` describes `scenes/city/city_map.tscn`: sidewalk and crosswalk paths, two car loops and event spots. **If streets, sidewalks or curb props move in the map, update `city_map_layout.gd` too.** Agents follow these paths and have no collision of their own.
+
+Event spot tags: `plaza` (the eight dead ends), `road`, `park`, `wall`.
+
+## Using it in the game
+Instance `city_life.tscn` at the city's origin, set `catalog` to `content/city_catalog.tres`, and call `start(CityMapLayout.build(), seed)`.
+
+## Multiplayer
+- Only the simulating side should call `start()`. Set `simulating = false` elsewhere.
+- `agent_spawned` / `agent_removed` report agents, each with a stable `agent_id`. `stop()` resets the ids.
+- The visible state of an agent is `position`, `rotation.y`, `action_name`, `extras` and `tint`. Its random clothes depend only on `agent_id`.
+- `Props.dropped(kind, at)` reports splats; other clients can repeat `Props.drop(kind, at)`.
+- Creating agents on the other clients is not written yet. It depends on the authority model.
+
+## Other features
+Call `CityLife.emit_stimulus(kind, position, radius)` to make agents notice something a player does.

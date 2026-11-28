@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_aa7nn"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_h3b8s"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_p2eqi"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="4_1etne"]
+
+[sub_resource type="Resource" id="Resource_v6f7s"]
+script = ExtResource("2_h3b8s")
+role_name = &"first"
+kind = 2
+run = true
+stop_distance = 0.4
+
+[sub_resource type="Resource" id="Resource_ivhqi"]
+script = ExtResource("1_aa7nn")
+duration = 18.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_h3b8s")]([SubResource("Resource_v6f7s")])
+
+[sub_resource type="Resource" id="Resource_jvcrx"]
+script = ExtResource("2_h3b8s")
+role_name = &"first"
+action_name = &"stare"
+
+[sub_resource type="Resource" id="Resource_nq8tl"]
+script = ExtResource("1_aa7nn")
+duration = 18.0
+actions = Array[ExtResource("2_h3b8s")]([SubResource("Resource_jvcrx")])
+stimulus = &"wall"
+stimulus_radius = 16.0
+stimulus_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_j434k"]
+script = ExtResource("3_p2eqi")
+role_name = &"first"
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("4_1etne")
+id = &"20_wall_stare"
+location = 1
+spot_tags = Array[StringName]([&"wall"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_p2eqi")]([SubResource("Resource_j434k")])
+phases = Array[ExtResource("1_aa7nn")]([SubResource("Resource_ivhqi"), SubResource("Resource_nq8tl")])

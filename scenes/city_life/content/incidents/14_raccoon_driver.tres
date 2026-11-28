@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_ioxjo"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_wpvvp"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_adxxr"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/raccoon_car.tres" id="4_y3mvm"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_wyinx"]
+
+[sub_resource type="Resource" id="Resource_l3mu5"]
+script = ExtResource("2_wpvvp")
+role_name = &"car"
+kind = 5
+run = true
+action_name = &"swerve"
+
+[sub_resource type="Resource" id="Resource_fugko"]
+script = ExtResource("1_ioxjo")
+duration = 22.0
+actions = Array[ExtResource("2_wpvvp")]([SubResource("Resource_l3mu5")])
+stimulus = &"panic"
+stimulus_radius = 9.0
+stimulus_role = &"car"
+stimulus_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_sc1mp"]
+script = ExtResource("3_adxxr")
+role_name = &"car"
+source = 1
+definition = ExtResource("4_y3mvm")
+spawn_distance = 12.0
+
+[resource]
+script = ExtResource("5_wyinx")
+id = &"14_raccoon_driver"
+location = 1
+spot_tags = Array[StringName]([&"road"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_adxxr")]([SubResource("Resource_sc1mp")])
+phases = Array[ExtResource("1_ioxjo")]([SubResource("Resource_fugko")])
