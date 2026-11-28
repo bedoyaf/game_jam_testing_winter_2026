@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/city/city_map.tscn" id="1_erhvc"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_r1bdh"]
+
+[node name="PlayerTest" type="Node3D" unique_id=440851911]
+
+[node name="CityMap" type="Node3D" parent="." unique_id=477377627 instance=ExtResource("1_erhvc")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=870846909 instance=ExtResource("2_r1bdh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.15, 30)
