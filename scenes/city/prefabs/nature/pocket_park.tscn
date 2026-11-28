@@ -1,0 +1,125 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/city/prefabs/nature/tree.tscn" id="1_yfks1"]
+[ext_resource type="PackedScene" path="res://scenes/city/prefabs/street/bench.tscn" id="2_d60n5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xro32"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.41960785, 0.83137256, 0.14509805, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n3x4t"]
+material = SubResource("StandardMaterial3D_xro32")
+size = Vector3(5, 0.1, 11.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wihyf"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.78431374, 0.33333334, 0.23921569, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rik5x"]
+material = SubResource("StandardMaterial3D_wihyf")
+size = Vector3(14, 5, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wb5cl"]
+size = Vector3(14, 5, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xkuc7"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.105882354, 0.2627451, 0.19607843, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ct1nw"]
+material = SubResource("StandardMaterial3D_xkuc7")
+size = Vector3(4.6, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ni1m2"]
+size = Vector3(4.6, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_au5fg"]
+size = Vector3(4.6, 1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gfl5i"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.18431373, 0.7490196, 0.44313726, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q55op"]
+_surfaces = [{
+"aabb": AABB(-0.69282037, -0.6, -0.8, 1.3856407, 1.2, 1.6),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_gfl5i"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 108,
+"vertex_data": PackedByteArray("AAAAAJqZGT8AAAAA6NP6PiM52T7C0JA+AAAAACM52T7D0BA/AAAAAJqZGT8AAACA59P6PiM52T7D0JC+6NP6PiM52T7C0JA+AAAAAJqZGT8AAACARbyfJCM52T7D0BC/59P6PiM52T7D0JC+AAAAgJqZGT8AAACA6NP6viM52T7A0JC+RbyfJCM52T7D0BC/AAAAgJqZGT8AAAAA6NP6viM52T7A0JA+6NP6viM52T7A0JC+AAAAAJqZGT8AAAAAAAAAACM52T7D0BA/6NP6viM52T7A0JA+AAAAACM52T7D0BA/6NP6PiM52T7C0JA+AAAAAM1sKSTNzEw/6NP6PiM52T7C0JA+rVwxP81sKSTMzMw+AAAAAM1sKSTNzEw/6NP6PiM52T7C0JA+59P6PiM52T7D0JC+rVwxP81sKSTMzMw+59P6PiM52T7D0JC+rFwxP81sKSTPzMy+rVwxP81sKSTMzMw+59P6PiM52T7D0JC+RbyfJCM52T7D0BC/rFwxP81sKSTPzMy+RbyfJCM52T7D0BC/Z+bhJM1sKSTNzEy/rFwxP81sKSTPzMy+RbyfJCM52T7D0BC/6NP6viM52T7A0JC+Z+bhJM1sKSTNzEy/6NP6viM52T7A0JC+rVwxv81sKSTKzMy+Z+bhJM1sKSTNzEy/6NP6viM52T7A0JC+6NP6viM52T7A0JA+rVwxv81sKSTKzMy+6NP6viM52T7A0JA+rVwxv81sKSTKzMw+rVwxv81sKSTKzMy+6NP6viM52T7A0JA+AAAAACM52T7D0BA/rVwxv81sKSTKzMw+AAAAACM52T7D0BA/AAAAAM1sKSTNzEw/rVwxv81sKSTKzMw+AAAAAM1sKSTNzEw/rVwxP81sKSTMzMw+AAAAACM52b7D0BA/rVwxP81sKSTMzMw+6NP6PiM52b7C0JA+AAAAACM52b7D0BA/rVwxP81sKSTMzMw+rFwxP81sKSTPzMy+6NP6PiM52b7C0JA+rFwxP81sKSTPzMy+59P6PiM52b7D0JC+6NP6PiM52b7C0JA+rFwxP81sKSTPzMy+Z+bhJM1sKSTNzEy/59P6PiM52b7D0JC+Z+bhJM1sKSTNzEy/RbyfJCM52b7D0BC/59P6PiM52b7D0JC+Z+bhJM1sKSTNzEy/rVwxv81sKSTKzMy+RbyfJCM52b7D0BC/rVwxv81sKSTKzMy+6NP6viM52b7A0JC+RbyfJCM52b7D0BC/rVwxv81sKSTKzMy+rVwxv81sKSTKzMw+6NP6viM52b7A0JC+rVwxv81sKSTKzMw+6NP6viM52b7A0JA+6NP6viM52b7A0JC+rVwxv81sKSTKzMw+AAAAAM1sKSTNzEw/6NP6viM52b7A0JA+AAAAAM1sKSTNzEw/AAAAACM52b7D0BA/6NP6viM52b7A0JA+AAAAACM52b7D0BA/6NP6PiM52b7C0JA+AAAAAJqZGb8AAAAA6NP6PiM52b7C0JA+59P6PiM52b7D0JC+AAAAAJqZGb8AAAAA59P6PiM52b7D0JC+RbyfJCM52b7D0BC/AAAAAJqZGb8AAACARbyfJCM52b7D0BC/6NP6viM52b7A0JC+AAAAAJqZGb8AAACA6NP6viM52b7A0JC+6NP6viM52b7A0JA+AAAAgJqZGb8AAACA6NP6viM52b7A0JA+AAAAACM52b7D0BA/AAAAgJqZGb8AAAAAZ4/m1cckk8Nnj+bVxySTw2eP5tXHJJPDyqEz3vEpbs/KoTPe8Sluz8qhM97xKW7PF6qW8B8ItdEXqpbwHwi10ReqlvAfCLXR51WW8O4V9qnnVZbw7hX2qedVlvDuFfapNF4z3vEpj7A0XjPe8SmPsDReM97xKY+wl3Dm1aoys7SXcObVqjKztJdw5tWqMrO0sqIxoeJRMq6yojGh4lEyrrKiMaHiUTKusqIxoeJRMq6yojGh4lEyrrKiMaHiUTKuldZpqdhu7dGV1mmp2G7t0ZXWaanYbu3RldZpqdhu7dGV1mmp2G7t0ZXWaanYbu3Rzd5L3aK13Y7N3kvdorXdjs3eS92itd2Ozd5L3aK13Y7N3kvdorXdjs3eS92itd2OMSFL3cBFVJcxIUvdwEVUlzEhS93ARVSXMSFL3cBFVJcxIUvdwEVUlzEhS93ARVSXaSlpqdhuEK5pKWmp2G4QrmkpaanYbhCuaSlpqdhuEK5pKWmp2G4QrmkpaanYbhCuTF0xoRKO651MXTGhEo7rnUxdMaESjuudTF0xoRKO651MXTGhEo7rnUxdMaESjuudsqLNXsBFVJeyos1ewEVUl7KizV7ARVSXsqLNXsBFVJeyos1ewEVUl7KizV7ARVSXldaVVthuEK6V1pVW2G4QrpXWlVbYbhCuldaVVthuEK6V1pVW2G4QrpXWlVbYbhCuzd6zIhKO653N3rMiEo7rnc3esyISjuudzd6zIhKO653N3rMiEo7rnc3esyISjuudMSGzIuJRMq4xIbMi4lEyrjEhsyLiUTKuMSGzIuJRMq4xIbMi4lEyrjEhsyLiUTKuaSmVVthu7dFpKZVW2G7t0WkplVbYbu3RaSmVVthu7dFpKZVW2G7t0WkplVbYbu3RTF3NXqK13Y5MXc1eorXdjkxdzV6itd2OTF3NXqK13Y5MXc1eorXdjkxdzV6itd2OZ48YKu4V9qlnjxgq7hX2qWePGCruFfapyqHLIfEpj7DKocsh8SmPsMqhyyHxKY+wF6poD6oys7QXqmgPqjKztBeqaA+qMrO051VoD8ckk8PnVWgPxySTw+dVaA/HJJPDNF7LIfEpbs80Xssh8SluzzReyyHxKW7Pl3AYKh8ItdGXcBgqHwi10ZdwGCofCLXR")
+}]
+
+[node name="PocketPark" type="StaticBody3D" unique_id=356876338]
+
+[node name="GrassLeft" type="MeshInstance3D" parent="." unique_id=1438763769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.05, -7.25)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_n3x4t")
+
+[node name="GrassRight" type="MeshInstance3D" parent="." unique_id=1863575964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.05, -7.25)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_n3x4t")
+
+[node name="BackWall" type="MeshInstance3D" parent="." unique_id=1945958174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -13.7)
+mesh = SubResource("BoxMesh_rik5x")
+
+[node name="BackWallCollision" type="CollisionShape3D" parent="." unique_id=982478435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -13.7)
+shape = SubResource("BoxShape3D_wb5cl")
+
+[node name="FenceLeft" type="MeshInstance3D" parent="." unique_id=1564836733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.5, -0.4)
+mesh = SubResource("BoxMesh_ct1nw")
+
+[node name="FenceRight" type="MeshInstance3D" parent="." unique_id=1161461900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.5, -0.4)
+mesh = SubResource("BoxMesh_ct1nw")
+
+[node name="FenceLeftCollision" type="CollisionShape3D" parent="." unique_id=664270115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.5, -0.4)
+shape = SubResource("BoxShape3D_ni1m2")
+
+[node name="FenceRightCollision" type="CollisionShape3D" parent="." unique_id=1602791094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.5, -0.4)
+shape = SubResource("BoxShape3D_au5fg")
+
+[node name="Bush1" type="MeshInstance3D" parent="." unique_id=299073314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.6, -2.5)
+cast_shadow = 0
+visibility_range_end = 80.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("ArrayMesh_q55op")
+
+[node name="Bush2" type="MeshInstance3D" parent="." unique_id=1632207725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.6, -12)
+cast_shadow = 0
+visibility_range_end = 80.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("ArrayMesh_q55op")
+
+[node name="Bush3" type="MeshInstance3D" parent="." unique_id=1908545996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.6, -12.2)
+cast_shadow = 0
+visibility_range_end = 80.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("ArrayMesh_q55op")
+
+[node name="Tree1" type="StaticBody3D" parent="." unique_id=1055387409 instance=ExtResource("1_yfks1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.1, -8.5)
+
+[node name="Tree2" type="StaticBody3D" parent="." unique_id=1866290346 instance=ExtResource("1_yfks1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.1, -5)
+
+[node name="Bench1" type="StaticBody3D" parent="." unique_id=414237024 instance=ExtResource("2_d60n5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7, 0, -6.5)
+
+[node name="Bench2" type="StaticBody3D" parent="." unique_id=1489493723 instance=ExtResource("2_d60n5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7, 0, -10)

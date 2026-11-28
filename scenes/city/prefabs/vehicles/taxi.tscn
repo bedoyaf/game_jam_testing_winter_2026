@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y28vj"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(1, 0.8, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t6kxr"]
+material = SubResource("StandardMaterial3D_y28vj")
+size = Vector3(1.9, 0.7, 4.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kw6uj"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.5568628, 0.7921569, 0.9019608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_whatv"]
+material = SubResource("StandardMaterial3D_kw6uj")
+size = Vector3(1.7, 0.6, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wc04"]
+diffuse_mode = 1
+specular_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_83m4p"]
+material = SubResource("StandardMaterial3D_4wc04")
+size = Vector3(0.6, 0.2, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc7pw"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rsd2l"]
+material = SubResource("StandardMaterial3D_sc7pw")
+top_radius = 0.36
+bottom_radius = 0.36
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mdh1c"]
+size = Vector3(1.9, 1.7, 4.4)
+
+[node name="Taxi" type="StaticBody3D" unique_id=430677836]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2120852807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_t6kxr")
+
+[node name="Cabin" type="MeshInstance3D" parent="." unique_id=1331090646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.2)
+mesh = SubResource("BoxMesh_whatv")
+
+[node name="RoofSign" type="MeshInstance3D" parent="." unique_id=1176487833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.2)
+cast_shadow = 0
+visibility_range_end = 80.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_83m4p")
+
+[node name="WheelsFront" type="MeshInstance3D" parent="." unique_id=265115153]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.36, -1.4)
+cast_shadow = 0
+visibility_range_end = 80.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("CylinderMesh_rsd2l")
+
+[node name="WheelsRear" type="MeshInstance3D" parent="." unique_id=946096095]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.36, 1.4)
+cast_shadow = 0
+visibility_range_end = 80.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("CylinderMesh_rsd2l")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1619629004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_mdh1c")

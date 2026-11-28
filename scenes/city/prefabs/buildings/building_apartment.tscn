@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/building_windows.gdshader" id="1_ru0g5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2g25"]
+render_priority = 0
+shader = ExtResource("1_ru0g5")
+shader_parameter/wall_color = Color(0.18039216, 0.76862746, 0.7137255, 1)
+shader_parameter/window_color = Color(0.62352943, 0.84705883, 1, 1)
+shader_parameter/roof_color = Color(0.7882353, 0.80784315, 0.8392157, 1)
+shader_parameter/window_spacing = 2.0
+shader_parameter/floor_height = 3.0
+shader_parameter/window_size = Vector2(1, 1.6)
+shader_parameter/window_sill = 0.7
+shader_parameter/ground_floor_height = 4.0
+shader_parameter/storefront = true
+shader_parameter/window_variation = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_h0bgg"]
+material = SubResource("ShaderMaterial_m2g25")
+size = Vector3(14, 22, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18j0d"]
+size = Vector3(14, 22, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hl1l"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(1, 0.972549, 0.90588236, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6imti"]
+material = SubResource("StandardMaterial3D_1hl1l")
+size = Vector3(14, 0.6, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnxck"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.16862746, 0.1764706, 0.25882354, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5pql"]
+material = SubResource("StandardMaterial3D_fnxck")
+size = Vector3(2.6, 1.2, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cl6ut"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.627451, 0.32156864, 0.1764706, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_klxrq"]
+material = SubResource("StandardMaterial3D_cl6ut")
+top_radius = 1.4
+bottom_radius = 1.4
+height = 2.6
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ppjj2"]
+material = SubResource("StandardMaterial3D_cl6ut")
+top_radius = 0.0
+bottom_radius = 1.6
+height = 1.2
+radial_segments = 8
+rings = 0
+
+[node name="Apartment" type="StaticBody3D" unique_id=1840582130]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1493646401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -9)
+mesh = SubResource("BoxMesh_h0bgg")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=979497157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -9)
+shape = SubResource("BoxShape3D_18j0d")
+
+[node name="Cornice" type="MeshInstance3D" parent="." unique_id=1490664565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.7, 0.2)
+mesh = SubResource("BoxMesh_6imti")
+
+[node name="TowerStand" type="MeshInstance3D" parent="." unique_id=1388660394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 22.6, -12)
+mesh = SubResource("BoxMesh_r5pql")
+
+[node name="TowerTank" type="MeshInstance3D" parent="." unique_id=250295909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 24.5, -12)
+mesh = SubResource("CylinderMesh_klxrq")
+
+[node name="TowerRoof" type="MeshInstance3D" parent="." unique_id=801167662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 26.4, -12)
+mesh = SubResource("CylinderMesh_ppjj2")
