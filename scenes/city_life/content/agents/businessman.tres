@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_xslp7"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_klac8"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_kjcw5"]
+
+[sub_resource type="Resource" id="Resource_4g2b7"]
+script = ExtResource("1_xslp7")
+top = Color(0.2, 0.22, 0.28, 1)
+bottom = Color(0.18, 0.2, 0.25, 1)
+extras = Array[StringName]([&"bow_tie"])
+
+[sub_resource type="Resource" id="Resource_abbxv"]
+script = ExtResource("2_klac8")
+stimulus = &"car_hit"
+response = 4
+duration = 5.0
+launch_power = 9.0
+
+[sub_resource type="Resource" id="Resource_xuuoq"]
+script = ExtResource("2_klac8")
+stimulus = &"butt_bump"
+response = 4
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_eq5xh"]
+script = ExtResource("2_klac8")
+stimulus = &"vomit"
+chance = 0.8
+cooldown = 40.0
+action_name = &"puke"
+drops_prop = &"puke_puddle"
+adds_extra = &"vomit_stream"
+emits_stimulus = &"vomit"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_6b1qj"]
+script = ExtResource("2_klac8")
+stimulus = &"fart"
+response = 3
+chance = 0.45
+duration = 6.0
+
+[sub_resource type="Resource" id="Resource_50j00"]
+script = ExtResource("2_klac8")
+stimulus = &"fart"
+response = 0
+duration = 6.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_al3e8"]
+script = ExtResource("2_klac8")
+stimulus = &"disgust"
+response = 0
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_hn04e"]
+script = ExtResource("2_klac8")
+stimulus = &"disgust"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_epu8u"]
+script = ExtResource("2_klac8")
+stimulus = &"splat"
+response = 0
+duration = 5.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_eg2og"]
+script = ExtResource("2_klac8")
+stimulus = &"tpose"
+chance = 0.85
+duration = 10.0
+cooldown = 30.0
+action_name = &"tpose"
+emits_stimulus = &"tpose"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_fxr3o"]
+script = ExtResource("2_klac8")
+stimulus = &"shockwave"
+response = 4
+chance = 0.3
+duration = 3.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_hmvm7"]
+script = ExtResource("2_klac8")
+stimulus = &"shockwave"
+duration = 5.0
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_y2khd"]
+script = ExtResource("2_klac8")
+stimulus = &"sewage"
+response = 0
+duration = 6.0
+action_name = &"flail"
+tint = Color(0.42, 0.32, 0.12, 1)
+emits_stimulus = &"panic"
+
+[sub_resource type="Resource" id="Resource_6n0fg"]
+script = ExtResource("2_klac8")
+stimulus = &"panic"
+response = 0
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_eyshx"]
+script = ExtResource("2_klac8")
+stimulus = &"wall"
+response = 1
+chance = 0.7
+duration = 12.0
+cooldown = 30.0
+emits_stimulus = &"wall"
+emits_radius = 8.0
+
+[sub_resource type="Resource" id="Resource_hqjl5"]
+script = ExtResource("2_klac8")
+stimulus = &"spectacle"
+response = 1
+chance = 0.4
+duration = 7.0
+cooldown = 25.0
+
+[sub_resource type="Resource" id="Resource_4dwph"]
+script = ExtResource("2_klac8")
+stimulus = &"spectacle"
+action_name = &"laugh"
+
+[resource]
+script = ExtResource("3_kjcw5")
+id = &"businessman"
+tags = Array[StringName]([&"person", &"businessman"])
+looks = Array[ExtResource("1_xslp7")]([SubResource("Resource_4g2b7")])
+reactions = Array[ExtResource("2_klac8")]([SubResource("Resource_abbxv"), SubResource("Resource_xuuoq"), SubResource("Resource_eq5xh"), SubResource("Resource_6b1qj"), SubResource("Resource_50j00"), SubResource("Resource_al3e8"), SubResource("Resource_hn04e"), SubResource("Resource_epu8u"), SubResource("Resource_eg2og"), SubResource("Resource_fxr3o"), SubResource("Resource_hmvm7"), SubResource("Resource_y2khd"), SubResource("Resource_6n0fg"), SubResource("Resource_eyshx"), SubResource("Resource_hqjl5"), SubResource("Resource_4dwph")])
+path_spread = 0.45

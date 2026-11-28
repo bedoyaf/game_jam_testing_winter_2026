@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_2ygrt"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_01jy6"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_wnhg1"]
+
+[sub_resource type="Resource" id="Resource_nb0ld"]
+script = ExtResource("1_2ygrt")
+
+[sub_resource type="Resource" id="Resource_c7rk0"]
+script = ExtResource("1_2ygrt")
+scale = Vector3(0.95, 1.06, 0.95)
+
+[sub_resource type="Resource" id="Resource_4jnqo"]
+script = ExtResource("1_2ygrt")
+scale = Vector3(1.15, 0.97, 1.15)
+
+[sub_resource type="Resource" id="Resource_6fp6t"]
+script = ExtResource("2_01jy6")
+stimulus = &"car_hit"
+response = 4
+duration = 5.0
+launch_power = 9.0
+
+[sub_resource type="Resource" id="Resource_1df75"]
+script = ExtResource("2_01jy6")
+stimulus = &"butt_bump"
+response = 4
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_v3gfu"]
+script = ExtResource("2_01jy6")
+stimulus = &"vomit"
+chance = 0.8
+cooldown = 40.0
+action_name = &"puke"
+drops_prop = &"puke_puddle"
+adds_extra = &"vomit_stream"
+emits_stimulus = &"vomit"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_l55y4"]
+script = ExtResource("2_01jy6")
+stimulus = &"fart"
+response = 3
+chance = 0.45
+duration = 6.0
+
+[sub_resource type="Resource" id="Resource_8bl2h"]
+script = ExtResource("2_01jy6")
+stimulus = &"fart"
+response = 0
+duration = 6.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_msylu"]
+script = ExtResource("2_01jy6")
+stimulus = &"disgust"
+response = 0
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_gma3j"]
+script = ExtResource("2_01jy6")
+stimulus = &"disgust"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_6726o"]
+script = ExtResource("2_01jy6")
+stimulus = &"splat"
+response = 0
+duration = 5.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_0rft2"]
+script = ExtResource("2_01jy6")
+stimulus = &"tpose"
+chance = 0.85
+duration = 10.0
+cooldown = 30.0
+action_name = &"tpose"
+emits_stimulus = &"tpose"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_ney26"]
+script = ExtResource("2_01jy6")
+stimulus = &"shockwave"
+response = 4
+chance = 0.3
+duration = 3.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_kqemp"]
+script = ExtResource("2_01jy6")
+stimulus = &"shockwave"
+duration = 5.0
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_iw06t"]
+script = ExtResource("2_01jy6")
+stimulus = &"sewage"
+response = 0
+duration = 6.0
+action_name = &"flail"
+tint = Color(0.42, 0.32, 0.12, 1)
+emits_stimulus = &"panic"
+
+[sub_resource type="Resource" id="Resource_ge5h1"]
+script = ExtResource("2_01jy6")
+stimulus = &"panic"
+response = 0
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_wydkb"]
+script = ExtResource("2_01jy6")
+stimulus = &"wall"
+response = 1
+chance = 0.7
+duration = 12.0
+cooldown = 30.0
+emits_stimulus = &"wall"
+emits_radius = 8.0
+
+[sub_resource type="Resource" id="Resource_fc4qt"]
+script = ExtResource("2_01jy6")
+stimulus = &"spectacle"
+response = 1
+chance = 0.4
+duration = 7.0
+cooldown = 25.0
+
+[sub_resource type="Resource" id="Resource_k7cs2"]
+script = ExtResource("2_01jy6")
+stimulus = &"spectacle"
+action_name = &"laugh"
+
+[resource]
+script = ExtResource("3_wnhg1")
+id = &"pedestrian"
+tags = Array[StringName]([&"person"])
+looks = Array[ExtResource("1_2ygrt")]([SubResource("Resource_nb0ld"), SubResource("Resource_c7rk0"), SubResource("Resource_4jnqo")])
+reactions = Array[ExtResource("2_01jy6")]([SubResource("Resource_6fp6t"), SubResource("Resource_1df75"), SubResource("Resource_v3gfu"), SubResource("Resource_l55y4"), SubResource("Resource_8bl2h"), SubResource("Resource_msylu"), SubResource("Resource_gma3j"), SubResource("Resource_6726o"), SubResource("Resource_0rft2"), SubResource("Resource_ney26"), SubResource("Resource_kqemp"), SubResource("Resource_iw06t"), SubResource("Resource_ge5h1"), SubResource("Resource_wydkb"), SubResource("Resource_fc4qt"), SubResource("Resource_k7cs2")])
+path_spread = 0.45

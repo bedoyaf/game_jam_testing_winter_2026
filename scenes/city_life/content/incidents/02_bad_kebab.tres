@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_fppm6"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_qo5eg"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_budbu"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="4_pwu4r"]
+
+[sub_resource type="Resource" id="Resource_7x0qo"]
+script = ExtResource("2_qo5eg")
+role_name = &"victim"
+add_extras = Array[StringName]([&"kebab"])
+
+[sub_resource type="Resource" id="Resource_ha8la"]
+script = ExtResource("1_fppm6")
+duration = 2.5
+actions = Array[ExtResource("2_qo5eg")]([SubResource("Resource_7x0qo")])
+
+[sub_resource type="Resource" id="Resource_q2ei6"]
+script = ExtResource("2_qo5eg")
+role_name = &"victim"
+action_name = &"puke"
+add_extras = Array[StringName]([&"vomit_stream"])
+remove_extras = Array[StringName]([&"kebab"])
+drop_prop = &"puke_puddle"
+
+[sub_resource type="Resource" id="Resource_0f11h"]
+script = ExtResource("1_fppm6")
+actions = Array[ExtResource("2_qo5eg")]([SubResource("Resource_q2ei6")])
+stimulus = &"vomit"
+stimulus_radius = 9.0
+stimulus_role = &"victim"
+
+[sub_resource type="Resource" id="Resource_0s283"]
+script = ExtResource("2_qo5eg")
+role_name = &"victim"
+action_name = &"cry"
+remove_extras = Array[StringName]([&"vomit_stream"])
+
+[sub_resource type="Resource" id="Resource_4yxvm"]
+script = ExtResource("1_fppm6")
+duration = 3.0
+actions = Array[ExtResource("2_qo5eg")]([SubResource("Resource_0s283")])
+
+[sub_resource type="Resource" id="Resource_s5cck"]
+script = ExtResource("3_budbu")
+role_name = &"victim"
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("4_pwu4r")
+id = &"02_bad_kebab"
+recruit_radius = 45.0
+roles = Array[ExtResource("3_budbu")]([SubResource("Resource_s5cck")])
+phases = Array[ExtResource("1_fppm6")]([SubResource("Resource_ha8la"), SubResource("Resource_0f11h"), SubResource("Resource_4yxvm")])

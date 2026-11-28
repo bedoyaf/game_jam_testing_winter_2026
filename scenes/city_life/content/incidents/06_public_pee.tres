@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_5r24g"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_42hn0"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_nu2r4"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/granny.tres" id="4_el0qp"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_u0ta1"]
+
+[sub_resource type="Resource" id="Resource_2vfr0"]
+script = ExtResource("2_42hn0")
+role_name = &"peer"
+kind = 2
+run = true
+stop_distance = 0.4
+
+[sub_resource type="Resource" id="Resource_teogx"]
+script = ExtResource("1_5r24g")
+duration = 20.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_42hn0")]([SubResource("Resource_2vfr0")])
+
+[sub_resource type="Resource" id="Resource_enuxl"]
+script = ExtResource("2_42hn0")
+role_name = &"peer"
+action_name = &"pee"
+add_extras = Array[StringName]([&"pee_stream"])
+drop_prop = &"pee_puddle"
+
+[sub_resource type="Resource" id="Resource_06ev0"]
+script = ExtResource("2_42hn0")
+role_name = &"granny"
+kind = 1
+target_role = &"peer"
+run = true
+add_extras = Array[StringName]([&"handbag"])
+
+[sub_resource type="Resource" id="Resource_gjkcs"]
+script = ExtResource("1_5r24g")
+actions = Array[ExtResource("2_42hn0")]([SubResource("Resource_enuxl"), SubResource("Resource_06ev0")])
+
+[sub_resource type="Resource" id="Resource_aqw7o"]
+script = ExtResource("2_42hn0")
+role_name = &"peer"
+kind = 3
+target_role = &"granny"
+run = true
+action_name = &"flail"
+remove_extras = Array[StringName]([&"pee_stream"])
+
+[sub_resource type="Resource" id="Resource_rhk2e"]
+script = ExtResource("2_42hn0")
+role_name = &"granny"
+kind = 1
+target_role = &"peer"
+run = true
+stop_distance = 0.6
+
+[sub_resource type="Resource" id="Resource_no0kp"]
+script = ExtResource("1_5r24g")
+duration = 10.0
+actions = Array[ExtResource("2_42hn0")]([SubResource("Resource_aqw7o"), SubResource("Resource_rhk2e")])
+stimulus = &"spectacle"
+stimulus_role = &"peer"
+
+[sub_resource type="Resource" id="Resource_qvgfk"]
+script = ExtResource("3_nu2r4")
+role_name = &"peer"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_ku2dl"]
+script = ExtResource("3_nu2r4")
+role_name = &"granny"
+source = 1
+definition = ExtResource("4_el0qp")
+spawn_distance = 14.0
+join_phase = 1
+
+[resource]
+script = ExtResource("5_u0ta1")
+id = &"06_public_pee"
+location = 1
+spot_tags = Array[StringName]([&"wall"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_nu2r4")]([SubResource("Resource_qvgfk"), SubResource("Resource_ku2dl")])
+phases = Array[ExtResource("1_5r24g")]([SubResource("Resource_teogx"), SubResource("Resource_gjkcs"), SubResource("Resource_no0kp")])

@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_tbrkf"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_gvvio"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_6emll"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/identical_man.tres" id="4_mdbse"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_pj6m1"]
+
+[sub_resource type="Resource" id="Resource_nleqr"]
+script = ExtResource("2_gvvio")
+role_name = &"a"
+target_role = &"b"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_wo12a"]
+script = ExtResource("2_gvvio")
+role_name = &"b"
+target_role = &"a"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_0mi81"]
+script = ExtResource("1_tbrkf")
+duration = 4.0
+actions = Array[ExtResource("2_gvvio")]([SubResource("Resource_nleqr"), SubResource("Resource_wo12a")])
+
+[sub_resource type="Resource" id="Resource_yq0rg"]
+script = ExtResource("2_gvvio")
+role_name = &"more"
+kind = 2
+run = true
+stop_distance = 0.3
+ring = 2.2
+
+[sub_resource type="Resource" id="Resource_o4y5w"]
+script = ExtResource("1_tbrkf")
+duration = 8.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_gvvio")]([SubResource("Resource_yq0rg")])
+
+[sub_resource type="Resource" id="Resource_u0s6s"]
+script = ExtResource("2_gvvio")
+role_name = &"more"
+target_role = &"a"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_widhe"]
+script = ExtResource("2_gvvio")
+role_name = &"even_more"
+kind = 2
+run = true
+stop_distance = 0.3
+ring = 2.8
+
+[sub_resource type="Resource" id="Resource_l3hen"]
+script = ExtResource("1_tbrkf")
+duration = 8.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_gvvio")]([SubResource("Resource_u0s6s"), SubResource("Resource_widhe")])
+
+[sub_resource type="Resource" id="Resource_j1f5f"]
+script = ExtResource("2_gvvio")
+role_name = &"even_more"
+target_role = &"b"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_5catn"]
+script = ExtResource("1_tbrkf")
+duration = 9.0
+actions = Array[ExtResource("2_gvvio")]([SubResource("Resource_j1f5f")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_1bdna"]
+script = ExtResource("3_6emll")
+role_name = &"a"
+source = 1
+definition = ExtResource("4_mdbse")
+spawn_offset = Vector3(-1.2, 0, 0)
+
+[sub_resource type="Resource" id="Resource_flfsj"]
+script = ExtResource("3_6emll")
+role_name = &"b"
+source = 1
+definition = ExtResource("4_mdbse")
+spawn_offset = Vector3(1.2, 0, 0)
+
+[sub_resource type="Resource" id="Resource_wf4ff"]
+script = ExtResource("3_6emll")
+role_name = &"more"
+source = 1
+count = 3
+definition = ExtResource("4_mdbse")
+spawn_distance = 12.0
+join_phase = 1
+
+[sub_resource type="Resource" id="Resource_l71rf"]
+script = ExtResource("3_6emll")
+role_name = &"even_more"
+source = 1
+count = 4
+definition = ExtResource("4_mdbse")
+spawn_distance = 14.0
+join_phase = 2
+
+[resource]
+script = ExtResource("5_pj6m1")
+id = &"19_identical_men"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_6emll")]([SubResource("Resource_1bdna"), SubResource("Resource_flfsj"), SubResource("Resource_wf4ff"), SubResource("Resource_l71rf")])
+phases = Array[ExtResource("1_tbrkf")]([SubResource("Resource_0mi81"), SubResource("Resource_o4y5w"), SubResource("Resource_l3hen"), SubResource("Resource_5catn")])

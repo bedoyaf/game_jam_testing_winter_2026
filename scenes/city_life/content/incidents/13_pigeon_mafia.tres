@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_cm5ih"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_vas7v"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_pjtqe"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/pigeon.tres" id="4_mknl4"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_mo6tt"]
+
+[sub_resource type="Resource" id="Resource_1qj1n"]
+script = ExtResource("2_vas7v")
+role_name = &"man"
+kind = 2
+run = true
+stop_distance = 0.4
+add_extras = Array[StringName]([&"sandwich"])
+
+[sub_resource type="Resource" id="Resource_vgk03"]
+script = ExtResource("1_cm5ih")
+duration = 18.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_vas7v")]([SubResource("Resource_1qj1n")])
+
+[sub_resource type="Resource" id="Resource_qs7fi"]
+script = ExtResource("2_vas7v")
+role_name = &"man"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_reufu"]
+script = ExtResource("2_vas7v")
+role_name = &"pigeons"
+kind = 2
+stop_distance = 0.2
+ring = 1.6
+
+[sub_resource type="Resource" id="Resource_juqs2"]
+script = ExtResource("1_cm5ih")
+duration = 6.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_vas7v")]([SubResource("Resource_qs7fi"), SubResource("Resource_reufu")])
+
+[sub_resource type="Resource" id="Resource_xxqdf"]
+script = ExtResource("2_vas7v")
+role_name = &"man"
+action_name = &"cower"
+
+[sub_resource type="Resource" id="Resource_kkgjw"]
+script = ExtResource("2_vas7v")
+role_name = &"pigeons"
+target_role = &"man"
+action_name = &"scream"
+
+[sub_resource type="Resource" id="Resource_2houl"]
+script = ExtResource("1_cm5ih")
+actions = Array[ExtResource("2_vas7v")]([SubResource("Resource_xxqdf"), SubResource("Resource_kkgjw")])
+stimulus = &"spectacle"
+stimulus_radius = 14.0
+
+[sub_resource type="Resource" id="Resource_6hayd"]
+script = ExtResource("2_vas7v")
+role_name = &"man"
+kind = 3
+target_role = &"pigeons"
+run = true
+action_name = &"flail"
+remove_extras = Array[StringName]([&"sandwich"])
+drop_prop = &"dropped_sandwich"
+
+[sub_resource type="Resource" id="Resource_44tu3"]
+script = ExtResource("2_vas7v")
+role_name = &"pigeons"
+kind = 2
+stop_distance = 0.2
+ring = 0.7
+action_name = &"peck"
+
+[sub_resource type="Resource" id="Resource_eiul5"]
+script = ExtResource("1_cm5ih")
+duration = 9.0
+actions = Array[ExtResource("2_vas7v")]([SubResource("Resource_6hayd"), SubResource("Resource_44tu3")])
+
+[sub_resource type="Resource" id="Resource_kmc42"]
+script = ExtResource("3_pjtqe")
+role_name = &"man"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_fxhac"]
+script = ExtResource("3_pjtqe")
+role_name = &"pigeons"
+source = 1
+count = 20
+definition = ExtResource("4_mknl4")
+spawn_ring = 4.5
+join_phase = 1
+
+[resource]
+script = ExtResource("5_mo6tt")
+id = &"13_pigeon_mafia"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_pjtqe")]([SubResource("Resource_kmc42"), SubResource("Resource_fxhac")])
+phases = Array[ExtResource("1_cm5ih")]([SubResource("Resource_vgk03"), SubResource("Resource_juqs2"), SubResource("Resource_2houl"), SubResource("Resource_eiul5")])

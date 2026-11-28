@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_71cdm"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_3wi8q"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_0ktqd"]
+
+[sub_resource type="Resource" id="Resource_m164a"]
+script = ExtResource("1_71cdm")
+body = 3
+scale = Vector3(1.1, 1.2, 1.2)
+top = Color(0.5, 0.42, 0.2, 1)
+extras = Array[StringName]([&"sewage_tank"])
+
+[resource]
+script = ExtResource("3_0ktqd")
+id = &"sewage_truck"
+tags = Array[StringName]([&"vehicle"])
+looks = Array[ExtResource("1_71cdm")]([SubResource("Resource_m164a")])
+network = 1
+walk_speed = 6.0
+run_speed = 9.0
+contact_stimulus = &"car_hit"
+contact_radius = 2.0

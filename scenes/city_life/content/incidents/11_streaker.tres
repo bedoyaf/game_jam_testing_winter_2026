@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_8bgqw"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_e0bxb"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_xehtc"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/streaker.tres" id="4_snyke"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/police.tres" id="5_oj35a"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_c1kxb"]
+
+[sub_resource type="Resource" id="Resource_hq8ib"]
+script = ExtResource("2_e0bxb")
+role_name = &"streaker"
+kind = 5
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_owdr0"]
+script = ExtResource("2_e0bxb")
+role_name = &"police"
+kind = 1
+target_role = &"streaker"
+run = true
+stop_distance = 0.4
+ring = 1.0
+
+[sub_resource type="Resource" id="Resource_e4na0"]
+script = ExtResource("1_8bgqw")
+duration = 16.0
+actions = Array[ExtResource("2_e0bxb")]([SubResource("Resource_hq8ib"), SubResource("Resource_owdr0")])
+stimulus = &"spectacle"
+stimulus_radius = 8.0
+stimulus_role = &"streaker"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_4kob8"]
+script = ExtResource("2_e0bxb")
+role_name = &"streaker"
+kind = 4
+
+[sub_resource type="Resource" id="Resource_cgw3u"]
+script = ExtResource("2_e0bxb")
+role_name = &"police"
+kind = 1
+target_role = &"streaker"
+run = true
+stop_distance = 0.4
+ring = 1.2
+
+[sub_resource type="Resource" id="Resource_xo2pv"]
+script = ExtResource("1_8bgqw")
+duration = 4.0
+actions = Array[ExtResource("2_e0bxb")]([SubResource("Resource_4kob8"), SubResource("Resource_cgw3u")])
+
+[sub_resource type="Resource" id="Resource_ibvpq"]
+script = ExtResource("2_e0bxb")
+role_name = &"police"
+target_role = &"streaker"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_g0ost"]
+script = ExtResource("1_8bgqw")
+duration = 4.0
+actions = Array[ExtResource("2_e0bxb")]([SubResource("Resource_ibvpq")])
+
+[sub_resource type="Resource" id="Resource_3y8n0"]
+script = ExtResource("3_xehtc")
+role_name = &"streaker"
+source = 1
+definition = ExtResource("4_snyke")
+
+[sub_resource type="Resource" id="Resource_qjvla"]
+script = ExtResource("3_xehtc")
+role_name = &"police"
+source = 1
+count = 3
+definition = ExtResource("5_oj35a")
+spawn_ring = 2.5
+
+[resource]
+script = ExtResource("6_c1kxb")
+id = &"11_streaker"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_xehtc")]([SubResource("Resource_3y8n0"), SubResource("Resource_qjvla")])
+phases = Array[ExtResource("1_8bgqw")]([SubResource("Resource_e4na0"), SubResource("Resource_xo2pv"), SubResource("Resource_g0ost")])

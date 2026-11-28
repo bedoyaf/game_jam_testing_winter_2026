@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_5m0k2"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_pptb7"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_ripoy"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/influencer.tres" id="4_aayci"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/bus.tres" id="5_rb1oi"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_wnjal"]
+
+[sub_resource type="Resource" id="Resource_e3l7l"]
+script = ExtResource("2_pptb7")
+role_name = &"star"
+action_name = &"selfie"
+add_extras = Array[StringName]([&"phone"])
+
+[sub_resource type="Resource" id="Resource_cpjfl"]
+script = ExtResource("2_pptb7")
+role_name = &"bus"
+
+[sub_resource type="Resource" id="Resource_gtdol"]
+script = ExtResource("1_5m0k2")
+duration = 4.0
+actions = Array[ExtResource("2_pptb7")]([SubResource("Resource_e3l7l"), SubResource("Resource_cpjfl")])
+
+[sub_resource type="Resource" id="Resource_0v5a7"]
+script = ExtResource("2_pptb7")
+role_name = &"bus"
+kind = 2
+run = true
+stop_distance = 3.2
+
+[sub_resource type="Resource" id="Resource_elh01"]
+script = ExtResource("1_5m0k2")
+duration = 20.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_pptb7")]([SubResource("Resource_0v5a7")])
+
+[sub_resource type="Resource" id="Resource_qmq03"]
+script = ExtResource("2_pptb7")
+role_name = &"star"
+kind = 6
+target_role = &"bus"
+launch_power = 12.0
+
+[sub_resource type="Resource" id="Resource_brmpc"]
+script = ExtResource("2_pptb7")
+role_name = &"bus"
+kind = 5
+run = true
+
+[sub_resource type="Resource" id="Resource_t08pw"]
+script = ExtResource("1_5m0k2")
+duration = 6.0
+actions = Array[ExtResource("2_pptb7")]([SubResource("Resource_qmq03"), SubResource("Resource_brmpc")])
+stimulus = &"spectacle"
+stimulus_radius = 20.0
+
+[sub_resource type="Resource" id="Resource_l38ms"]
+script = ExtResource("3_ripoy")
+role_name = &"star"
+source = 1
+definition = ExtResource("4_aayci")
+
+[sub_resource type="Resource" id="Resource_v57jy"]
+script = ExtResource("3_ripoy")
+role_name = &"bus"
+source = 1
+definition = ExtResource("5_rb1oi")
+spawn_distance = 45.0
+
+[resource]
+script = ExtResource("6_wnjal")
+id = &"18_influencer_bus"
+location = 1
+spot_tags = Array[StringName]([&"road"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_ripoy")]([SubResource("Resource_l38ms"), SubResource("Resource_v57jy")])
+phases = Array[ExtResource("1_5m0k2")]([SubResource("Resource_gtdol"), SubResource("Resource_elh01"), SubResource("Resource_t08pw")])

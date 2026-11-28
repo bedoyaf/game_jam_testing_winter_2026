@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_ejns2"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_3woaa"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_m227r"]
+
+[sub_resource type="Resource" id="Resource_4tjhu"]
+script = ExtResource("1_ejns2")
+body = 4
+thing = &"dinner_table"
+
+[resource]
+script = ExtResource("3_m227r")
+id = &"dinner_table"
+tags = Array[StringName]([&"thing"])
+looks = Array[ExtResource("1_ejns2")]([SubResource("Resource_4tjhu")])
+stationary = true

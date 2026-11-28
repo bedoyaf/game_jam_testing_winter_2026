@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_ohh2b"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_3ew5w"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_8k8qj"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/coffin.tres" id="4_ct7xg"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/pallbearer.tres" id="5_frm7v"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_83d5o"]
+
+[sub_resource type="Resource" id="Resource_woa8x"]
+script = ExtResource("2_3ew5w")
+role_name = &"bearers"
+target_role = &"coffin"
+action_name = &"cry"
+
+[sub_resource type="Resource" id="Resource_3fecx"]
+script = ExtResource("1_ohh2b")
+duration = 4.0
+actions = Array[ExtResource("2_3ew5w")]([SubResource("Resource_woa8x")])
+
+[sub_resource type="Resource" id="Resource_rcoxi"]
+script = ExtResource("2_3ew5w")
+role_name = &"bearers"
+target_role = &"coffin"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_red64"]
+script = ExtResource("2_3ew5w")
+role_name = &"coffin"
+kind = 5
+run = true
+
+[sub_resource type="Resource" id="Resource_3i1ae"]
+script = ExtResource("1_ohh2b")
+duration = 1.5
+actions = Array[ExtResource("2_3ew5w")]([SubResource("Resource_rcoxi"), SubResource("Resource_red64")])
+
+[sub_resource type="Resource" id="Resource_i86un"]
+script = ExtResource("2_3ew5w")
+role_name = &"bearers"
+kind = 1
+target_role = &"coffin"
+run = true
+stop_distance = 0.4
+ring = 1.2
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_xdqyq"]
+script = ExtResource("1_ohh2b")
+duration = 16.0
+actions = Array[ExtResource("2_3ew5w")]([SubResource("Resource_i86un")])
+stimulus = &"panic"
+stimulus_radius = 6.0
+stimulus_role = &"coffin"
+stimulus_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_uqy6r"]
+script = ExtResource("3_8k8qj")
+role_name = &"coffin"
+source = 1
+definition = ExtResource("4_ct7xg")
+
+[sub_resource type="Resource" id="Resource_6yp8b"]
+script = ExtResource("3_8k8qj")
+role_name = &"bearers"
+source = 1
+count = 4
+definition = ExtResource("5_frm7v")
+spawn_ring = 1.4
+
+[resource]
+script = ExtResource("6_83d5o")
+id = &"25_funeral_slip"
+location = 1
+spot_tags = Array[StringName]([&"road"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_8k8qj")]([SubResource("Resource_uqy6r"), SubResource("Resource_6yp8b")])
+phases = Array[ExtResource("1_ohh2b")]([SubResource("Resource_3fecx"), SubResource("Resource_3i1ae"), SubResource("Resource_xdqyq")])

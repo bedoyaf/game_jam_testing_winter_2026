@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_mmuth"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_ig6dm"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_1xcb1"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/gym_bro.tres" id="4_4gkak"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/shaker.tres" id="5_cf0lp"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_i4thu"]
+
+[sub_resource type="Resource" id="Resource_3kwjb"]
+script = ExtResource("2_ig6dm")
+role_name = &"bro"
+target_role = &"shaker"
+action_name = &"flex"
+
+[sub_resource type="Resource" id="Resource_1ajuk"]
+script = ExtResource("1_mmuth")
+duration = 3.0
+actions = Array[ExtResource("2_ig6dm")]([SubResource("Resource_3kwjb")])
+
+[sub_resource type="Resource" id="Resource_a0ube"]
+script = ExtResource("2_ig6dm")
+role_name = &"bro"
+target_role = &"shaker"
+action_name = &"kneel"
+add_extras = Array[StringName]([&"hearts"])
+
+[sub_resource type="Resource" id="Resource_b1kno"]
+script = ExtResource("1_mmuth")
+actions = Array[ExtResource("2_ig6dm")]([SubResource("Resource_a0ube")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_1r1a6"]
+script = ExtResource("2_ig6dm")
+role_name = &"shaker"
+action_name = &"shake_no"
+
+[sub_resource type="Resource" id="Resource_0lytf"]
+script = ExtResource("1_mmuth")
+duration = 4.0
+actions = Array[ExtResource("2_ig6dm")]([SubResource("Resource_1r1a6")])
+
+[sub_resource type="Resource" id="Resource_y4f5s"]
+script = ExtResource("2_ig6dm")
+role_name = &"bro"
+target_role = &"shaker"
+action_name = &"cry"
+add_extras = Array[StringName]([&"tears"])
+remove_extras = Array[StringName]([&"hearts"])
+
+[sub_resource type="Resource" id="Resource_d2fra"]
+script = ExtResource("1_mmuth")
+duration = 7.0
+actions = Array[ExtResource("2_ig6dm")]([SubResource("Resource_y4f5s")])
+
+[sub_resource type="Resource" id="Resource_tqafq"]
+script = ExtResource("3_1xcb1")
+role_name = &"bro"
+source = 1
+definition = ExtResource("4_4gkak")
+
+[sub_resource type="Resource" id="Resource_6a5nm"]
+script = ExtResource("3_1xcb1")
+role_name = &"shaker"
+source = 1
+definition = ExtResource("5_cf0lp")
+spawn_offset = Vector3(0, 0, -1.3)
+
+[resource]
+script = ExtResource("6_i4thu")
+id = &"21_shaker_proposal"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_1xcb1")]([SubResource("Resource_tqafq"), SubResource("Resource_6a5nm")])
+phases = Array[ExtResource("1_mmuth")]([SubResource("Resource_1ajuk"), SubResource("Resource_b1kno"), SubResource("Resource_0lytf"), SubResource("Resource_d2fra")])

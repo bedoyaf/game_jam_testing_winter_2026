@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_37a12"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_iaufb"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_ywc2i"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/sewage_truck.tres" id="4_jkqc7"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_stxuj"]
+
+[sub_resource type="Resource" id="Resource_do5sa"]
+script = ExtResource("2_iaufb")
+role_name = &"truck"
+kind = 5
+run = true
+action_name = &"swerve"
+trail_prop = &"sewage"
+trail_interval = 0.3
+
+[sub_resource type="Resource" id="Resource_vt45i"]
+script = ExtResource("1_37a12")
+duration = 20.0
+actions = Array[ExtResource("2_iaufb")]([SubResource("Resource_do5sa")])
+stimulus = &"sewage"
+stimulus_radius = 8.0
+stimulus_role = &"truck"
+stimulus_interval = 0.8
+
+[sub_resource type="Resource" id="Resource_76e1w"]
+script = ExtResource("3_ywc2i")
+role_name = &"truck"
+source = 1
+definition = ExtResource("4_jkqc7")
+spawn_distance = 12.0
+
+[resource]
+script = ExtResource("5_stxuj")
+id = &"23_sewage_truck"
+location = 1
+spot_tags = Array[StringName]([&"road"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_ywc2i")]([SubResource("Resource_76e1w")])
+phases = Array[ExtResource("1_37a12")]([SubResource("Resource_vt45i")])

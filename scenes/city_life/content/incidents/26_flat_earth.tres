@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_nv6aw"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_j7hmy"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_h8385"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/soapbox.tres" id="4_q8k3g"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/flat_earther.tres" id="5_8oh2w"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/globe_man.tres" id="6_e8twx"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="7_8aky8"]
+
+[sub_resource type="Resource" id="Resource_yrukv"]
+script = ExtResource("2_j7hmy")
+role_name = &"preacher"
+action_name = &"preach"
+add_extras = Array[StringName]([&"flat_sign"])
+
+[sub_resource type="Resource" id="Resource_tanbq"]
+script = ExtResource("2_j7hmy")
+role_name = &"crowd"
+kind = 2
+run = true
+stop_distance = 0.4
+ring = 2.8
+
+[sub_resource type="Resource" id="Resource_x1625"]
+script = ExtResource("1_nv6aw")
+duration = 18.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_j7hmy")]([SubResource("Resource_yrukv"), SubResource("Resource_tanbq")])
+
+[sub_resource type="Resource" id="Resource_btpbc"]
+script = ExtResource("2_j7hmy")
+role_name = &"crowd"
+target_role = &"preacher"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_rvu1y"]
+script = ExtResource("1_nv6aw")
+duration = 6.0
+actions = Array[ExtResource("2_j7hmy")]([SubResource("Resource_btpbc")])
+
+[sub_resource type="Resource" id="Resource_20gjf"]
+script = ExtResource("2_j7hmy")
+role_name = &"globe"
+kind = 1
+target_role = &"preacher"
+run = true
+stop_distance = 1.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_8n0fp"]
+script = ExtResource("1_nv6aw")
+duration = 10.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_j7hmy")]([SubResource("Resource_20gjf")])
+
+[sub_resource type="Resource" id="Resource_twqr0"]
+script = ExtResource("2_j7hmy")
+role_name = &"globe"
+target_role = &"preacher"
+action_name = &"punch"
+
+[sub_resource type="Resource" id="Resource_eyfvt"]
+script = ExtResource("2_j7hmy")
+role_name = &"preacher"
+target_role = &"globe"
+action_name = &"punch"
+
+[sub_resource type="Resource" id="Resource_1jksr"]
+script = ExtResource("2_j7hmy")
+role_name = &"crowd"
+target_role = &"globe"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_8fn7n"]
+script = ExtResource("1_nv6aw")
+actions = Array[ExtResource("2_j7hmy")]([SubResource("Resource_twqr0"), SubResource("Resource_eyfvt"), SubResource("Resource_1jksr")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_bs5vp"]
+script = ExtResource("2_j7hmy")
+role_name = &"preacher"
+kind = 6
+target_role = &"globe"
+
+[sub_resource type="Resource" id="Resource_w6sgg"]
+script = ExtResource("2_j7hmy")
+role_name = &"globe"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_jj4ak"]
+script = ExtResource("1_nv6aw")
+actions = Array[ExtResource("2_j7hmy")]([SubResource("Resource_bs5vp"), SubResource("Resource_w6sgg")])
+
+[sub_resource type="Resource" id="Resource_gfrrm"]
+script = ExtResource("3_h8385")
+role_name = &"box"
+source = 1
+definition = ExtResource("4_q8k3g")
+
+[sub_resource type="Resource" id="Resource_dw1tc"]
+script = ExtResource("3_h8385")
+role_name = &"preacher"
+source = 1
+definition = ExtResource("5_8oh2w")
+
+[sub_resource type="Resource" id="Resource_pfr3w"]
+script = ExtResource("3_h8385")
+role_name = &"crowd"
+count = 3
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_y6q88"]
+script = ExtResource("3_h8385")
+role_name = &"globe"
+source = 1
+definition = ExtResource("6_e8twx")
+spawn_distance = 14.0
+join_phase = 2
+
+[resource]
+script = ExtResource("7_8aky8")
+id = &"26_flat_earth"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_h8385")]([SubResource("Resource_gfrrm"), SubResource("Resource_dw1tc"), SubResource("Resource_pfr3w"), SubResource("Resource_y6q88")])
+phases = Array[ExtResource("1_nv6aw")]([SubResource("Resource_x1625"), SubResource("Resource_rvu1y"), SubResource("Resource_8n0fp"), SubResource("Resource_8fn7n"), SubResource("Resource_jj4ak")])

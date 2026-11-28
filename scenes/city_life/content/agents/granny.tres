@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_i4uji"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_xa06o"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_h8bu4"]
+
+[sub_resource type="Resource" id="Resource_fq1h2"]
+script = ExtResource("1_i4uji")
+scale = Vector3(0.92, 0.88, 0.92)
+top = Color(0.65, 0.4, 0.7, 1)
+bottom = Color(0.5, 0.3, 0.2, 1)
+hair = Color(0.8, 0.8, 0.83, 1)
+extras = Array[StringName]([&"granny"])
+
+[sub_resource type="Resource" id="Resource_7cq8r"]
+script = ExtResource("2_xa06o")
+stimulus = &"car_hit"
+response = 4
+duration = 5.0
+launch_power = 9.0
+
+[sub_resource type="Resource" id="Resource_hoysp"]
+script = ExtResource("2_xa06o")
+stimulus = &"butt_bump"
+response = 4
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_iw47f"]
+script = ExtResource("2_xa06o")
+stimulus = &"vomit"
+chance = 0.8
+cooldown = 40.0
+action_name = &"puke"
+drops_prop = &"puke_puddle"
+adds_extra = &"vomit_stream"
+emits_stimulus = &"vomit"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_tydi4"]
+script = ExtResource("2_xa06o")
+stimulus = &"fart"
+response = 3
+chance = 0.45
+duration = 6.0
+
+[sub_resource type="Resource" id="Resource_u7u1o"]
+script = ExtResource("2_xa06o")
+stimulus = &"fart"
+response = 0
+duration = 6.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_dtobb"]
+script = ExtResource("2_xa06o")
+stimulus = &"disgust"
+response = 0
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_osb5i"]
+script = ExtResource("2_xa06o")
+stimulus = &"disgust"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_12spd"]
+script = ExtResource("2_xa06o")
+stimulus = &"splat"
+response = 0
+duration = 5.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_j7b3v"]
+script = ExtResource("2_xa06o")
+stimulus = &"tpose"
+chance = 0.85
+duration = 10.0
+cooldown = 30.0
+action_name = &"tpose"
+emits_stimulus = &"tpose"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_psp4s"]
+script = ExtResource("2_xa06o")
+stimulus = &"shockwave"
+response = 4
+chance = 0.3
+duration = 3.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_70a4c"]
+script = ExtResource("2_xa06o")
+stimulus = &"shockwave"
+duration = 5.0
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_ctw3k"]
+script = ExtResource("2_xa06o")
+stimulus = &"sewage"
+response = 0
+duration = 6.0
+action_name = &"flail"
+tint = Color(0.42, 0.32, 0.12, 1)
+emits_stimulus = &"panic"
+
+[sub_resource type="Resource" id="Resource_rvkss"]
+script = ExtResource("2_xa06o")
+stimulus = &"panic"
+response = 0
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_uxi6v"]
+script = ExtResource("2_xa06o")
+stimulus = &"wall"
+response = 1
+chance = 0.7
+duration = 12.0
+cooldown = 30.0
+emits_stimulus = &"wall"
+emits_radius = 8.0
+
+[sub_resource type="Resource" id="Resource_st2kn"]
+script = ExtResource("2_xa06o")
+stimulus = &"spectacle"
+response = 1
+chance = 0.4
+duration = 7.0
+cooldown = 25.0
+
+[sub_resource type="Resource" id="Resource_e741u"]
+script = ExtResource("2_xa06o")
+stimulus = &"spectacle"
+action_name = &"laugh"
+
+[resource]
+script = ExtResource("3_h8bu4")
+id = &"granny"
+tags = Array[StringName]([&"person", &"granny"])
+looks = Array[ExtResource("1_i4uji")]([SubResource("Resource_fq1h2")])
+reactions = Array[ExtResource("2_xa06o")]([SubResource("Resource_7cq8r"), SubResource("Resource_hoysp"), SubResource("Resource_iw47f"), SubResource("Resource_tydi4"), SubResource("Resource_u7u1o"), SubResource("Resource_dtobb"), SubResource("Resource_osb5i"), SubResource("Resource_12spd"), SubResource("Resource_j7b3v"), SubResource("Resource_psp4s"), SubResource("Resource_70a4c"), SubResource("Resource_ctw3k"), SubResource("Resource_rvkss"), SubResource("Resource_uxi6v"), SubResource("Resource_st2kn"), SubResource("Resource_e741u")])
+walk_speed = 0.9
+run_speed = 3.6
+path_spread = 0.45

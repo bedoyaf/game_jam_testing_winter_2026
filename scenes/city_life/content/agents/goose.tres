@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_p8xwj"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_vlwd3"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_4ylnn"]
+
+[sub_resource type="Resource" id="Resource_pkgaw"]
+script = ExtResource("1_p8xwj")
+body = 2
+scale = Vector3(1.4, 1.4, 1.4)
+top = Color(0.97, 0.97, 1, 1)
+bottom = Color(1, 0.55, 0.1, 1)
+
+[resource]
+script = ExtResource("3_4ylnn")
+id = &"goose"
+tags = Array[StringName]([&"animal", &"bird"])
+looks = Array[ExtResource("1_p8xwj")]([SubResource("Resource_pkgaw")])
+run_speed = 4.4

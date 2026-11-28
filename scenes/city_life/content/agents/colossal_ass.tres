@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_sfrrc"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_aahgu"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_t2uj4"]
+
+[sub_resource type="Resource" id="Resource_narff"]
+script = ExtResource("1_sfrrc")
+top = Color(1, 0.35, 0.6, 1)
+bottom = Color(0.2, 0.3, 0.75, 1)
+extras = Array[StringName]([&"huge_ass"])
+
+[sub_resource type="Resource" id="Resource_c06sh"]
+script = ExtResource("2_aahgu")
+stimulus = &"car_hit"
+response = 4
+duration = 5.0
+launch_power = 9.0
+
+[sub_resource type="Resource" id="Resource_87dxx"]
+script = ExtResource("2_aahgu")
+stimulus = &"butt_bump"
+response = 4
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_wlnhf"]
+script = ExtResource("2_aahgu")
+stimulus = &"vomit"
+chance = 0.8
+cooldown = 40.0
+action_name = &"puke"
+drops_prop = &"puke_puddle"
+adds_extra = &"vomit_stream"
+emits_stimulus = &"vomit"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_suihl"]
+script = ExtResource("2_aahgu")
+stimulus = &"fart"
+response = 3
+chance = 0.45
+duration = 6.0
+
+[sub_resource type="Resource" id="Resource_hiewa"]
+script = ExtResource("2_aahgu")
+stimulus = &"fart"
+response = 0
+duration = 6.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_pgr2t"]
+script = ExtResource("2_aahgu")
+stimulus = &"disgust"
+response = 0
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_jyy2s"]
+script = ExtResource("2_aahgu")
+stimulus = &"disgust"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_2ntey"]
+script = ExtResource("2_aahgu")
+stimulus = &"splat"
+response = 0
+duration = 5.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_osdat"]
+script = ExtResource("2_aahgu")
+stimulus = &"tpose"
+chance = 0.85
+duration = 10.0
+cooldown = 30.0
+action_name = &"tpose"
+emits_stimulus = &"tpose"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_8cdh0"]
+script = ExtResource("2_aahgu")
+stimulus = &"shockwave"
+response = 4
+chance = 0.3
+duration = 3.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_r5ae3"]
+script = ExtResource("2_aahgu")
+stimulus = &"shockwave"
+duration = 5.0
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_6lscy"]
+script = ExtResource("2_aahgu")
+stimulus = &"sewage"
+response = 0
+duration = 6.0
+action_name = &"flail"
+tint = Color(0.42, 0.32, 0.12, 1)
+emits_stimulus = &"panic"
+
+[sub_resource type="Resource" id="Resource_qbyte"]
+script = ExtResource("2_aahgu")
+stimulus = &"panic"
+response = 0
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_nb4e1"]
+script = ExtResource("2_aahgu")
+stimulus = &"wall"
+response = 1
+chance = 0.7
+duration = 12.0
+cooldown = 30.0
+emits_stimulus = &"wall"
+emits_radius = 8.0
+
+[sub_resource type="Resource" id="Resource_gn58h"]
+script = ExtResource("2_aahgu")
+stimulus = &"spectacle"
+response = 1
+chance = 0.4
+duration = 7.0
+cooldown = 25.0
+
+[sub_resource type="Resource" id="Resource_pi7y6"]
+script = ExtResource("2_aahgu")
+stimulus = &"spectacle"
+action_name = &"laugh"
+
+[resource]
+script = ExtResource("3_t2uj4")
+id = &"colossal_ass"
+tags = Array[StringName]([&"person", &"huge_ass"])
+looks = Array[ExtResource("1_sfrrc")]([SubResource("Resource_narff")])
+reactions = Array[ExtResource("2_aahgu")]([SubResource("Resource_c06sh"), SubResource("Resource_87dxx"), SubResource("Resource_wlnhf"), SubResource("Resource_suihl"), SubResource("Resource_hiewa"), SubResource("Resource_pgr2t"), SubResource("Resource_jyy2s"), SubResource("Resource_2ntey"), SubResource("Resource_osdat"), SubResource("Resource_8cdh0"), SubResource("Resource_r5ae3"), SubResource("Resource_6lscy"), SubResource("Resource_qbyte"), SubResource("Resource_nb4e1"), SubResource("Resource_gn58h"), SubResource("Resource_pi7y6")])
+walk_speed = 1.2
+path_spread = 0.45
+contact_stimulus = &"butt_bump"
+contact_radius = 0.9

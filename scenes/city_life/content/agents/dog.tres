@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_8ufcp"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_cmc1a"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_uea2l"]
+
+[sub_resource type="Resource" id="Resource_ehj3f"]
+script = ExtResource("1_8ufcp")
+body = 1
+scale = Vector3(0.8, 0.8, 0.8)
+top = Color(0.65, 0.42, 0.2, 1)
+bottom = Color(0.95, 0.9, 0.8, 1)
+
+[sub_resource type="Resource" id="Resource_twti5"]
+script = ExtResource("1_8ufcp")
+body = 1
+scale = Vector3(0.65, 0.65, 0.65)
+top = Color(0.2, 0.18, 0.16, 1)
+bottom = Color(0.7, 0.5, 0.3, 1)
+
+[sub_resource type="Resource" id="Resource_6k0se"]
+script = ExtResource("2_cmc1a")
+stimulus = &"car_hit"
+response = 4
+launch_power = 8.0
+
+[sub_resource type="Resource" id="Resource_6tecv"]
+script = ExtResource("2_cmc1a")
+stimulus = &"butt_bump"
+response = 4
+duration = 2.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_ese13"]
+script = ExtResource("2_cmc1a")
+stimulus = &"fart"
+response = 3
+duration = 5.0
+
+[sub_resource type="Resource" id="Resource_d3pbx"]
+script = ExtResource("2_cmc1a")
+stimulus = &"panic"
+response = 0
+
+[resource]
+script = ExtResource("3_uea2l")
+id = &"dog"
+tags = Array[StringName]([&"animal", &"dog"])
+looks = Array[ExtResource("1_8ufcp")]([SubResource("Resource_ehj3f"), SubResource("Resource_twti5")])
+reactions = Array[ExtResource("2_cmc1a")]([SubResource("Resource_6k0se"), SubResource("Resource_6tecv"), SubResource("Resource_ese13"), SubResource("Resource_d3pbx")])
+run_speed = 5.0
+path_spread = 0.45

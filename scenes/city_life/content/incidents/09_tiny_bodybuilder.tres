@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_w1syh"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_3iiy2"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_i6xvk"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/bodybuilder.tres" id="4_2qm7l"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_8elau"]
+
+[sub_resource type="Resource" id="Resource_ikcyc"]
+script = ExtResource("2_3iiy2")
+role_name = &"star"
+action_name = &"flex"
+
+[sub_resource type="Resource" id="Resource_shwlg"]
+script = ExtResource("2_3iiy2")
+role_name = &"crowd"
+kind = 2
+run = true
+stop_distance = 0.4
+ring = 2.4
+
+[sub_resource type="Resource" id="Resource_sevuu"]
+script = ExtResource("1_w1syh")
+duration = 16.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_3iiy2")]([SubResource("Resource_ikcyc"), SubResource("Resource_shwlg")])
+
+[sub_resource type="Resource" id="Resource_q7yp5"]
+script = ExtResource("2_3iiy2")
+role_name = &"star"
+action_name = &"flex"
+
+[sub_resource type="Resource" id="Resource_hinkm"]
+script = ExtResource("2_3iiy2")
+role_name = &"crowd"
+target_role = &"star"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_jguit"]
+script = ExtResource("1_w1syh")
+duration = 9.0
+actions = Array[ExtResource("2_3iiy2")]([SubResource("Resource_q7yp5"), SubResource("Resource_hinkm")])
+stimulus = &"spectacle"
+stimulus_radius = 18.0
+
+[sub_resource type="Resource" id="Resource_0sfj7"]
+script = ExtResource("3_i6xvk")
+role_name = &"star"
+source = 1
+definition = ExtResource("4_2qm7l")
+
+[sub_resource type="Resource" id="Resource_5re2g"]
+script = ExtResource("3_i6xvk")
+role_name = &"crowd"
+count = 4
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("5_8elau")
+id = &"09_tiny_bodybuilder"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_i6xvk")]([SubResource("Resource_0sfj7"), SubResource("Resource_5re2g")])
+phases = Array[ExtResource("1_w1syh")]([SubResource("Resource_sevuu"), SubResource("Resource_jguit")])

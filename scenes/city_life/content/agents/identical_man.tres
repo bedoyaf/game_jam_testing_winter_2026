@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_7chd4"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_vvi2k"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_nrpr1"]
+
+[sub_resource type="Resource" id="Resource_old06"]
+script = ExtResource("1_7chd4")
+skin = Color(0.96, 0.78, 0.64, 1)
+top = Color(0.2, 0.75, 0.4, 1)
+bottom = Color(0.35, 0.25, 0.15, 1)
+hair = Color(0.8, 0.3, 0.12, 1)
+
+[sub_resource type="Resource" id="Resource_dkedt"]
+script = ExtResource("2_vvi2k")
+stimulus = &"car_hit"
+response = 4
+duration = 5.0
+launch_power = 9.0
+
+[sub_resource type="Resource" id="Resource_vy25w"]
+script = ExtResource("2_vvi2k")
+stimulus = &"butt_bump"
+response = 4
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_v1ik2"]
+script = ExtResource("2_vvi2k")
+stimulus = &"vomit"
+chance = 0.8
+cooldown = 40.0
+action_name = &"puke"
+drops_prop = &"puke_puddle"
+adds_extra = &"vomit_stream"
+emits_stimulus = &"vomit"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_toc2a"]
+script = ExtResource("2_vvi2k")
+stimulus = &"fart"
+response = 3
+chance = 0.45
+duration = 6.0
+
+[sub_resource type="Resource" id="Resource_dqfdl"]
+script = ExtResource("2_vvi2k")
+stimulus = &"fart"
+response = 0
+duration = 6.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_pphej"]
+script = ExtResource("2_vvi2k")
+stimulus = &"disgust"
+response = 0
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_iu0j3"]
+script = ExtResource("2_vvi2k")
+stimulus = &"disgust"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_47pur"]
+script = ExtResource("2_vvi2k")
+stimulus = &"splat"
+response = 0
+duration = 5.0
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_8mi7a"]
+script = ExtResource("2_vvi2k")
+stimulus = &"tpose"
+chance = 0.85
+duration = 10.0
+cooldown = 30.0
+action_name = &"tpose"
+emits_stimulus = &"tpose"
+emits_radius = 7.0
+
+[sub_resource type="Resource" id="Resource_x17nc"]
+script = ExtResource("2_vvi2k")
+stimulus = &"shockwave"
+response = 4
+chance = 0.3
+duration = 3.0
+launch_power = 4.0
+
+[sub_resource type="Resource" id="Resource_5msi4"]
+script = ExtResource("2_vvi2k")
+stimulus = &"shockwave"
+duration = 5.0
+action_name = &"dance"
+
+[sub_resource type="Resource" id="Resource_b36me"]
+script = ExtResource("2_vvi2k")
+stimulus = &"sewage"
+response = 0
+duration = 6.0
+action_name = &"flail"
+tint = Color(0.42, 0.32, 0.12, 1)
+emits_stimulus = &"panic"
+
+[sub_resource type="Resource" id="Resource_oy7hy"]
+script = ExtResource("2_vvi2k")
+stimulus = &"panic"
+response = 0
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_sncid"]
+script = ExtResource("2_vvi2k")
+stimulus = &"wall"
+response = 1
+chance = 0.7
+duration = 12.0
+cooldown = 30.0
+emits_stimulus = &"wall"
+emits_radius = 8.0
+
+[sub_resource type="Resource" id="Resource_cth4b"]
+script = ExtResource("2_vvi2k")
+stimulus = &"spectacle"
+response = 1
+chance = 0.4
+duration = 7.0
+cooldown = 25.0
+
+[sub_resource type="Resource" id="Resource_jmpwk"]
+script = ExtResource("2_vvi2k")
+stimulus = &"spectacle"
+action_name = &"laugh"
+
+[resource]
+script = ExtResource("3_nrpr1")
+id = &"identical_man"
+tags = Array[StringName]([&"person"])
+looks = Array[ExtResource("1_7chd4")]([SubResource("Resource_old06")])
+reactions = Array[ExtResource("2_vvi2k")]([SubResource("Resource_dkedt"), SubResource("Resource_vy25w"), SubResource("Resource_v1ik2"), SubResource("Resource_toc2a"), SubResource("Resource_dqfdl"), SubResource("Resource_pphej"), SubResource("Resource_iu0j3"), SubResource("Resource_47pur"), SubResource("Resource_8mi7a"), SubResource("Resource_x17nc"), SubResource("Resource_5msi4"), SubResource("Resource_b36me"), SubResource("Resource_oy7hy"), SubResource("Resource_sncid"), SubResource("Resource_cth4b"), SubResource("Resource_jmpwk")])
+path_spread = 0.45

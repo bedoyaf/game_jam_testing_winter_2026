@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_bkcry"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_566dl"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_fte6p"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/porta_potty.tres" id="4_iuesd"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_457v3"]
+
+[sub_resource type="Resource" id="Resource_ya7l1"]
+script = ExtResource("2_566dl")
+role_name = &"victim"
+kind = 2
+run = true
+stop_distance = 0.3
+offset = Vector3(0, 0, -1.3)
+action_name = &"clench"
+trail_prop = &"poop"
+trail_interval = 0.6
+
+[sub_resource type="Resource" id="Resource_pm8n3"]
+script = ExtResource("1_bkcry")
+duration = 16.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_566dl")]([SubResource("Resource_ya7l1")])
+stimulus = &"disgust"
+stimulus_radius = 5.0
+stimulus_role = &"victim"
+stimulus_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_jxyph"]
+script = ExtResource("2_566dl")
+role_name = &"victim"
+target_role = &"potty"
+action_name = &"knock"
+
+[sub_resource type="Resource" id="Resource_cccdt"]
+script = ExtResource("2_566dl")
+role_name = &"potty"
+action_name = &"shake"
+
+[sub_resource type="Resource" id="Resource_bf688"]
+script = ExtResource("1_bkcry")
+duration = 3.0
+actions = Array[ExtResource("2_566dl")]([SubResource("Resource_jxyph"), SubResource("Resource_cccdt")])
+
+[sub_resource type="Resource" id="Resource_gmuwi"]
+script = ExtResource("2_566dl")
+role_name = &"victim"
+action_name = &"squat"
+drop_prop = &"poop_lake"
+
+[sub_resource type="Resource" id="Resource_wweu3"]
+script = ExtResource("1_bkcry")
+duration = 6.0
+actions = Array[ExtResource("2_566dl")]([SubResource("Resource_gmuwi")])
+stimulus = &"disgust"
+stimulus_radius = 14.0
+stimulus_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_njw4g"]
+script = ExtResource("2_566dl")
+role_name = &"victim"
+action_name = &"cry"
+add_extras = Array[StringName]([&"tears"])
+
+[sub_resource type="Resource" id="Resource_01anb"]
+script = ExtResource("1_bkcry")
+duration = 4.0
+actions = Array[ExtResource("2_566dl")]([SubResource("Resource_njw4g")])
+
+[sub_resource type="Resource" id="Resource_6tbnp"]
+script = ExtResource("3_fte6p")
+role_name = &"victim"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_1l87w"]
+script = ExtResource("3_fte6p")
+role_name = &"potty"
+source = 1
+definition = ExtResource("4_iuesd")
+
+[resource]
+script = ExtResource("5_457v3")
+id = &"01_diarrhea_sprint"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_fte6p")]([SubResource("Resource_6tbnp"), SubResource("Resource_1l87w")])
+phases = Array[ExtResource("1_bkcry")]([SubResource("Resource_pm8n3"), SubResource("Resource_bf688"), SubResource("Resource_wweu3"), SubResource("Resource_01anb")])

@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_jibfw"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_0648v"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_rqgtu"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/bride.tres" id="4_8w7ja"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/tuxedo_man.tres" id="5_0hm1o"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/photographer.tres" id="6_nf8bo"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/seagull.tres" id="7_gketg"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="8_wg6cg"]
+
+[sub_resource type="Resource" id="Resource_ugjy7"]
+script = ExtResource("2_0648v")
+role_name = &"bride"
+target_role = &"photographer"
+
+[sub_resource type="Resource" id="Resource_lwu7k"]
+script = ExtResource("2_0648v")
+role_name = &"groom"
+target_role = &"photographer"
+
+[sub_resource type="Resource" id="Resource_jx6i2"]
+script = ExtResource("2_0648v")
+role_name = &"photographer"
+target_role = &"bride"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_qa6qb"]
+script = ExtResource("1_jibfw")
+duration = 4.0
+actions = Array[ExtResource("2_0648v")]([SubResource("Resource_ugjy7"), SubResource("Resource_lwu7k"), SubResource("Resource_jx6i2")])
+
+[sub_resource type="Resource" id="Resource_baowq"]
+script = ExtResource("2_0648v")
+role_name = &"gulls"
+kind = 2
+run = true
+stop_distance = 0.4
+offset = Vector3(0, 4, 0)
+ring = 2.2
+action_name = &"fly"
+trail_prop = &"gull_splat"
+trail_interval = 0.8
+
+[sub_resource type="Resource" id="Resource_8krlw"]
+script = ExtResource("2_0648v")
+role_name = &"bride"
+action_name = &"cower"
+
+[sub_resource type="Resource" id="Resource_dit6x"]
+script = ExtResource("2_0648v")
+role_name = &"groom"
+action_name = &"cower"
+
+[sub_resource type="Resource" id="Resource_fbp7e"]
+script = ExtResource("1_jibfw")
+duration = 9.0
+actions = Array[ExtResource("2_0648v")]([SubResource("Resource_baowq"), SubResource("Resource_8krlw"), SubResource("Resource_dit6x")])
+stimulus = &"splat"
+stimulus_radius = 6.0
+stimulus_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_ye83v"]
+script = ExtResource("2_0648v")
+role_name = &"bride"
+kind = 3
+target_role = &"gulls"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_ah3na"]
+script = ExtResource("2_0648v")
+role_name = &"groom"
+kind = 3
+target_role = &"gulls"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_jsdf5"]
+script = ExtResource("2_0648v")
+role_name = &"photographer"
+kind = 3
+target_role = &"gulls"
+run = true
+
+[sub_resource type="Resource" id="Resource_3f4o0"]
+script = ExtResource("2_0648v")
+role_name = &"gulls"
+kind = 1
+target_role = &"bride"
+run = true
+stop_distance = 0.4
+offset = Vector3(0, 4, 0)
+ring = 1.5
+action_name = &"fly"
+trail_prop = &"gull_splat"
+trail_interval = 0.8
+
+[sub_resource type="Resource" id="Resource_oi0k3"]
+script = ExtResource("1_jibfw")
+duration = 7.0
+actions = Array[ExtResource("2_0648v")]([SubResource("Resource_ye83v"), SubResource("Resource_ah3na"), SubResource("Resource_jsdf5"), SubResource("Resource_3f4o0")])
+
+[sub_resource type="Resource" id="Resource_f27dn"]
+script = ExtResource("3_rqgtu")
+role_name = &"bride"
+source = 1
+definition = ExtResource("4_8w7ja")
+spawn_offset = Vector3(-0.5, 0, 0)
+
+[sub_resource type="Resource" id="Resource_om8bc"]
+script = ExtResource("3_rqgtu")
+role_name = &"groom"
+source = 1
+definition = ExtResource("5_0hm1o")
+spawn_offset = Vector3(0.5, 0, 0)
+
+[sub_resource type="Resource" id="Resource_yvhco"]
+script = ExtResource("3_rqgtu")
+role_name = &"photographer"
+source = 1
+definition = ExtResource("6_nf8bo")
+spawn_offset = Vector3(0, 0, -4)
+
+[sub_resource type="Resource" id="Resource_ca2an"]
+script = ExtResource("3_rqgtu")
+role_name = &"gulls"
+source = 1
+count = 8
+definition = ExtResource("7_gketg")
+spawn_offset = Vector3(0, 22, 0)
+spawn_ring = 4.0
+join_phase = 1
+
+[resource]
+script = ExtResource("8_wg6cg")
+id = &"05_seagull_airstrike"
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_rqgtu")]([SubResource("Resource_f27dn"), SubResource("Resource_om8bc"), SubResource("Resource_yvhco"), SubResource("Resource_ca2an")])
+phases = Array[ExtResource("1_jibfw")]([SubResource("Resource_qa6qb"), SubResource("Resource_fbp7e"), SubResource("Resource_oi0k3")])

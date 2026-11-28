@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_n1vwc"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_x4g1s"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_llb3c"]
+
+[sub_resource type="Resource" id="Resource_pajjh"]
+script = ExtResource("1_n1vwc")
+body = 3
+scale = Vector3(1.2, 1.6, 1.9)
+top = Color(0.9, 0.15, 0.15, 1)
+
+[resource]
+script = ExtResource("3_llb3c")
+id = &"bus"
+tags = Array[StringName]([&"vehicle"])
+looks = Array[ExtResource("1_n1vwc")]([SubResource("Resource_pajjh")])
+network = 1
+walk_speed = 6.0
+run_speed = 12.0
+contact_stimulus = &"car_hit"
+contact_radius = 2.6
