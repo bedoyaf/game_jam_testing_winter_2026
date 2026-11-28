@@ -11,13 +11,19 @@ config_version=5
 [application]
 
 config/name="GameJamProject"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="res://scenes/network/net_test.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[fusion]
+
+connection/app_id="3d6054e1-84a8-4152-9bc2-06131cc5a21c"
+connection/default_region="eu"
 
 [physics]
 
