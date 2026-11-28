@@ -19,80 +19,129 @@ layout_mode = 2
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=1274554802]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
 
 [node name="Box" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1690114795]
-custom_minimum_size = Vector2(340, 0)
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Center/Panel/Margin/Box" unique_id=1324671543]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 32
 text = "TODO TEXT: game title"
+horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Center/Panel/Margin/Box" unique_id=312280636]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="ConnectBox" type="VBoxContainer" parent="Center/Panel/Margin/Box" unique_id=1736539061]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Your name"
 
 [node name="NameEdit" type="LineEdit" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=1723790525]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 placeholder_text = "Nickname"
+
+[node name="NameSeparator" type="HSeparator" parent="Center/Panel/Margin/Box/ConnectBox"]
+layout_mode = 2
 
 [node name="HostButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=1941006312]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Host a game"
+
+[node name="OrLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "or join a friend's room"
+horizontal_alignment = 1
 
 [node name="JoinRow" type="HBoxContainer" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=1950317597]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="CodeEdit" type="LineEdit" parent="Center/Panel/Margin/Box/ConnectBox/JoinRow" unique_id=447196279]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 placeholder_text = "Room code"
+alignment = 1
 max_length = 4
 
 [node name="JoinButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox/JoinRow" unique_id=1859863800]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Join"
 
 [node name="Notice" type="Label" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=412592269]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "TODO TEXT: Multiplayer connects to Photon servers. Your nickname, photos and headlines are sent to the other players."
 autowrap_mode = 3
 
 [node name="LobbyBox" type="VBoxContainer" parent="Center/Panel/Margin/Box" unique_id=1727355533]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeCaption" type="Label" parent="Center/Panel/Margin/Box/LobbyBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Room code - share it with your friends"
+horizontal_alignment = 1
 
 [node name="CodeLabel" type="Label" parent="Center/Panel/Margin/Box/LobbyBox" unique_id=1511676125]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="LobbySeparator" type="HSeparator" parent="Center/Panel/Margin/Box/LobbyBox"]
+layout_mode = 2
+
+[node name="PlayersHeader" type="Label" parent="Center/Panel/Margin/Box/LobbyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
 
 [node name="PlayerList" type="Label" parent="Center/Panel/Margin/Box/LobbyBox" unique_id=1991356517]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="StartButton" type="Button" parent="Center/Panel/Margin/Box/LobbyBox" unique_id=1332717693]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Start round"
 
 [node name="LeaveButton" type="Button" parent="Center/Panel/Margin/Box/LobbyBox" unique_id=573250338]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Leave"

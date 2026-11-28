@@ -7,14 +7,19 @@ enum Phase { MENU, LOBBY, PHOTO, HEADLINES }
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/game/net_player.tscn")
 const BLANK_PHOTO_SIZE := Vector2i(640, 400)
+## "I'm done taking photos". Added at runtime like the other actions, unless the Input Map has it.
+const ACTION_DONE: StringName = &"photo_done"
 
+## Photo phase length, set by the team: 2 minutes.
+@export var photo_seconds: float = 120.0
 # PLACEHOLDER tuning values, to be set by the team.
-@export var photo_seconds: float = 300.0
 @export var writing_seconds: float = 60.0
 @export var ranking_seconds: float = 60.0
 @export var headline_style: HeadlineRound.Style = HeadlineRound.Style.NEWSPAPER
-## How long to wait for missing headlines and photos after the writing time.
+## How long the host waits for missing headlines and photos after the writing time.
 @export var grace_seconds: float = 20.0
+## How long the host waits for missing rankings after the ranking time.
+@export var results_grace_seconds: float = 3.0
 @export var spawn_spacing: float = 1.5
 
 var phase: Phase = Phase.MENU
@@ -22,9 +27,13 @@ var phase: Phase = Phase.MENU
 var _round_id: int = 0
 var _round_players: Array[int] = []
 var _photo_end: float = 0.0
+## Shared-clock deadlines of the headline round; _ranking_end is 0 until ranking starts.
+var _writing_end: float = 0.0
+var _ranking_end: float = 0.0
 var _player: NetPlayer
-var _headlines: HeadlineRound
-var _headlines_age: float = 0.0
+var _headlines: NetHeadlineRound
+## Players who said they're done taking photos.
+var _photo_done: Dictionary[int, bool] = {}
 ## What arrived from the others this round: player id -> value.
 var _photos: Dictionary[int, Texture2D] = {}
 var _texts: Dictionary[int, String] = {}
@@ -45,6 +54,7 @@ var _rankings: Dictionary[int, Array] = {}
 
 func _ready() -> void:
 	Fusion.register_broadcast_receiver(self)
+	_add_default_input_actions()
 	_spawner.add_spawnable_scene(PLAYER_SCENE)
 	_spawner.spawned.connect(_on_player_spawned)
 	_crowd.life = $CityLife
@@ -70,22 +80,27 @@ func _exit_tree() -> void:
 	Fusion.unregister_broadcast_receiver(self)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	match phase:
 		Phase.PHOTO:
 			var left: float = _photo_end - Fusion.get_network_time()
 			_hud.set_time_left(left)
 			if left <= 0.0:
-				_begin_headlines()
+				_begin_headlines(_photo_end + writing_seconds)
+			elif _session.is_host() and _all_have(_photo_done):
+				_host_end_photo_early()
 		Phase.HEADLINES:
-			_headlines_age += delta
-			if _headlines_age > writing_seconds + grace_seconds:
-				_fill_missing_submissions()
+			_update_headlines()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and phase == Phase.PHOTO:
+	if phase != Phase.PHOTO:
+		return
+	if event.is_action_pressed("ui_cancel"):
 		_pause.toggle()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(ACTION_DONE) and not _pause.visible:
+		_mark_local_done()
 		get_viewport().set_input_as_handled()
 
 
@@ -120,7 +135,10 @@ func _enter_lobby() -> void:
 
 
 func _refresh_lobby() -> void:
-	_menu.show_lobby(_session.room_code, _session.names, _session.local_id(), _session.is_host())
+	_menu.show_lobby(
+		_session.room_code, _session.names, _session.local_id(), _session.is_host(),
+		_session.max_players
+	)
 
 
 func _begin_photo(round_id: int, player_ids: Array, end_time: float) -> void:
@@ -130,6 +148,7 @@ func _begin_photo(round_id: int, player_ids: Array, end_time: float) -> void:
 	_round_id = round_id
 	_round_players.assign(player_ids)
 	_photo_end = end_time
+	_photo_done.clear()
 	_photos.clear()
 	_texts.clear()
 	_rankings.clear()
@@ -163,16 +182,17 @@ func _end_photo() -> void:
 	_player = null
 
 
-func _begin_headlines() -> void:
+func _begin_headlines(writing_end: float) -> void:
 	var image: Image = _photo_mode.chosen_photo()
 	if image == null:
 		image = _blank_image()
 	_end_photo()
 	_crowd.stop()
 	phase = Phase.HEADLINES
-	_headlines_age = 0.0
+	_writing_end = writing_end
+	_ranking_end = 0.0
 	_menu_camera.make_current()
-	_headlines = HeadlineRound.new()
+	_headlines = NetHeadlineRound.new()
 	_headlines.style = headline_style
 	_headlines.writing_time_sec = writing_seconds
 	_headlines.ranking_time_sec = ranking_seconds
@@ -185,11 +205,132 @@ func _begin_headlines() -> void:
 	for id: int in _round_players:
 		players[id] = _session.name_of(id)
 	_headlines.start_round(_session.local_id(), players, ImageTexture.create_from_image(image))
+	_headlines.set_seconds_left(_writing_end - Fusion.get_network_time())
 	_photo_share.send(_round_id, image)
 	# Others may have been faster.
 	for id: int in _round_players:
 		_try_add_submission(id)
 		_try_add_ranking(id)
+
+
+## Shows the shared-clock timers; the host also decides when everyone moves on.
+func _update_headlines() -> void:
+	var now: float = Fusion.get_network_time()
+	if _ranking_end == 0.0:
+		_headlines.set_seconds_left(_writing_end - now)
+	else:
+		_headlines.set_seconds_left(_ranking_end - now)
+	if not _session.is_host():
+		return
+	if _ranking_end == 0.0:
+		var all_in: bool = _all_have(_texts) and _all_photos_here()
+		if all_in or now > _writing_end + grace_seconds:
+			_host_start_ranking()
+		return
+	# Only from the ranking screens, so the results are sent once.
+	var ranking_phases: Array[HeadlineRound.Phase] = [HeadlineRound.Phase.RANKING, HeadlineRound.Phase.WAITING_FOR_RANKINGS]
+	if _headlines.phase not in ranking_phases:
+		return
+	if _all_have(_rankings) or now > _ranking_end + results_grace_seconds:
+		_host_show_results()
+
+
+## True when every player still in the round has an entry in the dictionary.
+func _all_have(entries: Dictionary) -> bool:
+	for id: int in _round_players:
+		if not entries.has(id):
+			return false
+	return true
+
+
+## Only the host's own view, but a good sign the others have the photos too.
+func _all_photos_here() -> bool:
+	for id: int in _round_players:
+		if id != _session.local_id() and not _photos.has(id):
+			return false
+	return true
+
+
+func _mark_local_done() -> void:
+	var id: int = _session.local_id()
+	if _photo_done.has(id):
+		return
+	_photo_done[id] = true
+	Fusion.rpc(_receive_photo_done, _round_id)
+	_show_done_count()
+
+
+func _show_done_count() -> void:
+	var done: int = 0
+	for id: int in _round_players:
+		if _photo_done.has(id):
+			done += 1
+	# PLACEHOLDER text.
+	if _photo_done.has(_session.local_id()):
+		_hud.set_done_text("Done - waiting for others (%d/%d)" % [done, _round_players.size()])
+	elif done > 0:
+		_hud.set_done_text("%d/%d done" % [done, _round_players.size()])
+	else:
+		_hud.set_done_text("")
+
+
+func _host_end_photo_early() -> void:
+	var writing_end: float = Fusion.get_network_time() + writing_seconds
+	Fusion.rpc(_receive_photo_end, _round_id, writing_end)
+	_begin_headlines(writing_end)
+
+
+## Host only: everyone ranks the same headlines, so the host sends them.
+func _host_start_ranking() -> void:
+	var ids: Array = []
+	var texts: Array = []
+	for id: int in _round_players:
+		ids.append(id)
+		texts.append(_texts.get(id, ""))
+	var ranking_end: float = Fusion.get_network_time() + ranking_seconds
+	Fusion.rpc(_receive_ranking_start, _round_id, ids, texts, ranking_end)
+	_start_ranking(ids, texts, ranking_end)
+
+
+func _start_ranking(ids: Array, texts: Array, ranking_end: float) -> void:
+	if _headlines == null or _ranking_end != 0.0:
+		return
+	_ranking_end = ranking_end
+	for i: int in ids.size():
+		var id: int = ids[i]
+		_texts[id] = texts[i]
+		if id != _session.local_id() and not _photos.has(id):
+			_photos[id] = ImageTexture.create_from_image(_blank_image())
+		_try_add_submission(id)
+	_headlines.advance_to_ranking()
+
+
+## Host only: everyone sees the results of the same rankings.
+## Sent flat: voter, count, ranked ids..., voter, count, ...
+func _host_show_results() -> void:
+	var flat: Array = []
+	for voter: int in _rankings:
+		if voter in _round_players:
+			flat.append(voter)
+			flat.append(_rankings[voter].size())
+			flat.append_array(_rankings[voter])
+	Fusion.rpc(_receive_results, _round_id, flat)
+	_show_results(flat)
+
+
+func _show_results(flat: Array) -> void:
+	if _headlines == null or _ranking_end == 0.0:
+		return
+	var rankings: Dictionary = {}
+	var i: int = 0
+	while i + 1 < flat.size():
+		var voter: int = flat[i]
+		var count: int = flat[i + 1]
+		var ranking: Array[int] = []
+		ranking.assign(Array(flat.slice(i + 2, i + 2 + count)))
+		rankings[voter] = ranking
+		i += 2 + count
+	_headlines.advance_to_results(rankings)
 
 
 func _end_headlines() -> void:
@@ -208,12 +349,6 @@ func _try_add_ranking(id: int) -> void:
 		var ranking: Array[int] = []
 		ranking.assign(_rankings[id])
 		_headlines.add_ranking(id, ranking)
-
-
-func _fill_missing_submissions() -> void:
-	for id: int in _round_players:
-		if id != _session.local_id():
-			_fill_missing(id)
 
 
 func _fill_missing(id: int) -> void:
@@ -261,6 +396,8 @@ func _on_player_gone(id: int) -> void:
 	match phase:
 		Phase.PHOTO:
 			_round_players.erase(id)
+			_photo_done.erase(id)
+			_show_done_count()
 			_hud.show_message("A player left")
 		Phase.HEADLINES:
 			_fill_missing(id)
@@ -282,11 +419,29 @@ func _on_pause_toggled() -> void:
 
 
 func _on_headline_submitted(headline: String) -> void:
+	# Kept locally too: if this client becomes the host, it sends everyone's headlines.
+	_texts[_session.local_id()] = headline.replace("\n", " ").left(80)
 	Fusion.rpc(_receive_headline, _round_id, headline)
 
 
 func _on_ranking_submitted(ranking: Array[int]) -> void:
+	_rankings[_session.local_id()] = Array(ranking)
 	Fusion.rpc(_receive_ranking, _round_id, Array(ranking))
+
+
+func _sent_by_host() -> bool:
+	var room: FusionRoom = Fusion.get_room()
+	return room != null and Fusion.get_rpc_sender() == room.master_client_id
+
+
+## Like PhotoMode: actions already in Project Settings > Input Map are left untouched.
+func _add_default_input_actions() -> void:
+	if InputMap.has_action(ACTION_DONE):
+		return
+	InputMap.add_action(ACTION_DONE)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_ENTER  # PLACEHOLDER: key TBD by team.
+	InputMap.action_add_event(ACTION_DONE, key)
 
 
 func _on_photo_received(player_id: int, round_id: int, photo: Texture2D) -> void:
@@ -315,3 +470,33 @@ func _receive_ranking(round_id: int, ranking: Array) -> void:
 	if round_id == _round_id and not _rankings.has(sender):
 		_rankings[sender] = ranking.filter(func(id: Variant) -> bool: return id is int)
 		_try_add_ranking(sender)
+
+
+@rpc("any_peer", "call_remote")
+func _receive_photo_done(round_id: int) -> void:
+	if round_id == _round_id and phase == Phase.PHOTO:
+		_photo_done[Fusion.get_rpc_sender()] = true
+		_show_done_count()
+
+
+@rpc("any_peer", "call_remote")
+func _receive_photo_end(round_id: int, writing_end: float) -> void:
+	if _sent_by_host() and round_id == _round_id and phase == Phase.PHOTO:
+		_begin_headlines(writing_end)
+
+
+@rpc("any_peer", "call_remote")
+func _receive_ranking_start(round_id: int, ids: Array, texts: Array, ranking_end: float) -> void:
+	if not _sent_by_host() or round_id != _round_id or ids.size() != texts.size():
+		return
+	if phase == Phase.PHOTO:
+		# Our photo clock is behind the host's; catch up.
+		_begin_headlines(Fusion.get_network_time())
+	if phase == Phase.HEADLINES:
+		_start_ranking(ids, texts, ranking_end)
+
+
+@rpc("any_peer", "call_remote")
+func _receive_results(round_id: int, flat: Array) -> void:
+	if _sent_by_host() and round_id == _round_id and phase == Phase.HEADLINES:
+		_show_results(flat)

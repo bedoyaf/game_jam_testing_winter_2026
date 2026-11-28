@@ -9,6 +9,7 @@ script = ExtResource("2_net")
 [node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="."]
 owner_mode = 1
 root_replication_mode = 1
+root_interpolation_mode = 0
 
 [node name="NameTag" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
