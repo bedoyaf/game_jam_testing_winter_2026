@@ -17,8 +17,15 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 ## rolloj
 - City life groundwork: agents, stimuli and reactions, incident director, placeholder test scene (Claude Code)
 - 26 city incidents: ideas suggested by Claude on request and chosen by rolloj; scripts, data, figures and poses (Claude Code)
+- Main game scene (`scenes/game/`): connects city, player, city life, headlines and Photon; crowd sync, photo taking and sharing, placeholder UI (Claude Code)
 
-## `<dev 4>`
+## bedoyaf-admin (networking)
+- Photon Fusion setup: web export preset with Photon's templates, network test scene (Host/Join, room code, synced square) (Claude Code)
+- Multiplayer round fixes in `scenes/game/`: host-driven phase changes on network time (writing/voting desync), "I'm done" to end the photo phase early, 2-minute photo timer (Claude Code)
+- Smooth remote player movement: buffered interpolation in `net_player.gd` (Claude Code)
+- 5 city incidents requested by bedoyaf-admin (granny under roots, bird bomber, "Stop protests!" protester, smoking horse, costume mascot dance): props, poses, agent and incident data (Claude Code)
+- Main menu layout/usability polish: sections, bigger controls, room code entry, player count, focus/Enter handling (Claude Code)
+- Player model and animation polish (with Jaromir's OK): code-built potato reporter model, per-player accent colours, walk/idle animation; NPC pose blending and softer walk (Claude Code)
 
 ## AI-generated assets
 *(List any here, with the tool used, if the jam rules allow them.)*
@@ -27,3 +34,5 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 - City 3D models and map layout (`scenes/city/`, `assets/shaders/building_windows.gdshader`): designed and built by Claude Code from primitive meshes, on request by Jaromir Prochazka. Art direction (NYC-inspired, low poly, bright saturated colours) given by Jaromir.
 - Player character 3D model (`scenes/player/player.tscn`): built by Claude Code from primitive meshes, following Jaromir's character description (white potato, black top hat, stick limbs, phone).
 - City life figures, animals, vehicles, props and poses (`scenes/city_life/`): built by Claude Code from primitive meshes, on request by rolloj.
+- New city life props, figures and poses for incidents 27–31 (tree with roots, protest sign, horse cigarette and smoke, costume mascot, bird splat): built by Claude Code from primitive meshes, on request by bedoyaf-admin. The mascot is an original placeholder design, not any brand's mascot.
+- Player character model rebuild (`scenes/player/player_model.gd`): built by Claude Code from primitive meshes on request by bedoyaf-admin, keeping Jaromir's design (white potato, top hat, stick limbs, phone) and adding a PRESS card, a tie and per-player accent colours (PLACEHOLDER colours).

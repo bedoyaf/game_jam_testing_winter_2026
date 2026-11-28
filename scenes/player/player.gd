@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody3D
 ## Third-person player: the potato journalist.
 ## Moves relative to the camera, turns the model toward the movement direction,
-## and animates the legs procedurally (no AnimationPlayer). The model faces -Z.
+## and lets the model (player_model.gd) animate itself procedurally. The model faces -Z.
 
 ## Only the local player reads input and owns the active camera. Set to false
 ## for copies of other players (multiplayer authority is a team decision).
@@ -16,17 +16,10 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.003
 @export_range(-89.0, 0.0) var min_pitch_degrees: float = -60.0
 @export_range(0.0, 89.0) var max_pitch_degrees: float = 25.0
-@export var step_frequency: float = 2.2
-@export var leg_swing_degrees: float = 40.0
-@export var body_bob_height: float = 0.04
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var _walk_phase: float = 0.0
 
-@onready var _model: Node3D = $Model
-@onready var _upper_body: Node3D = $Model/UpperBody
-@onready var _leg_left: Node3D = $Model/LegLeft
-@onready var _leg_right: Node3D = $Model/LegRight
+@onready var _model: PlayerModel = $Model
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
@@ -99,11 +92,7 @@ func _try_step_up(motion: Vector3, horizontal_velocity: Vector3) -> void:
 
 func _animate_walk(delta: float) -> void:
 	var speed_ratio := clampf(Vector2(velocity.x, velocity.z).length() / move_speed, 0.0, 1.0)
-	_walk_phase = fmod(_walk_phase + delta * step_frequency * TAU * speed_ratio, TAU)
-	var swing := sin(_walk_phase) * deg_to_rad(leg_swing_degrees) * speed_ratio
-	_leg_left.rotation.x = swing
-	_leg_right.rotation.x = -swing
-	_upper_body.position.y = absf(sin(_walk_phase)) * body_bob_height * speed_ratio
+	_model.animate(delta, speed_ratio)
 
 
 ## Default controls (PLACEHOLDER until the team decides controls). Actions that

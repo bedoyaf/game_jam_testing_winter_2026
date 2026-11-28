@@ -20,6 +20,9 @@ const PATIENCE_SECONDS: float = 3.0  # PLACEHOLDER: value TBD by team
 const STAIN_SECONDS: float = 45.0  # PLACEHOLDER: value TBD by team
 const LAUNCH_DOWN_SECONDS: float = 5.0  # PLACEHOLDER: value TBD by team
 const CLIMB: Vector3 = Vector3(0, 30, 0)
+## Displayed agents jump instead of gliding when they are further off than this.
+const REMOTE_SNAP_DISTANCE: float = 8.0
+const REMOTE_SMOOTHING: float = 9.0
 const ACTION_IDLE: StringName = &"idle"
 const ACTION_WALK: StringName = &"walk"
 const ACTION_RUN: StringName = &"run"
@@ -66,6 +69,9 @@ var _staged_offset: Vector3
 var _staged_facing: Vector3
 var _staged_arrived: bool = false
 var _trail_left: float = 0.0
+
+var _remote_position: Vector3
+var _remote_yaw: float = 0.0
 
 
 func setup(
@@ -193,6 +199,42 @@ func leave() -> void:
 	release()
 	if definition.flies:
 		_enter(State.LEAVING)
+
+
+## Displays what another client simulated. Call smooth_remote() every frame after this.
+func show_remote(
+	at: Vector3, yaw: float, pose: StringName, worn: Array[StringName], new_tint: Color
+) -> void:
+	_remote_position = at
+	_remote_yaw = yaw
+	action_name = pose
+	for extra: StringName in extras.duplicate():
+		if not worn.has(extra):
+			remove_extra(extra)
+	for extra: StringName in worn:
+		add_extra(extra)
+	if tint != new_tint:
+		set_tint(new_tint)
+
+
+func smooth_remote(delta: float) -> void:
+	var amount: float = 1.0 - exp(-REMOTE_SMOOTHING * delta)
+	if position.distance_to(_remote_position) > REMOTE_SNAP_DISTANCE:
+		amount = 1.0
+	position = position.lerp(_remote_position, amount)
+	rotation.y = lerp_angle(rotation.y, _remote_yaw, amount)
+
+
+## Continues a displayed agent as a simulated one, after the old host left.
+func take_over() -> void:
+	position = _remote_position
+	if definition.flies:
+		_enter(State.LEAVING)
+	elif _layout.has_points(definition.network):
+		var point: int = _layout.closest_point(definition.network, position)
+		position.y = _layout.point_position(definition.network, point).y
+	if not extras.is_empty() or tint != Color.WHITE:
+		_stain_left = STAIN_SECONDS
 
 
 ## Throws the agent away from a point. It lies down for a while after landing.

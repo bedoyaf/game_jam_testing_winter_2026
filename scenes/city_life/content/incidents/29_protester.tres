@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_6w3ui"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_pbv1n"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_lfkp0"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/protester.tres" id="4_nyt2f"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_pucfi"]
+
+[sub_resource type="Resource" id="Resource_4q3hi"]
+script = ExtResource("2_pbv1n")
+role_name = &"protester"
+kind = 2
+action_name = &"protest"
+
+[sub_resource type="Resource" id="Resource_aq6om"]
+script = ExtResource("1_6w3ui")
+duration = 12.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_pbv1n")]([SubResource("Resource_4q3hi")])
+
+[sub_resource type="Resource" id="Resource_ae7ch"]
+script = ExtResource("2_pbv1n")
+role_name = &"protester"
+kind = 2
+offset = Vector3(-3, 0, 0)
+action_name = &"protest"
+
+[sub_resource type="Resource" id="Resource_3x7rd"]
+script = ExtResource("1_6w3ui")
+duration = 6.0
+actions = Array[ExtResource("2_pbv1n")]([SubResource("Resource_ae7ch")])
+stimulus = &"spectacle"
+stimulus_role = &"protester"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_uxrjq"]
+script = ExtResource("2_pbv1n")
+role_name = &"protester"
+kind = 2
+offset = Vector3(3, 0, 0)
+action_name = &"protest"
+
+[sub_resource type="Resource" id="Resource_2smx8"]
+script = ExtResource("1_6w3ui")
+duration = 6.0
+actions = Array[ExtResource("2_pbv1n")]([SubResource("Resource_uxrjq")])
+
+[sub_resource type="Resource" id="Resource_qytfi"]
+script = ExtResource("2_pbv1n")
+role_name = &"protester"
+kind = 2
+offset = Vector3(-3, 0, 0)
+action_name = &"protest"
+
+[sub_resource type="Resource" id="Resource_jbmfp"]
+script = ExtResource("1_6w3ui")
+duration = 6.0
+actions = Array[ExtResource("2_pbv1n")]([SubResource("Resource_qytfi")])
+stimulus = &"spectacle"
+stimulus_role = &"protester"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_jhkak"]
+script = ExtResource("2_pbv1n")
+role_name = &"protester"
+action_name = &"protest"
+
+[sub_resource type="Resource" id="Resource_eegh1"]
+script = ExtResource("1_6w3ui")
+duration = 6.0
+actions = Array[ExtResource("2_pbv1n")]([SubResource("Resource_jhkak")])
+
+[sub_resource type="Resource" id="Resource_1g78p"]
+script = ExtResource("3_lfkp0")
+role_name = &"protester"
+source = 1
+definition = ExtResource("4_nyt2f")
+spawn_distance = 10.0
+
+[resource]
+script = ExtResource("5_pucfi")
+id = &"29_protester"
+cooldown = 40.0
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 45.0
+roles = Array[ExtResource("3_lfkp0")]([SubResource("Resource_1g78p")])
+phases = Array[ExtResource("1_6w3ui")]([SubResource("Resource_aq6om"), SubResource("Resource_3x7rd"), SubResource("Resource_2smx8"), SubResource("Resource_jbmfp"), SubResource("Resource_eegh1")])

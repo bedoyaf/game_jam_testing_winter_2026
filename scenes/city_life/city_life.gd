@@ -27,8 +27,16 @@ var _next_agent_id: int = 0
 var _sense_left: float = 0.0
 var _running: bool = false
 
+var _definitions: Array[AgentDefinition] = []
+
 @onready var director: IncidentDirector = $IncidentDirector
 @onready var props: CityProps = $Props
+
+
+func _process(delta: float) -> void:
+	if _running and not simulating:
+		for agent: CityAgent in agents:
+			agent.smooth_remote(delta)
 
 
 func _physics_process(delta: float) -> void:
@@ -50,7 +58,9 @@ func _physics_process(delta: float) -> void:
 func start(city_layout: CityLayout, random_seed: int) -> void:
 	stop()
 	layout = city_layout
+	_definitions = catalog.all_definitions()
 	rng.seed = random_seed
+	simulating = true
 	_running = true
 	for entry: PopulationEntry in catalog.population:
 		var network: CityLayout.Network = entry.definition.network
@@ -62,6 +72,60 @@ func start(city_layout: CityLayout, random_seed: int) -> void:
 			spawn_agent(entry.definition, layout.point_position(network, point))
 	_grid.rebuild(agents)
 	director.begin(self)
+
+
+## Shows a city that another client simulates; feed it with apply_snapshot().
+func start_remote(city_layout: CityLayout) -> void:
+	stop()
+	layout = city_layout
+	_definitions = catalog.all_definitions()
+	simulating = false
+	_running = true
+
+
+## Turns a displayed city into a simulated one, after the old host left.
+func take_over() -> void:
+	if not _running or simulating:
+		return
+	simulating = true
+	rng.randomize()
+	var residents: Array[AgentDefinition] = []
+	for entry: PopulationEntry in catalog.population:
+		residents.append(entry.definition)
+	for agent: CityAgent in agents:
+		_next_agent_id = maxi(_next_agent_id, agent.agent_id + 1)
+		agent.take_over()
+		if not residents.has(agent.definition):
+			retire_agent(agent)
+	_grid.rebuild(agents)
+	director.begin(self)
+
+
+## The complete visible state of all agents.
+func take_snapshot() -> PackedByteArray:
+	return CrowdSnapshot.encode(agents, _definitions)
+
+
+## Shows a snapshot: creates, updates and removes agents to match it.
+func apply_snapshot(bytes: PackedByteArray) -> void:
+	if not _running or simulating:
+		return
+	var known: Dictionary[int, CityAgent] = {}
+	for agent: CityAgent in agents:
+		known[agent.agent_id] = agent
+	for entry: CrowdSnapshot.Entry in CrowdSnapshot.decode(bytes, _definitions):
+		var agent: CityAgent = known.get(entry.id)
+		if agent == null:
+			_next_agent_id = entry.id
+			agent = spawn_agent(entry.definition, entry.position)
+		known.erase(entry.id)
+		agent.show_remote(entry.position, entry.yaw, entry.pose, entry.extras, entry.tint)
+	for agent: CityAgent in known.values():
+		remove_agent(agent)
+
+
+func is_running() -> bool:
+	return _running
 
 
 func stop() -> void:

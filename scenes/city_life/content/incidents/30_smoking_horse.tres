@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_itfvq"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_p021r"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_f7u1j"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/horse.tres" id="4_3sgms"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_egxje"]
+
+[sub_resource type="Resource" id="Resource_l2wvt"]
+script = ExtResource("2_p021r")
+role_name = &"horse"
+kind = 2
+
+[sub_resource type="Resource" id="Resource_cvfud"]
+script = ExtResource("1_itfvq")
+duration = 14.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_p021r")]([SubResource("Resource_l2wvt")])
+
+[sub_resource type="Resource" id="Resource_6vt84"]
+script = ExtResource("2_p021r")
+role_name = &"gawkers"
+kind = 1
+target_role = &"horse"
+stop_distance = 2.6
+ring = 2.8
+
+[sub_resource type="Resource" id="Resource_45rt5"]
+script = ExtResource("2_p021r")
+role_name = &"snapper"
+kind = 1
+target_role = &"horse"
+stop_distance = 3.2
+
+[sub_resource type="Resource" id="Resource_owtym"]
+script = ExtResource("1_itfvq")
+duration = 8.0
+actions = Array[ExtResource("2_p021r")]([SubResource("Resource_6vt84"), SubResource("Resource_45rt5")])
+stimulus = &"spectacle"
+stimulus_radius = 9.0
+stimulus_role = &"horse"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_yrwm8"]
+script = ExtResource("2_p021r")
+role_name = &"gawkers"
+target_role = &"horse"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_uvywf"]
+script = ExtResource("2_p021r")
+role_name = &"snapper"
+target_role = &"horse"
+action_name = &"selfie"
+add_extras = Array[StringName]([&"phone"])
+
+[sub_resource type="Resource" id="Resource_0b6o3"]
+script = ExtResource("1_itfvq")
+duration = 6.0
+actions = Array[ExtResource("2_p021r")]([SubResource("Resource_yrwm8"), SubResource("Resource_uvywf")])
+
+[sub_resource type="Resource" id="Resource_s7wph"]
+script = ExtResource("2_p021r")
+role_name = &"horse"
+add_extras = Array[StringName]([&"smoke_cloud"])
+
+[sub_resource type="Resource" id="Resource_duarj"]
+script = ExtResource("2_p021r")
+role_name = &"gawkers"
+kind = 3
+target_role = &"horse"
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_8o1nv"]
+script = ExtResource("2_p021r")
+role_name = &"snapper"
+kind = 3
+target_role = &"horse"
+run = true
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_mpqp0"]
+script = ExtResource("1_itfvq")
+actions = Array[ExtResource("2_p021r")]([SubResource("Resource_s7wph"), SubResource("Resource_duarj"), SubResource("Resource_8o1nv")])
+
+[sub_resource type="Resource" id="Resource_yqsve"]
+script = ExtResource("2_p021r")
+role_name = &"horse"
+kind = 5
+remove_extras = Array[StringName]([&"smoke_cloud"])
+
+[sub_resource type="Resource" id="Resource_cqthi"]
+script = ExtResource("1_itfvq")
+duration = 6.0
+actions = Array[ExtResource("2_p021r")]([SubResource("Resource_yqsve")])
+
+[sub_resource type="Resource" id="Resource_gj0jv"]
+script = ExtResource("3_f7u1j")
+role_name = &"horse"
+source = 1
+definition = ExtResource("4_3sgms")
+spawn_distance = 12.0
+
+[sub_resource type="Resource" id="Resource_b8jf8"]
+script = ExtResource("3_f7u1j")
+role_name = &"gawkers"
+count = 2
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_14v31"]
+script = ExtResource("3_f7u1j")
+role_name = &"snapper"
+required_tags = Array[StringName]([&"person"])
+
+[resource]
+script = ExtResource("5_egxje")
+id = &"30_smoking_horse"
+cooldown = 50.0
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 30.0
+roles = Array[ExtResource("3_f7u1j")]([SubResource("Resource_gj0jv"), SubResource("Resource_b8jf8"), SubResource("Resource_14v31")])
+phases = Array[ExtResource("1_itfvq")]([SubResource("Resource_cvfud"), SubResource("Resource_owtym"), SubResource("Resource_0b6o3"), SubResource("Resource_mpqp0"), SubResource("Resource_cqthi")])

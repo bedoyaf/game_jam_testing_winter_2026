@@ -6,6 +6,18 @@ const VISIBLE_RANGE: float = 110.0
 ## Beyond this distance poses update only every few frames.
 const DETAIL_RANGE: float = 45.0
 const HIDDEN: StringName = &"hidden"
+## Seconds to ease from one pose into the next instead of snapping.
+const BLEND_SECONDS: float = 0.22
+## Every pose. The position in this list is what goes over the network.
+const POSES: Array[StringName] = [
+	&"idle", &"walk", &"run", &"fly", &"downed", &"launched", &"flail", &"clench", &"squat",
+	&"puke", &"knock", &"cower", &"shock", &"flex", &"twerk", &"tpose", &"point", &"kick", &"pee",
+	&"selfie", &"kneel", &"cry", &"punch", &"cheer", &"laugh", &"preach", &"sit", &"spin",
+	&"dance", &"push", &"stare", &"hump", &"scream", &"peck", &"bounce", &"swerve", &"shake",
+	&"shake_no", &"tipped", &"hidden",
+	# Added later: always append, never reorder (other clients decode by position).
+	&"stuck", &"protest", &"mascot_dance",
+]
 
 var action: StringName = &"idle"
 
@@ -20,6 +32,10 @@ var _leg_l: MeshInstance3D
 var _leg_r: MeshInstance3D
 var _extras: Dictionary[StringName, MeshInstance3D] = {}
 var _tint: Color = Color.WHITE
+## The pose being shown, and the joints as they were when it last changed (for blending).
+var _shown_action: StringName = &""
+var _blend_start: float = -INF
+var _blend_from: Array[Transform3D] = []
 
 
 func setup(look: FigureLook, agent_id: int) -> void:
@@ -59,6 +75,8 @@ func add_extra(kind: StringName) -> void:
 	_extras[kind] = node
 	if kind == &"underpants":
 		_set_leg_mesh(true)
+	elif kind == &"protest_sign":
+		_add_sign_text(node)
 
 
 func remove_extra(kind: StringName) -> void:
@@ -90,6 +108,11 @@ func _process(delta: float) -> void:
 		var far: bool = camera.global_position.distance_to(global_position) > DETAIL_RANGE
 		if far and (Engine.get_process_frames() + _salt) % 4 != 0:
 			return
+	if action != _shown_action:
+		if _shown_action != &"":
+			_blend_from = _capture_pose()
+			_blend_start = _time
+		_shown_action = action
 	_reset_pose()
 	match _look.body:
 		FigureLook.Body.PERSON:
@@ -100,6 +123,7 @@ func _process(delta: float) -> void:
 			_pose_bird()
 		_:
 			_pose_thing()
+	_apply_blend()
 
 
 func _build_person() -> void:
@@ -143,6 +167,26 @@ func _build_bird() -> void:
 	_arm_r = _part(FigureMeshes.wing(_look.top, 1.0), _body, Vector3(0.12, 0.36, 0))
 
 
+## Text on both faces of the protest sign. The board hangs below the hand, so the text is
+## upside down in the sign's own space and reads upright once the arm holds it up.
+func _add_sign_text(board: MeshInstance3D) -> void:
+	for back: bool in [false, true]:
+		var text := Label3D.new()
+		text.text = PropLibrary.PROTEST_SIGN_TEXT
+		text.font_size = 56
+		text.pixel_size = 0.0035
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text.width = 1.0 / text.pixel_size
+		text.modulate = Color(0.1, 0.1, 0.12)
+		text.outline_size = 0
+		text.double_sided = false
+		text.visibility_range_end = VISIBLE_RANGE
+		# Front faces +Z, back faces -Z; both turned so their "up" is the sign's -Y.
+		text.rotation = Vector3(PI, 0, 0) if back else Vector3(0, 0, PI)
+		text.position = Vector3(0, -1.3, -0.025 if back else 0.025)
+		board.add_child(text)
+
+
 func _part(mesh: Mesh, parent: Node3D, at: Vector3) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
@@ -168,12 +212,40 @@ func _arms(forward: float, outward: float) -> void:
 	_arm_r.rotation = Vector3(forward, 0, outward)
 
 
+## Walking legs and arms, with a bob (highest as the legs pass) and a little shoulder turn.
 func _stride(rate: float, amount: float) -> void:
-	var swing: float = sin(_time * rate) * amount
+	var phase: float = _time * rate
+	var swing: float = sin(phase) * amount
 	_leg_l.rotation.x = swing
 	_leg_r.rotation.x = -swing
 	_arm_l.rotation.x = -swing
 	_arm_r.rotation.x = swing
+	_rig.position.y = 0.06 * amount * absf(cos(phase))
+	_body.rotation.y = 0.12 * swing
+
+
+## Every joint a pose moves, in a fixed order; missing ones are null.
+func _pose_parts() -> Array[Node3D]:
+	return [_rig, _body, _arm_l, _arm_r, _leg_l, _leg_r]
+
+
+func _capture_pose() -> Array[Transform3D]:
+	var pose: Array[Transform3D] = []
+	for part: Node3D in _pose_parts():
+		pose.append(part.transform if part != null else Transform3D.IDENTITY)
+	return pose
+
+
+## Eases from the joints as they were when the action changed into the new pose.
+func _apply_blend() -> void:
+	var progress: float = (_time - _blend_start) / BLEND_SECONDS
+	if progress >= 1.0 or _blend_from.is_empty():
+		return
+	var weight: float = smoothstep(0.0, 1.0, progress)
+	var parts: Array[Node3D] = _pose_parts()
+	for i: int in parts.size():
+		if parts[i] != null:
+			parts[i].transform = _blend_from[i].interpolate_with(parts[i].transform, weight)
 
 
 func _crouch(depth: float, lean: float) -> void:
@@ -283,6 +355,27 @@ func _pose_person() -> void:
 			_arms(1.4, 0.0)
 		&"stare":
 			_body.rotation.x = 0.06
+		&"stuck":
+			# On her back, pinned down, waving at the sky and kicking.
+			_rig.rotation.x = PI / 2
+			_rig.position.y = 0.18
+			_arm_l.rotation = Vector3(1.5 + 0.6 * fast, 0, -0.35)
+			_arm_r.rotation = Vector3(1.5 + 0.6 * sin(_time * 18.0 + 1.5), 0, 0.35)
+			_leg_l.rotation.x = 0.35 * sin(_time * 12.0)
+			_leg_r.rotation.x = -0.35 * sin(_time * 12.0)
+		&"protest":
+			# Marching with a sign held high in the right hand.
+			_stride(7.0, 0.45)
+			_arm_r.rotation = Vector3(2.85 + 0.12 * sin(_time * 7.0), 0, 0.05)
+			_arm_l.rotation = Vector3(2.6 + 0.12 * sin(_time * 7.0), 0, -0.3)
+		&"mascot_dance":
+			var beat: float = sin(_time * 10.0)
+			_rig.position.y = 0.22 * absf(beat)
+			_rig.rotation.y = 0.5 * sin(_time * 5.0)
+			_body.rotation.z = 0.2 * beat
+			_arms(0.4 * beat, 2.3 + 0.5 * beat)
+			_leg_l.rotation.x = 0.6 * maxf(beat, 0.0)
+			_leg_r.rotation.x = 0.6 * maxf(-beat, 0.0)
 
 
 func _pose_animal() -> void:
@@ -293,6 +386,8 @@ func _pose_animal() -> void:
 			_leg_l.rotation.x = 0.5 * sin(_time * rate)
 			_leg_r.rotation.x = -0.5 * sin(_time * rate)
 			_rig.position.y = 0.05 * absf(sin(_time * rate))
+			# A gentle rocking, nose dipping with each step.
+			_body.rotation.x = 0.05 * sin(_time * rate * 2.0)
 		&"hump":
 			_rig.rotation.x = 0.75
 			_rig.position = Vector3(0, 0.25, 0.1 + 0.14 * fast)

@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_r8v26"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_8x2gv"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_vpop3"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/seagull.tres" id="4_wuevt"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="5_egeni"]
+
+[sub_resource type="Resource" id="Resource_ptdax"]
+script = ExtResource("2_8x2gv")
+role_name = &"bird"
+kind = 1
+target_role = &"victim_a"
+run = true
+stop_distance = 0.6
+offset = Vector3(0, 3.5, 0)
+action_name = &"fly"
+trail_prop = &"gull_splat"
+trail_interval = 0.7
+
+[sub_resource type="Resource" id="Resource_bsok6"]
+script = ExtResource("2_8x2gv")
+role_name = &"victim_a"
+kind = 5
+
+[sub_resource type="Resource" id="Resource_4l2qy"]
+script = ExtResource("2_8x2gv")
+role_name = &"victim_b"
+kind = 5
+
+[sub_resource type="Resource" id="Resource_r54a4"]
+script = ExtResource("1_r8v26")
+duration = 10.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_8x2gv")]([SubResource("Resource_ptdax"), SubResource("Resource_bsok6"), SubResource("Resource_4l2qy")])
+
+[sub_resource type="Resource" id="Resource_t2mk0"]
+script = ExtResource("2_8x2gv")
+role_name = &"victim_a"
+action_name = &"shock"
+add_extras = Array[StringName]([&"head_splat"])
+drop_prop = &"gull_splat"
+
+[sub_resource type="Resource" id="Resource_7ep3b"]
+script = ExtResource("2_8x2gv")
+role_name = &"bird"
+kind = 1
+target_role = &"victim_b"
+run = true
+stop_distance = 0.6
+offset = Vector3(0, 3.5, 0)
+action_name = &"fly"
+trail_prop = &"gull_splat"
+trail_interval = 0.7
+
+[sub_resource type="Resource" id="Resource_m0el2"]
+script = ExtResource("1_r8v26")
+duration = 10.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_8x2gv")]([SubResource("Resource_t2mk0"), SubResource("Resource_7ep3b")])
+stimulus = &"spectacle"
+stimulus_radius = 8.0
+stimulus_role = &"victim_a"
+
+[sub_resource type="Resource" id="Resource_p3cuu"]
+script = ExtResource("2_8x2gv")
+role_name = &"victim_b"
+action_name = &"shock"
+add_extras = Array[StringName]([&"head_splat"])
+drop_prop = &"gull_splat"
+
+[sub_resource type="Resource" id="Resource_42i8b"]
+script = ExtResource("2_8x2gv")
+role_name = &"victim_a"
+target_role = &"victim_b"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_uk8o5"]
+script = ExtResource("2_8x2gv")
+role_name = &"bird"
+kind = 2
+run = true
+offset = Vector3(0, 25, -35)
+action_name = &"fly"
+
+[sub_resource type="Resource" id="Resource_rkrb0"]
+script = ExtResource("1_r8v26")
+actions = Array[ExtResource("2_8x2gv")]([SubResource("Resource_p3cuu"), SubResource("Resource_42i8b"), SubResource("Resource_uk8o5")])
+stimulus = &"spectacle"
+stimulus_radius = 8.0
+stimulus_role = &"victim_b"
+
+[sub_resource type="Resource" id="Resource_3862x"]
+script = ExtResource("2_8x2gv")
+role_name = &"victim_b"
+target_role = &"victim_a"
+action_name = &"cry"
+
+[sub_resource type="Resource" id="Resource_i08gk"]
+script = ExtResource("1_r8v26")
+duration = 4.0
+actions = Array[ExtResource("2_8x2gv")]([SubResource("Resource_3862x")])
+
+[sub_resource type="Resource" id="Resource_e157h"]
+script = ExtResource("3_vpop3")
+role_name = &"victim_a"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_wbbsu"]
+script = ExtResource("3_vpop3")
+role_name = &"victim_b"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_61bpa"]
+script = ExtResource("3_vpop3")
+role_name = &"bird"
+source = 1
+definition = ExtResource("4_wuevt")
+spawn_offset = Vector3(0, 16, 14)
+
+[resource]
+script = ExtResource("5_egeni")
+id = &"28_bird_bomber"
+cooldown = 25.0
+recruit_radius = 14.0
+roles = Array[ExtResource("3_vpop3")]([SubResource("Resource_e157h"), SubResource("Resource_wbbsu"), SubResource("Resource_61bpa")])
+phases = Array[ExtResource("1_r8v26")]([SubResource("Resource_r54a4"), SubResource("Resource_m0el2"), SubResource("Resource_rkrb0"), SubResource("Resource_i08gk")])

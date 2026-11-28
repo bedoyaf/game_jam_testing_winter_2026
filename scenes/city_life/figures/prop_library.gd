@@ -11,17 +11,38 @@ const PUKE := Color(0.62, 0.72, 0.2)
 const PEE := Color(0.95, 0.85, 0.25)
 const POTTY_BLUE := Color(0.1, 0.45, 0.9)
 const WOOD := Color(0.5, 0.32, 0.16)
+const BARK := Color(0.36, 0.24, 0.14)
+const LEAVES := Color(0.2, 0.55, 0.22)
+const SMOKE := Color(0.75, 0.75, 0.78)
+## Written on the protester's sign (decided by the team).
+const PROTEST_SIGN_TEXT: String = "Stop protests!"
+# PLACEHOLDER: mascot costume colours, an original design until the team restyles it.
+const MASCOT_FUR := Color(0.98, 0.55, 0.12)
+const MASCOT_BELLY := Color(1.0, 0.88, 0.6)
 
 const _SLOTS: Dictionary[StringName, Slot] = {
 	&"huge_ass": Slot.BODY, &"underpants": Slot.BODY, &"censor": Slot.BODY,
 	&"pants_pile": Slot.BODY, &"globe": Slot.BODY, &"police_cap": Slot.BODY,
 	&"veil": Slot.BODY, &"dress": Slot.BODY, &"trenchcoat": Slot.BODY, &"tears": Slot.BODY,
 	&"vomit_stream": Slot.BODY, &"bow_tie": Slot.BODY, &"collar": Slot.BODY, &"hearts": Slot.BODY,
-	&"granny": Slot.BODY,
+	&"granny": Slot.BODY, &"cigarette": Slot.BODY, &"mascot_costume": Slot.BODY,
+	&"head_splat": Slot.BODY,
 	&"kebab": Slot.HAND, &"sandwich": Slot.HAND, &"phone": Slot.HAND, &"handbag": Slot.HAND,
 	&"flat_sign": Slot.HAND, &"money": Slot.HAND, &"camera": Slot.HAND, &"baton": Slot.HAND,
+	&"protest_sign": Slot.HAND,
 }
-const _SEE_THROUGH: Array[StringName] = [&"gas_cloud"]
+## Every kind. The position in this list is what goes over the network.
+const KINDS: Array[StringName] = [
+	&"huge_ass", &"underpants", &"censor", &"pants_pile", &"globe", &"police_cap", &"veil",
+	&"dress", &"trenchcoat", &"tears", &"vomit_stream", &"bow_tie", &"collar", &"hearts",
+	&"granny", &"kebab", &"sandwich", &"phone", &"handbag", &"flat_sign", &"money", &"camera",
+	&"baton", &"pee_stream", &"gas_cloud", &"raccoon_driver", &"sewage_tank", &"porta_potty",
+	&"coffin", &"shaker", &"dinner_table", &"soapbox", &"poop", &"poop_lake", &"puke_puddle",
+	&"pee_puddle", &"blue_puddle", &"gull_splat", &"sewage", &"dropped_sandwich",
+	# Added later: always append, never reorder (other clients decode by position).
+	&"root_tree", &"protest_sign", &"cigarette", &"smoke_cloud", &"mascot_costume", &"head_splat",
+]
+const _SEE_THROUGH: Array[StringName] = [&"gas_cloud", &"smoke_cloud"]
 
 static var _cache: Dictionary[StringName, Mesh] = {}
 
@@ -200,10 +221,89 @@ static func _build(kind: StringName) -> MeshBuilder:
 		&"dropped_sandwich":
 			b.box(Vector3(0, 0.05, 0), Vector3(0.28, 0.06, 0.22), Color(0.9, 0.72, 0.4), Vector3(0, 0.6, 0))
 			b.box(Vector3(0.2, 0.03, 0.1), Vector3(0.26, 0.04, 0.2), Color(0.4, 0.75, 0.2))
+		# Added later
+		&"root_tree":
+			_build_root_tree(b)
+		&"protest_sign":
+			# Like flat_sign: hangs down from the hand, so a raised arm holds it above the head.
+			b.box(Vector3(0, -0.55, 0), Vector3(0.05, 1.2, 0.05), WOOD)
+			b.box(Vector3(0, -1.3, 0), Vector3(1.1, 0.62, 0.04), Color(0.96, 0.92, 0.78))
+		&"cigarette":
+			# Hangs from the side of an animal's snout (FigureMeshes.animal_body).
+			_segment(b, Vector3(0.06, 0.37, -0.88), Vector3(0.3, 0.38, -0.98), 0.024, Color.WHITE)
+			b.ball(Vector3(0.31, 0.38, -0.985), Vector3(0.06, 0.06, 0.06), Color(1.0, 0.35, 0.1))
+			for i: int in 3:
+				var size: float = 0.09 + 0.04 * i
+				b.ball(Vector3(0.32 + 0.03 * (i % 2), 0.5 + 0.15 * i, -0.97), Vector3.ONE * size, SMOKE)
+		&"smoke_cloud":
+			for puff: Vector3 in [
+				Vector3(0, 0.9, -1.4), Vector3(0.4, 1.1, -1.8), Vector3(-0.4, 1.0, -1.9),
+				Vector3(0.1, 1.4, -2.2), Vector3(-0.2, 0.8, -2.4),
+			]:
+				b.ball(puff, Vector3(0.9, 0.7, 0.9), SMOKE)
+		&"mascot_costume":
+			_build_mascot_costume(b)
+		&"head_splat":
+			var splat := Color(0.96, 0.96, 0.9)
+			b.ball(Vector3(0.03, 0.97, -0.02), Vector3(0.3, 0.09, 0.3), splat)
+			b.ball(Vector3(-0.05, 1.0, 0.04), Vector3(0.12, 0.08, 0.12), splat)
+			for drip: Vector3 in [Vector3(0.1, 0.86, -0.155), Vector3(-0.09, 0.89, -0.155), Vector3(0.155, 0.88, 0.02)]:
+				b.box(drip, Vector3(0.035, 0.16, 0.02), splat)
 		_:
 			push_warning("PropLibrary has no '%s'." % kind)
 			b.box(Vector3(0, 0.5, 0), Vector3.ONE, Color.MAGENTA)
 	return b
+
+
+## A tube from one point to another.
+static func _segment(b: MeshBuilder, from: Vector3, to: Vector3, radius: float, color: Color) -> void:
+	var direction: Vector3 = (to - from).normalized()
+	# Basis.from_euler is YXZ: turning (0, 1, 0) by x, then y, points it along direction.
+	var turn := Vector3(acos(clampf(direction.y, -1.0, 1.0)), atan2(direction.x, direction.z), 0)
+	b.tube((from + to) / 2.0, radius, radius * 0.8, from.distance_to(to), color, turn)
+
+
+## A tree for a granny to be stuck under. She lies at the origin with her head towards +Z
+## (the "stuck" pose), the trunk stands behind her head and the roots arch over her.
+static func _build_root_tree(b: MeshBuilder) -> void:
+	var trunk := Vector3(0, 0, 2.4)
+	var dirt := Color(0.3, 0.2, 0.11)
+	b.tube(trunk + Vector3(0, 1.7, 0), 0.5, 0.34, 3.4, BARK)
+	b.ball(trunk + Vector3(0, 0.2, 0), Vector3(1.6, 0.6, 1.6), BARK)
+	for leaf: Vector3 in [
+		Vector3(0, 4.3, 0), Vector3(1.0, 3.8, 0.3), Vector3(-1.0, 3.9, -0.2),
+		Vector3(0.2, 3.7, -1.0), Vector3(-0.2, 3.8, 1.0),
+	]:
+		b.ball(trunk + leaf, Vector3(2.1, 1.8, 2.1), LEAVES)
+	# Three roots from the trunk, over her body, into the ground past her feet.
+	for x: float in [-0.45, 0.0, 0.45]:
+		var start: Vector3 = trunk + Vector3(x * 0.6, 0.35, -0.35)
+		var arch := Vector3(x, 0.75, 1.05)
+		var end := Vector3(x * 1.4, 0.0, -0.35 + absf(x) * 0.9)
+		_segment(b, start, arch, 0.12, BARK)
+		_segment(b, arch, end, 0.1, BARK)
+		b.ball(arch, Vector3(0.24, 0.24, 0.24), BARK)
+		b.ball(end, Vector3(0.45, 0.16, 0.45), dirt)
+	for side: float in [-1.0, 1.0]:
+		_segment(b, trunk + Vector3(side * 0.3, 0.3, 0.1), trunk + Vector3(side * 1.6, 0.0, 0.5), 0.11, BARK)
+
+
+## A big round costume head and padded body, worn over a person. PLACEHOLDER design.
+static func _build_mascot_costume(b: MeshBuilder) -> void:
+	b.ball(Vector3(0, 0.3, 0), Vector3(0.56, 0.78, 0.46), MASCOT_FUR)
+	b.ball(Vector3(0, 0.3, -0.13), Vector3(0.4, 0.52, 0.22), MASCOT_BELLY)
+	b.ball(Vector3(0, 0.88, 0), Vector3(0.72, 0.66, 0.66), MASCOT_FUR)
+	b.ball(Vector3(0, 0.8, -0.24), Vector3(0.36, 0.26, 0.24), MASCOT_BELLY)
+	for side: float in [-1.0, 1.0]:
+		b.ball(Vector3(side * 0.27, 1.16, 0.02), Vector3(0.22, 0.22, 0.12), MASCOT_FUR)
+		b.ball(Vector3(side * 0.27, 1.16, -0.03), Vector3(0.12, 0.12, 0.06), MASCOT_BELLY)
+		b.ball(Vector3(side * 0.13, 0.96, -0.29), Vector3(0.17, 0.2, 0.08), Color.WHITE)
+		b.ball(Vector3(side * 0.12, 0.95, -0.33), Vector3(0.08, 0.1, 0.03), Color.BLACK)
+	b.ball(Vector3(0, 0.86, -0.36), Vector3(0.11, 0.08, 0.06), Color(0.3, 0.15, 0.08))
+	# Smile: the middle piece sits a little lower.
+	for i: int in 3:
+		var y: float = 0.72 if i == 1 else 0.74
+		b.box(Vector3(-0.07 + 0.07 * i, y, -0.355), Vector3(0.07, 0.025, 0.02), Color(0.6, 0.1, 0.1))
 
 
 static func _puddle(b: MeshBuilder, radius: float, color: Color) -> void:

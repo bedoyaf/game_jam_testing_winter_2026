@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GameJamProject"
-run/main_scene="res://scenes/network/net_test.tscn"
+run/main_scene="res://scenes/game/game.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
