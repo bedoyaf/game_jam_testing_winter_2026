@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_egiqc"]
+diffuse_mode = 1
+specular_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_jm3k5"]
+material = SubResource("StandardMaterial3D_egiqc")
+size = Vector3(0.6, 0.02, 3)
+
+[sub_resource type="MultiMesh" id="MultiMesh_e5u1m"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("BoxMesh_jm3k5")
+buffer = PackedFloat32Array(1, 0, 0, -4.2, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, -3, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, -1.8, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, -0.6, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, 0.6, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, 1.8, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0.01, 0, 0, 1, 0, 1, 0, 0, 4.2, 0, 1, 0, 0.01, 0, 0, 1, 0)
+
+[node name="Crosswalk" type="Node3D" unique_id=1209502384]
+
+[node name="Stripes" type="MultiMeshInstance3D" parent="." unique_id=1595950516]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_e5u1m")

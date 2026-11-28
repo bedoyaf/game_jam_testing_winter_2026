@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/building_windows.gdshader" id="1_salft"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxqmy"]
+render_priority = 0
+shader = ExtResource("1_salft")
+shader_parameter/wall_color = Color(0.22745098, 0.5254902, 1, 1)
+shader_parameter/window_color = Color(0.7921569, 0.9411765, 1, 1)
+shader_parameter/roof_color = Color(0.7882353, 0.80784315, 0.8392157, 1)
+shader_parameter/window_spacing = 2.0
+shader_parameter/floor_height = 3.0
+shader_parameter/window_size = Vector2(1.7, 2.4)
+shader_parameter/window_sill = 0.7
+shader_parameter/ground_floor_height = 4.0
+shader_parameter/storefront = true
+shader_parameter/window_variation = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_1emaj"]
+material = SubResource("ShaderMaterial_oxqmy")
+size = Vector3(18, 43, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xkqco"]
+size = Vector3(18, 43, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fser"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.6784314, 0.70980394, 0.7411765, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1vesf"]
+material = SubResource("StandardMaterial3D_7fser")
+size = Vector3(8, 3, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e8den"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.9019608, 0.22352941, 0.27450982, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gc3gk"]
+material = SubResource("StandardMaterial3D_e8den")
+top_radius = 0.08
+bottom_radius = 0.15
+height = 8.0
+radial_segments = 6
+rings = 0
+
+[node name="OfficeTower" type="StaticBody3D" unique_id=934433154]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1888253347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.5, -9)
+mesh = SubResource("BoxMesh_1emaj")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=185766849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.5, -9)
+shape = SubResource("BoxShape3D_xkqco")
+
+[node name="RoofBox" type="MeshInstance3D" parent="." unique_id=1550016839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44.5, -9)
+mesh = SubResource("BoxMesh_1vesf")
+
+[node name="Antenna" type="MeshInstance3D" parent="." unique_id=933225323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, -9)
+mesh = SubResource("CylinderMesh_gc3gk")

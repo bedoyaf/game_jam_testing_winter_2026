@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g33tv"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.95686275, 0.63529414, 0.34901962, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8b61c"]
+material = SubResource("StandardMaterial3D_g33tv")
+size = Vector3(1.8, 0.08, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6b0nb"]
+material = SubResource("StandardMaterial3D_g33tv")
+size = Vector3(1.8, 0.45, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0j6dy"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.16862746, 0.1764706, 0.25882354, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u4oe7"]
+material = SubResource("StandardMaterial3D_0j6dy")
+size = Vector3(0.08, 0.42, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jf7i7"]
+size = Vector3(1.8, 1, 0.55)
+
+[node name="Bench" type="StaticBody3D" unique_id=414237024]
+
+[node name="Seat" type="MeshInstance3D" parent="." unique_id=316979218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+visibility_range_end = 70.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_8b61c")
+
+[node name="Back" type="MeshInstance3D" parent="." unique_id=1740464762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.22)
+visibility_range_end = 70.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_6b0nb")
+
+[node name="LegLeft" type="MeshInstance3D" parent="." unique_id=4151567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.21, 0)
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_u4oe7")
+
+[node name="LegRight" type="MeshInstance3D" parent="." unique_id=2119064651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.21, 0)
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_u4oe7")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=467453567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jf7i7")

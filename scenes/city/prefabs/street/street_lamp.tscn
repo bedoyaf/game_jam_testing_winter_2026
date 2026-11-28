@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gfd6i"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.23921569, 0.3529412, 0.5019608, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ti3ub"]
+material = SubResource("StandardMaterial3D_gfd6i")
+top_radius = 0.07
+bottom_radius = 0.1
+height = 6.0
+radial_segments = 6
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_y0vg7"]
+material = SubResource("StandardMaterial3D_gfd6i")
+size = Vector3(0.1, 0.1, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxvmh"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(1, 0.9529412, 0.6901961, 1)
+emission_enabled = true
+emission = Color(1, 0.9529412, 0.6901961, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_57bu1"]
+material = SubResource("StandardMaterial3D_mxvmh")
+size = Vector3(0.4, 0.2, 0.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5u5di"]
+height = 3.0
+radius = 0.12
+
+[node name="StreetLamp" type="StaticBody3D" unique_id=1841448540]
+
+[node name="Pole" type="MeshInstance3D" parent="." unique_id=1816749670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+visibility_range_end = 90.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("CylinderMesh_ti3ub")
+
+[node name="Arm" type="MeshInstance3D" parent="." unique_id=392677866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.95, 0.75)
+visibility_range_end = 90.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_y0vg7")
+
+[node name="Lamp" type="MeshInstance3D" parent="." unique_id=1922933640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8, 1.45)
+cast_shadow = 0
+visibility_range_end = 90.0
+visibility_range_end_margin = 5.0
+mesh = SubResource("BoxMesh_57bu1")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1559302845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CylinderShape3D_5u5di")
