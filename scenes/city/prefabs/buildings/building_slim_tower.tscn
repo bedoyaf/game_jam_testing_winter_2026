@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/building_windows.gdshader" id="1_r65hy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gqx4n"]
+render_priority = 0
+shader = ExtResource("1_r65hy")
+shader_parameter/wall_color = Color(0.5411765, 0.42352942, 1, 1)
+shader_parameter/window_color = Color(0.62352943, 0.84705883, 1, 1)
+shader_parameter/roof_color = Color(0.7882353, 0.80784315, 0.8392157, 1)
+shader_parameter/window_spacing = 2.0
+shader_parameter/floor_height = 3.0
+shader_parameter/window_size = Vector2(1, 1.6)
+shader_parameter/window_sill = 0.7
+shader_parameter/ground_floor_height = 4.0
+shader_parameter/storefront = true
+shader_parameter/window_variation = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_jisin"]
+material = SubResource("ShaderMaterial_gqx4n")
+size = Vector3(10, 31, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wqe5f"]
+size = Vector3(10, 31, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1jg3"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.8784314, 0.84313726, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5wyc1"]
+material = SubResource("StandardMaterial3D_a1jg3")
+size = Vector3(10, 0.6, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6dkg"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.6784314, 0.70980394, 0.7411765, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a7b11"]
+material = SubResource("StandardMaterial3D_v6dkg")
+size = Vector3(4, 2.4, 6)
+
+[node name="SlimTower" type="StaticBody3D" unique_id=1745357023]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1301942060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.5, -9)
+mesh = SubResource("BoxMesh_jisin")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1613258200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.5, -9)
+shape = SubResource("BoxShape3D_wqe5f")
+
+[node name="Cornice" type="MeshInstance3D" parent="." unique_id=837260321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.7, 0.2)
+mesh = SubResource("BoxMesh_5wyc1")
+
+[node name="RoofBox" type="MeshInstance3D" parent="." unique_id=467852889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.2, -10)
+mesh = SubResource("BoxMesh_a7b11")

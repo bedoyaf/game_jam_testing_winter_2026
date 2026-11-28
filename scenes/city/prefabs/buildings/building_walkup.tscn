@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/building_windows.gdshader" id="1_d7ghm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bvh7"]
+render_priority = 0
+shader = ExtResource("1_d7ghm")
+shader_parameter/wall_color = Color(1, 0.43529412, 0.65882355, 1)
+shader_parameter/window_color = Color(0.62352943, 0.84705883, 1, 1)
+shader_parameter/roof_color = Color(0.7882353, 0.80784315, 0.8392157, 1)
+shader_parameter/window_spacing = 2.0
+shader_parameter/floor_height = 3.0
+shader_parameter/window_size = Vector2(1, 1.6)
+shader_parameter/window_sill = 0.7
+shader_parameter/ground_floor_height = 4.0
+shader_parameter/storefront = true
+shader_parameter/window_variation = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_2bpka"]
+material = SubResource("ShaderMaterial_6bvh7")
+size = Vector3(10, 16, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x5smf"]
+size = Vector3(10, 16, 14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_653i2"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(1, 0.972549, 0.90588236, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_778e4"]
+material = SubResource("StandardMaterial3D_653i2")
+size = Vector3(10, 0.6, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vb1d"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.16862746, 0.1764706, 0.25882354, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6nlfv"]
+material = SubResource("StandardMaterial3D_3vb1d")
+
+[sub_resource type="MultiMesh" id="MultiMesh_4p8aj"]
+transform_format = 1
+instance_count = 9
+mesh = SubResource("BoxMesh_6nlfv")
+buffer = PackedFloat32Array(4.6, 0, 0, 3, 0, 0.1, 0, 4.6, 0, 0, 1.2, 0.6, 4.6, 0, 0, 3, 0, 0.8, 0, 5.05, 0, 0, 0.05, 1.18, 4.6, 0, 0, 3, 0, 0.1, 0, 7.6, 0, 0, 1.2, 0.6, 4.6, 0, 0, 3, 0, 0.8, 0, 8.05, 0, 0, 0.05, 1.18, 4.6, 0, 0, 3, 0, 0.1, 0, 10.6, 0, 0, 1.2, 0.6, 4.6, 0, 0, 3, 0, 0.8, 0, 11.05, 0, 0, 0.05, 1.18, 4.6, 0, 0, 3, 0, 0.1, 0, 13.6, 0, 0, 1.2, 0.6, 4.6, 0, 0, 3, 0, 0.8, 0, 14.05, 0, 0, 0.05, 1.18, 0.08, 0, 0, 5.2, 0, 9.4, 0, 9.3, 0, 0, 0.08, 1.1)
+
+[node name="Walkup" type="StaticBody3D" unique_id=1769654444]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=271221759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -7)
+mesh = SubResource("BoxMesh_2bpka")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=598444870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -7)
+shape = SubResource("BoxShape3D_x5smf")
+
+[node name="Cornice" type="MeshInstance3D" parent="." unique_id=1621157884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.7, 0.2)
+mesh = SubResource("BoxMesh_778e4")
+
+[node name="FireEscape" type="MultiMeshInstance3D" parent="." unique_id=1241244390]
+multimesh = SubResource("MultiMesh_4p8aj")

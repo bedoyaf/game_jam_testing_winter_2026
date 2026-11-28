@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/building_windows.gdshader" id="1_un7k5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nkyi3"]
+render_priority = 0
+shader = ExtResource("1_un7k5")
+shader_parameter/wall_color = Color(1, 0.54901963, 0.25882354, 1)
+shader_parameter/window_color = Color(0.62352943, 0.84705883, 1, 1)
+shader_parameter/roof_color = Color(0.7882353, 0.80784315, 0.8392157, 1)
+shader_parameter/window_spacing = 2.0
+shader_parameter/floor_height = 3.0
+shader_parameter/window_size = Vector2(1.5, 2)
+shader_parameter/window_sill = 0.7
+shader_parameter/ground_floor_height = 4.0
+shader_parameter/storefront = true
+shader_parameter/window_variation = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_hau08"]
+material = SubResource("ShaderMaterial_nkyi3")
+size = Vector3(14, 16, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xmayk"]
+size = Vector3(14, 16, 14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5a8s"]
+diffuse_mode = 1
+specular_mode = 2
+albedo_color = Color(0.49803922, 0.1764706, 0.0627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ay36"]
+material = SubResource("StandardMaterial3D_v5a8s")
+size = Vector3(14, 0.6, 0.8)
+
+[node name="Loft" type="StaticBody3D" unique_id=1390479645]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=364361886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -7)
+mesh = SubResource("BoxMesh_hau08")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=258513793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -7)
+shape = SubResource("BoxShape3D_xmayk")
+
+[node name="Cornice" type="MeshInstance3D" parent="." unique_id=1159718243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.7, 0.2)
+mesh = SubResource("BoxMesh_7ay36")
