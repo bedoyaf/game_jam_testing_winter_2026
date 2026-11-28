@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/network/net_test_player.gd" id="1_player"]
+
+[node name="NetTestPlayer" type="Node2D"]
+script = ExtResource("1_player")
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="."]
+root_replication_mode = 1
+root_snap_distance = 50.0
+owner_mode = 1
