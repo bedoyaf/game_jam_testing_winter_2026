@@ -6,14 +6,19 @@ signal dropped(kind: StringName, at: Vector3)
 
 @export var max_props: int = 150  # PLACEHOLDER: value TBD by team
 
+## Set by CityLife. Drop positions are flat; the splats are drawn on the land.
+var layout: CityLayout
+
 var _props: Array[MeshInstance3D] = []
 
 
 func drop(kind: StringName, at: Vector3) -> void:
 	var node := MeshInstance3D.new()
 	node.mesh = PropLibrary.mesh(kind)
-	node.position = at
-	node.rotation.y = fposmod(at.x * 7.0 + at.z * 13.0, TAU)
+	var up: Vector3 = layout.ground_normal.call(at.x, at.z)
+	var turn: float = fposmod(at.x * 7.0 + at.z * 13.0, TAU)
+	node.position = layout.on_land(at)
+	node.basis = Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, turn)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.visibility_range_end = 70.0
 	add_child(node)

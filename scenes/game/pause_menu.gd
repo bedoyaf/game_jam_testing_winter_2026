@@ -11,6 +11,7 @@ signal leave_pressed
 
 
 func _ready() -> void:
+	theme = UiTheme.get_theme()
 	hide()
 	_resume_button.pressed.connect(hide)
 	_leave_button.pressed.connect(leave_pressed.emit)

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/town/town.gd" id="1_town"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_town"]
+
+[sub_resource type="Sky" id="Sky_town"]
+sky_material = SubResource("SkyMaterial_town")
+
+[sub_resource type="Environment" id="Environment_town"]
+background_mode = 2
+sky = SubResource("Sky_town")
+reflected_light_source = 1
+
+[node name="Town" type="Node3D"]
+script = ExtResource("1_town")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_town")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.79863554, 0.38302222, -0.46413, 0, 0.7712829, 0.6364927, 0.6018151, -0.5083222, 0.6159739, 0, 30, 0)
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 46)

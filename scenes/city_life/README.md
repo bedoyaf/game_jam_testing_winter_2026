@@ -14,12 +14,14 @@ People, animals, vehicles and the incidents between them.
 Numbers marked `PLACEHOLDER` in the scripts, and the numbers in `content/`, are not team decisions yet.
 
 ## City and environment
-`CityMapLayout.build()` describes `scenes/city/city_map.tscn`: sidewalk and crosswalk paths, two car loops and event spots. **If streets, sidewalks or curb props move in the map, update `city_map_layout.gd` too.** Agents follow these paths and have no collision of their own.
+The game uses the town: see `scenes/town/README.md`, also for how agents follow the terrain.
+
+`CityMapLayout.build()` describes the older `scenes/city/city_map.tscn`: sidewalk and crosswalk paths, two car loops and event spots. **If streets, sidewalks or curb props move in the map, update `city_map_layout.gd` too.** Agents follow these paths and have no collision of their own.
 
 Event spot tags: `plaza` (the eight dead ends), `road`, `park`, `wall`.
 
 ## Using it in the game
-Instance `city_life.tscn` at the city's origin, set `catalog` to `content/city_catalog.tres`, and call `start(CityMapLayout.build(), seed)`.
+Instance `city_life.tscn` at the city's origin, set `catalog` to `content/city_catalog.tres`, and call `start(TownLayout.build(), seed)`.
 
 ## Multiplayer
 Used by `scenes/game/crowd_sync.gd`:

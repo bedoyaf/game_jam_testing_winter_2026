@@ -46,7 +46,7 @@
 [sub_resource type="Resource" id="Resource_bdpho"]
 script = ExtResource("28_fk3c6")
 definition = ExtResource("29_4jrqj")
-count = 48
+count = 66
 
 [sub_resource type="Resource" id="Resource_5y2cv"]
 script = ExtResource("28_fk3c6")
@@ -66,17 +66,17 @@ count = 7
 [sub_resource type="Resource" id="Resource_fj2o5"]
 script = ExtResource("28_fk3c6")
 definition = ExtResource("33_d7nka")
-count = 12
+count = 16
 
 [sub_resource type="Resource" id="Resource_4rjnr"]
 script = ExtResource("28_fk3c6")
 definition = ExtResource("34_ahdbn")
-count = 5
+count = 9
 
 [sub_resource type="Resource" id="Resource_eiufu"]
 script = ExtResource("28_fk3c6")
 definition = ExtResource("35_0oepl")
-count = 4
+count = 5
 
 [sub_resource type="Resource" id="Resource_qnpv5"]
 script = ExtResource("28_fk3c6")

@@ -31,8 +31,9 @@ theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Center/Panel/Margin/Box" unique_id=1324671543]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "TODO TEXT: game title"
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 44
+text = "CLICKBAITER"
 horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Center/Panel/Margin/Box" unique_id=312280636]
@@ -42,44 +43,56 @@ theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ConnectBox" type="VBoxContainer" parent="Center/Panel/Margin/Box" unique_id=1736539061]
+[node name="ConnectBox" type="HBoxContainer" parent="Center/Panel/Margin/Box" unique_id=1736539061]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Left" type="VBoxContainer" parent="Center/Panel/Margin/Box/ConnectBox"]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox"]
+[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox/Left"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Your name"
 
-[node name="NameEdit" type="LineEdit" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=1723790525]
+[node name="NameEdit" type="LineEdit" parent="Center/Panel/Margin/Box/ConnectBox/Left" unique_id=1723790525]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Nickname"
 
-[node name="NameSeparator" type="HSeparator" parent="Center/Panel/Margin/Box/ConnectBox"]
+[node name="NameSeparator" type="HSeparator" parent="Center/Panel/Margin/Box/ConnectBox/Left"]
 layout_mode = 2
 
-[node name="HostButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=1941006312]
+[node name="HostButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox/Left" unique_id=1941006312]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Host a game"
+text = "Host public game"
 
-[node name="OrLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox"]
+[node name="PrivateButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Host private game"
+
+[node name="OrLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox/Left"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "or join a friend's room"
+text = "or join with a room code"
 horizontal_alignment = 1
 
-[node name="JoinRow" type="HBoxContainer" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=1950317597]
+[node name="JoinRow" type="HBoxContainer" parent="Center/Panel/Margin/Box/ConnectBox/Left" unique_id=1950317597]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="CodeEdit" type="LineEdit" parent="Center/Panel/Margin/Box/ConnectBox/JoinRow" unique_id=447196279]
+[node name="CodeEdit" type="LineEdit" parent="Center/Panel/Margin/Box/ConnectBox/Left/JoinRow" unique_id=447196279]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
@@ -89,18 +102,51 @@ placeholder_text = "Room code"
 alignment = 1
 max_length = 4
 
-[node name="JoinButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox/JoinRow" unique_id=1859863800]
+[node name="JoinButton" type="Button" parent="Center/Panel/Margin/Box/ConnectBox/Left/JoinRow" unique_id=1859863800]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Join"
 
-[node name="Notice" type="Label" parent="Center/Panel/Margin/Box/ConnectBox" unique_id=412592269]
+[node name="Notice" type="Label" parent="Center/Panel/Margin/Box/ConnectBox/Left" unique_id=412592269]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "TODO TEXT: Multiplayer connects to Photon servers. Your nickname, photos and headlines are sent to the other players."
+text = "TODO TEXT: Multiplayer connects to Photon servers. Your nickname, photos and headlines are sent to the other players. Public games show your nickname to everyone."
 autowrap_mode = 3
+
+[node name="Right" type="VBoxContainer" parent="Center/Panel/Margin/Box/ConnectBox"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RoomsLabel" type="Label" parent="Center/Panel/Margin/Box/ConnectBox/Right"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Public games"
+
+[node name="RoomsPanel" type="PanelContainer" parent="Center/Panel/Margin/Box/ConnectBox/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"InsetPanel"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/Box/ConnectBox/Right/RoomsPanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="RoomList" type="VBoxContainer" parent="Center/Panel/Margin/Box/ConnectBox/Right/RoomsPanel/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RoomsHint" type="Label" parent="Center/Panel/Margin/Box/ConnectBox/Right/RoomsPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Connecting..."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LobbyBox" type="VBoxContainer" parent="Center/Panel/Margin/Box" unique_id=1727355533]
 unique_name_in_owner = true
@@ -108,6 +154,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="CodeCaption" type="Label" parent="Center/Panel/Margin/Box/LobbyBox"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Room code - share it with your friends"
@@ -116,6 +163,7 @@ horizontal_alignment = 1
 [node name="CodeLabel" type="Label" parent="Center/Panel/Margin/Box/LobbyBox" unique_id=1511676125]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"TitleLabel"
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 

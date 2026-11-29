@@ -4,14 +4,16 @@ extends Node3D
 ## Controls are PLACEHOLDER until the team decides them.
 
 signal aiming_changed(aiming: bool)
+signal photo_taken
 signal album_changed(album: Array[Texture2D], selected: int)
 
 const PHOTO_SIZE := Vector2i(640, 400)
 const ACTION_AIM: StringName = &"photo_aim"
 const ACTION_SHOOT: StringName = &"photo_shoot"
 
+## Set by the team: 3 photos. A new one replaces the oldest.
+@export var album_size: int = 3
 # PLACEHOLDER tuning values, to be set by the team.
-@export var album_size: int = 5
 @export var field_of_view: float = 55.0
 @export var shoot_cooldown: float = 0.6
 
@@ -62,6 +64,7 @@ func shoot() -> void:
 	if player == null or _cooldown_left > 0.0:
 		return
 	_cooldown_left = shoot_cooldown
+	photo_taken.emit()
 	_photo_camera.global_transform = player.eye_transform()
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
@@ -89,13 +92,15 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		end()
 		return
+	if is_aiming and player.is_stunned():
+		_set_aiming(false)
 	if is_aiming:
 		_view_camera.global_transform = player.eye_transform()
 		player.face_look_direction()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player == null or not player.controls_enabled:
+	if player == null or not player.controls_enabled or player.is_stunned():
 		return
 	if event.is_action_pressed(ACTION_AIM):
 		_set_aiming(not is_aiming)

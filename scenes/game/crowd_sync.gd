@@ -22,9 +22,9 @@ func _exit_tree() -> void:
 func start() -> void:
 	_active = true
 	if Fusion.is_master_client():
-		life.start(CityMapLayout.build(), randi())
+		life.start(TownLayout.build(), randi())
 	else:
-		life.start_remote(CityMapLayout.build())
+		life.start_remote(TownLayout.build())
 	if not life.props.dropped.is_connected(_on_prop_dropped):
 		life.props.dropped.connect(_on_prop_dropped)
 
@@ -32,7 +32,7 @@ func start() -> void:
 ## Stops sharing. Every client shows its own crowd behind the menus.
 func stop() -> void:
 	_active = false
-	life.start(CityMapLayout.build(), randi())
+	life.start(TownLayout.build(), randi())
 
 
 ## Call when the host left: the new host carries on with the crowd it was shown.

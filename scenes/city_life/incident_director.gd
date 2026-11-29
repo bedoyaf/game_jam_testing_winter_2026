@@ -7,7 +7,7 @@ signal incident_ended(id: StringName)
 
 @export var min_gap: float = 3.0  # PLACEHOLDER: value TBD by team
 @export var max_gap: float = 8.0  # PLACEHOLDER: value TBD by team
-@export var max_active: int = 4  # PLACEHOLDER: value TBD by team
+@export var max_active: int = 6  # PLACEHOLDER: value TBD by team
 
 var active: Array[Incident] = []
 

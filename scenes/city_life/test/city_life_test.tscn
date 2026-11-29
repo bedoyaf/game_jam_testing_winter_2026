@@ -1,14 +1,18 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/city_life/test/city_life_test.gd" id="1_eyebb"]
-[ext_resource type="PackedScene" path="res://scenes/city/city_map.tscn" id="2_oqjps"]
+[ext_resource type="PackedScene" path="res://scenes/town/town.tscn" id="2_oqjps"]
 [ext_resource type="PackedScene" path="res://scenes/city_life/city_life.tscn" id="3_ggcq0"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/city_catalog.tres" id="4_hse2c"]
+[ext_resource type="Script" path="res://scenes/style/art_style.gd" id="5_style"]
 
 [node name="CityLifeTest" type="Node3D" unique_id=358369691]
 script = ExtResource("1_eyebb")
 
 [node name="CityMap" parent="." unique_id=477377627 instance=ExtResource("2_oqjps")]
+
+[node name="ArtStyle" type="Node" parent="."]
+script = ExtResource("5_style")
 
 [node name="CityLife" parent="." unique_id=1752574620 instance=ExtResource("3_ggcq0")]
 catalog = ExtResource("4_hse2c")

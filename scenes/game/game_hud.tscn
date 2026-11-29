@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/game/game_hud.gd" id="1_umjp7"]
+[ext_resource type="Script" path="res://scenes/game/viewfinder.gd" id="2_finder"]
 
 [node name="GameHud" type="Control" unique_id=888915516]
 layout_mode = 3
@@ -22,7 +23,7 @@ layout_mode = 0
 anchor_bottom = 1.0
 offset_right = 58.0
 mouse_filter = 2
-color = Color(0, 0, 0, 0.8)
+color = Color(0.22, 0.23, 0.22, 0.95)
 
 [node name="Bar1" type="ColorRect" parent="Frame" unique_id=948430661]
 layout_mode = 0
@@ -31,7 +32,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -58.0
 mouse_filter = 2
-color = Color(0, 0, 0, 0.8)
+color = Color(0.22, 0.23, 0.22, 0.95)
+
+[node name="Viewfinder" type="Control" parent="Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_finder")
 
 [node name="Timer" type="Label" parent="." unique_id=584147685]
 unique_name_in_owner = true
@@ -40,20 +49,18 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_top = 8.0
 grow_horizontal = 2
+theme_type_variation = &"PillLabel"
 theme_override_font_sizes/font_size = 30
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
 
 [node name="Message" type="Label" parent="." unique_id=228333912]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
-offset_top = 54.0
+offset_top = 62.0
 grow_horizontal = 2
+theme_type_variation = &"PillLabel"
 theme_override_font_sizes/font_size = 20
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
 
 [node name="Hint" type="Label" parent="." unique_id=1816666277]
 unique_name_in_owner = true
@@ -65,9 +72,8 @@ anchor_bottom = 1.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_type_variation = &"PillLabel"
 theme_override_font_sizes/font_size = 16
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
 
 [node name="Album" type="HBoxContainer" parent="." unique_id=509932059]
 unique_name_in_owner = true
@@ -80,3 +86,30 @@ offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+
+[node name="Stamina" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 12)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -64.0
+offset_right = 120.0
+offset_bottom = -52.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="Flash" type="ColorRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.99, 0.95, 1)

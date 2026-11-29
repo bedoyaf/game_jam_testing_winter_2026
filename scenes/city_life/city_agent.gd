@@ -1,6 +1,7 @@
 class_name CityAgent
 extends Node3D
-## One inhabitant. Only moves when CityLife calls simulate(), so a network client
+## One inhabitant. Its position is flat (see CityLayout.ground_height); the figure is drawn on
+## the land. Only moves when CityLife calls simulate(), so a network client
 ## can show agents by setting position, rotation.y, action_name, extras and tint.
 
 signal stimulus_emitted(kind: StringName, radius: float)
@@ -70,6 +71,7 @@ var _staged_facing: Vector3
 var _staged_arrived: bool = false
 var _trail_left: float = 0.0
 
+var _tilt := Quaternion.IDENTITY
 var _remote_position: Vector3
 var _remote_yaw: float = 0.0
 
@@ -121,6 +123,39 @@ func simulate(delta: float) -> void:
 		State.LEAVING:
 			_step_toward(position + CLIMB, definition.run_speed, delta)
 	_update_action_name()
+
+
+## Puts the figure on the land. Vehicles also tilt with it. Call after moving.
+func stand_on_land(delta: float) -> void:
+	var height: float = _layout.ground_height.call(position.x, position.z)
+	_figure.position.y = height / scale.y
+	if not definition.tags.has(&"vehicle"):
+		return
+	var up: Vector3 = _layout.ground_normal.call(position.x, position.z)
+	var local_up: Vector3 = up.rotated(Vector3.UP, -rotation.y)
+	var tilt := Basis(Quaternion(Vector3.UP, local_up))
+	_tilt = _tilt.slerp(tilt.get_rotation_quaternion(), 1.0 - exp(-10.0 * delta))
+	_figure.quaternion = _tilt
+
+
+## Half width and half length of the shadow below.
+func shadow_size() -> Vector3:
+	var look: FigureLook = definition.looks[agent_id % definition.looks.size()]
+	match look.body:
+		FigureLook.Body.VEHICLE:
+			return Vector3(1.25 * look.scale.x, 1.0, 2.5 * look.scale.z)
+		FigureLook.Body.FOUR_LEGS:
+			return Vector3(0.4 * look.scale.x, 1.0, 0.7 * look.scale.z)
+		FigureLook.Body.BIRD:
+			return Vector3(0.22, 1.0, 0.28) * look.scale
+		FigureLook.Body.THING:
+			return Vector3(0.8, 1.0, 0.8) * look.scale
+	return Vector3(0.4, 1.0, 0.36) * look.scale
+
+
+## Where the agent is seen, for cameras and for things that touch it.
+func drawn_position() -> Vector3:
+	return _layout.on_land(position)
 
 
 ## Lets the agent notice something. source may be null (e.g. caused by a player).
@@ -328,7 +363,7 @@ func _clear_offset(from: Vector3, offset: Vector3) -> Vector3:
 	var flat := Vector3(offset.x, 0, offset.z)
 	if flat.is_zero_approx() or not is_inside_tree():
 		return offset
-	var start: Vector3 = from + Vector3.UP
+	var start: Vector3 = _layout.on_land(from) + Vector3.UP
 	var query := PhysicsRayQueryParameters3D.create(
 		start, start + flat + flat.normalized() * WALL_MARGIN, 1
 	)
@@ -336,6 +371,9 @@ func _clear_offset(from: Vector3, offset: Vector3) -> Vector3:
 	if hit.is_empty():
 		return offset
 	var hit_position: Vector3 = hit["position"]
+	if (hit["normal"] as Vector3).y > 0.6:
+		# Only the land rising, not a wall.
+		return offset
 	var length: float = maxf(start.distance_to(hit_position) - WALL_MARGIN, 0.0)
 	return flat.normalized() * length + Vector3(0, offset.y, 0)
 

@@ -26,6 +26,7 @@ var _retiring: Dictionary[CityAgent, float] = {}
 var _next_agent_id: int = 0
 var _sense_left: float = 0.0
 var _running: bool = false
+var _shadows := CrowdShadows.new()
 
 var _definitions: Array[AgentDefinition] = []
 
@@ -33,10 +34,17 @@ var _definitions: Array[AgentDefinition] = []
 @onready var props: CityProps = $Props
 
 
+func _ready() -> void:
+	add_child(_shadows)
+
+
 func _process(delta: float) -> void:
 	if _running and not simulating:
 		for agent: CityAgent in agents:
 			agent.smooth_remote(delta)
+			agent.stand_on_land(delta)
+	if _running:
+		_shadows.update(agents, layout)
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +52,7 @@ func _physics_process(delta: float) -> void:
 		return
 	for agent: CityAgent in agents:
 		agent.simulate(delta)
+		agent.stand_on_land(delta)
 	director.tick(delta)
 	_tick_retiring(delta)
 	_sense_left -= delta
@@ -58,6 +67,7 @@ func _physics_process(delta: float) -> void:
 func start(city_layout: CityLayout, random_seed: int) -> void:
 	stop()
 	layout = city_layout
+	props.layout = layout
 	_definitions = catalog.all_definitions()
 	rng.seed = random_seed
 	simulating = true
@@ -78,6 +88,7 @@ func start(city_layout: CityLayout, random_seed: int) -> void:
 func start_remote(city_layout: CityLayout) -> void:
 	stop()
 	layout = city_layout
+	props.layout = layout
 	_definitions = catalog.all_definitions()
 	simulating = false
 	_running = true

@@ -9,6 +9,7 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/game/net_player.tscn")
 const BLANK_PHOTO_SIZE := Vector2i(640, 400)
 ## "I'm done taking photos". Added at runtime like the other actions, unless the Input Map has it.
 const ACTION_DONE: StringName = &"photo_done"
+const HIT_NOTICED_RADIUS: float = 14.0  # PLACEHOLDER: value TBD by team
 
 ## Photo phase length, set by the team: 2 minutes.
 @export var photo_seconds: float = 120.0
@@ -41,6 +42,8 @@ var _rankings: Dictionary[int, Array] = {}
 
 @onready var _session: Session = $Session
 @onready var _crowd: CrowdSync = $CrowdSync
+@onready var _life: CityLife = $CityLife
+@onready var _car_hits: CarHits = $CarHits
 @onready var _photo_share: PhotoShare = $PhotoShare
 @onready var _photo_mode: PhotoMode = $PhotoMode
 @onready var _spawner: FusionSpawner = $FusionSpawner
@@ -57,10 +60,13 @@ func _ready() -> void:
 	_add_default_input_actions()
 	_spawner.add_spawnable_scene(PLAYER_SCENE)
 	_spawner.spawned.connect(_on_player_spawned)
-	_crowd.life = $CityLife
+	_crowd.life = _life
+	_car_hits.life = _life
 	_session.joined.connect(_on_joined)
 	_session.left.connect(_on_left)
 	_session.status_changed.connect(_menu.show_status)
+	_session.room_list_changed.connect(_menu.show_rooms)
+	_session.list_connection_changed.connect(_menu.show_list_connection)
 	_session.roster_changed.connect(_on_roster_changed)
 	_session.player_gone.connect(_on_player_gone)
 	_session.host_changed.connect(_on_host_changed)
@@ -70,7 +76,8 @@ func _ready() -> void:
 	_menu.leave_pressed.connect(_session.leave)
 	_pause.leave_pressed.connect(_session.leave)
 	_pause.visibility_changed.connect(_on_pause_toggled)
-	_photo_mode.aiming_changed.connect(_hud.set_aiming)
+	_photo_mode.aiming_changed.connect(_on_aiming_changed)
+	_photo_mode.photo_taken.connect(_hud.flash)
 	_photo_mode.album_changed.connect(_hud.show_album)
 	_photo_share.photo_received.connect(_on_photo_received)
 	_enter_menu("")
@@ -85,6 +92,8 @@ func _process(_delta: float) -> void:
 		Phase.PHOTO:
 			var left: float = _photo_end - Fusion.get_network_time()
 			_hud.set_time_left(left)
+			if is_instance_valid(_player):
+				_hud.set_stamina(_player.stamina, _player.is_exhausted)
 			if left <= 0.0:
 				_begin_headlines(_photo_end + writing_seconds)
 			elif _session.is_host() and _all_have(_photo_done):
@@ -122,6 +131,7 @@ func _enter_menu(message: String) -> void:
 	_end_headlines()
 	_menu_camera.make_current()
 	_menu.show_connect(message)
+	_session.browse()
 
 
 func _enter_lobby() -> void:
@@ -137,7 +147,7 @@ func _enter_lobby() -> void:
 func _refresh_lobby() -> void:
 	_menu.show_lobby(
 		_session.room_code, _session.names, _session.local_id(), _session.is_host(),
-		_session.max_players
+		_session.max_players, _session.is_room_public()
 	)
 
 
@@ -160,13 +170,16 @@ func _begin_photo(round_id: int, player_ids: Array, end_time: float) -> void:
 	_player = _spawner.spawn(PLAYER_SCENE) as NetPlayer
 	_player.position = _spawn_position()
 	_player.display_name = _session.local_name
+	_player.knocked_over.connect(_on_local_player_hit)
+	_car_hits.player = _player
 	_photo_mode.begin(_player)
 
 
 func _spawn_position() -> Vector3:
-	var spawn: Marker3D = $CityMap/PlayerSpawn
+	var spawn: Marker3D = $Town/PlayerSpawn
 	var place: int = maxi(_round_players.find(_session.local_id()), 0)
-	return spawn.position + Vector3(0, 0.1, -place * spawn_spacing)
+	var at: Vector3 = spawn.position + Vector3(place * spawn_spacing, 0, 0)
+	return TownPlan.ground(at.x, at.z, TownPlan.CURB + 0.1)
 
 
 func _end_photo() -> void:
@@ -180,6 +193,7 @@ func _end_photo() -> void:
 		else:
 			_player.queue_free()
 	_player = null
+	_car_hits.player = null
 
 
 func _begin_headlines(writing_end: float) -> void:
@@ -418,6 +432,25 @@ func _on_pause_toggled() -> void:
 		_player.controls_enabled = not _pause.visible
 
 
+func _on_aiming_changed(aiming: bool) -> void:
+	_hud.set_aiming(aiming)
+	if is_instance_valid(_player):
+		_player.sprint_allowed = not aiming
+
+
+func _on_local_player_hit() -> void:
+	_hud.show_message("Ouch!")  # PLACEHOLDER text.
+	Fusion.rpc(_receive_player_hit)
+	_show_hit_to_crowd(_player)
+
+
+## The host's crowd notices a player lying in the street.
+func _show_hit_to_crowd(player: NetPlayer) -> void:
+	if _session.is_host() and _life.is_running():
+		var at: Vector3 = _life.layout.flattened(player.global_position)
+		_life.emit_stimulus(&"spectacle", at, HIT_NOTICED_RADIUS)
+
+
 func _on_headline_submitted(headline: String) -> void:
 	# Kept locally too: if this client becomes the host, it sends everyone's headlines.
 	_texts[_session.local_id()] = headline.replace("\n", " ").left(80)
@@ -470,6 +503,17 @@ func _receive_ranking(round_id: int, ranking: Array) -> void:
 	if round_id == _round_id and not _rankings.has(sender):
 		_rankings[sender] = ranking.filter(func(id: Variant) -> bool: return id is int)
 		_try_add_ranking(sender)
+
+
+@rpc("any_peer", "call_remote")
+func _receive_player_hit() -> void:
+	if phase != Phase.PHOTO:
+		return
+	for child: Node in _players.get_children():
+		var player := child as NetPlayer
+		if player != null and player.owner_id() == Fusion.get_rpc_sender():
+			player.show_stun()
+			_show_hit_to_crowd(player)
 
 
 @rpc("any_peer", "call_remote")

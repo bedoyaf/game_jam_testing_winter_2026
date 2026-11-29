@@ -33,14 +33,15 @@ func start_and_watch(definition: IncidentDefinition) -> void:
 	var incident: Incident = _life.director.active.back()
 	# Look from the side the incident faces, which is open street.
 	var offset: Vector3 = incident.facing * CAMERA_OFFSET.z + Vector3.UP * CAMERA_OFFSET.y
-	_camera.position = incident.location + offset
-	_camera.look_at(incident.location + Vector3.UP)
+	var at: Vector3 = _life.layout.on_land(incident.location)
+	_camera.position = at + offset
+	_camera.look_at(at + Vector3.UP)
 
 
 func _restart() -> void:
-	_life.start(CityMapLayout.build(), randi())
-	_camera.position = Vector3(36, 9, 62)
-	_camera.look_at(Vector3(24, 0, 40))
+	_life.start(TownLayout.build(), randi())
+	_camera.position = Vector3(30, 16, 74)
+	_camera.look_at(Vector3(0, 4, 30))
 
 
 func _add_button(text: String, action: Callable) -> void:

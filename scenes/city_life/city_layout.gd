@@ -6,6 +6,11 @@ enum Network { WALK, ROAD }
 
 const NO_POINT: int = -1
 
+## Agents move on a flat plane; this is how high the land is at (x, z), and its slope.
+## Only drawing and collision use it.
+var ground_height: Callable = func(_x: float, _z: float) -> float: return 0.0
+var ground_normal: Callable = func(_x: float, _z: float) -> Vector3: return Vector3.UP
+
 var _networks: Array[AStar3D] = [AStar3D.new(), AStar3D.new()]
 var _spots: Array[EventSpot] = []
 
@@ -31,6 +36,16 @@ func add_event_spot(
 	position: Vector3, tags: Array[StringName] = [], facing: Vector3 = Vector3.FORWARD
 ) -> void:
 	_spots.append(EventSpot.new(position, tags, facing))
+
+
+## A flat position moved up onto the land.
+func on_land(position: Vector3) -> Vector3:
+	return position + Vector3.UP * float(ground_height.call(position.x, position.z))
+
+
+## The opposite of on_land().
+func flattened(position: Vector3) -> Vector3:
+	return position - Vector3.UP * float(ground_height.call(position.x, position.z))
 
 
 func has_points(network: Network) -> bool:

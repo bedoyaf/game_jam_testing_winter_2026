@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/game/game.gd" id="1_kp23o"]
-[ext_resource type="PackedScene" path="res://scenes/city/city_map.tscn" id="2_5jirj"]
+[ext_resource type="PackedScene" path="res://scenes/town/town.tscn" id="2_5jirj"]
 [ext_resource type="PackedScene" path="res://scenes/city_life/city_life.tscn" id="3_vaxfo"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/city_catalog.tres" id="4_ftsea"]
 [ext_resource type="Script" path="res://scenes/game/session.gd" id="5_otnwt"]
@@ -11,11 +11,17 @@
 [ext_resource type="PackedScene" path="res://scenes/game/game_hud.tscn" id="9_10c2w"]
 [ext_resource type="PackedScene" path="res://scenes/game/game_menu.tscn" id="10_pg2xm"]
 [ext_resource type="PackedScene" path="res://scenes/game/pause_menu.tscn" id="11_gc57s"]
+[ext_resource type="Script" path="res://scenes/style/art_style.gd" id="12_style"]
+[ext_resource type="Script" path="res://scenes/game/car_hits.gd" id="13_hits"]
+[ext_resource type="Script" path="res://scenes/game/menu_camera.gd" id="14_menu"]
 
 [node name="Game" type="Node3D" unique_id=414710713]
 script = ExtResource("1_kp23o")
 
-[node name="CityMap" parent="." unique_id=477377627 instance=ExtResource("2_5jirj")]
+[node name="Town" parent="." instance=ExtResource("2_5jirj")]
+
+[node name="ArtStyle" type="Node" parent="."]
+script = ExtResource("12_style")
 
 [node name="CityLife" parent="." unique_id=1752574620 instance=ExtResource("3_vaxfo")]
 catalog = ExtResource("4_ftsea")
@@ -31,6 +37,9 @@ script = ExtResource("5_otnwt")
 [node name="CrowdSync" type="Node" parent="." unique_id=524260512]
 script = ExtResource("6_3xj4h")
 
+[node name="CarHits" type="Node" parent="."]
+script = ExtResource("13_hits")
+
 [node name="PhotoShare" type="Node" parent="." unique_id=1750282230]
 script = ExtResource("7_5v6r0")
 
@@ -45,6 +54,8 @@ script = ExtResource("8_uyinl")
 
 [node name="MenuCamera" type="Camera3D" parent="." unique_id=62186643]
 transform = Transform3D(0.9264666, -0.0644167, 0.37082365, 0, 0.9852451, 0.17114937, -0.37637705, -0.15856418, 0.9127967, 36, 16, 64)
+far = 500.0
+script = ExtResource("14_menu")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=222144081]
 

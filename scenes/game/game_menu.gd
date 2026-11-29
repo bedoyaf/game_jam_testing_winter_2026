@@ -2,7 +2,7 @@ class_name GameMenu
 extends Control
 ## Title screen and lobby. PLACEHOLDER look and text until the team designs them.
 
-signal host_pressed(player_name: String)
+signal host_pressed(player_name: String, is_public: bool)
 signal join_pressed(code: String, player_name: String)
 signal start_pressed
 signal leave_pressed
@@ -13,6 +13,10 @@ var _busy: bool = false
 @onready var _connect_box: Control = %ConnectBox
 @onready var _name_edit: LineEdit = %NameEdit
 @onready var _host_button: Button = %HostButton
+@onready var _private_button: Button = %PrivateButton
+@onready var _room_list: VBoxContainer = %RoomList
+@onready var _rooms_hint: Label = %RoomsHint
+@onready var _code_caption: Label = %CodeCaption
 @onready var _code_edit: LineEdit = %CodeEdit
 @onready var _join_button: Button = %JoinButton
 @onready var _lobby_box: Control = %LobbyBox
@@ -24,9 +28,11 @@ var _busy: bool = false
 
 
 func _ready() -> void:
+	theme = UiTheme.get_theme()
 	_name_edit.max_length = Session.MAX_NAME_LENGTH
 	_code_edit.max_length = Session.CODE_LENGTH
-	_host_button.pressed.connect(_on_host_pressed)
+	_host_button.pressed.connect(_on_host_pressed.bind(true))
+	_private_button.pressed.connect(_on_host_pressed.bind(false))
 	_join_button.pressed.connect(_on_join_pressed)
 	# Enter in the name field moves on: to Join if a code is typed, otherwise to Host.
 	_name_edit.text_submitted.connect(func(_text: String) -> void: _focus_next_action())
@@ -50,13 +56,19 @@ func show_connect(message: String) -> void:
 
 
 func show_lobby(
-	code: String, names: Dictionary[int, String], local_id: int, is_host: bool, max_players: int = 0
+	code: String, names: Dictionary[int, String], local_id: int, is_host: bool,
+	max_players: int = 0, is_public: bool = false
 ) -> void:
 	show()
 	_connect_box.hide()
 	_lobby_box.show()
 	_set_status("" if is_host else "Waiting for the host to start...")
 	_code_label.text = code
+	# PLACEHOLDER texts.
+	_code_caption.text = (
+		"Public game - anyone can join, or share the code" if is_public
+		else "Private game - share the code with your friends"
+	)
 	if max_players > 0:
 		_players_header.text = "Players (%d/%d)" % [names.size(), max_players]
 	else:
@@ -70,6 +82,28 @@ func show_lobby(
 		_start_button.grab_focus()
 	else:
 		_leave_button.grab_focus()
+
+
+## Fills the list of public games.
+func show_rooms(rooms: Array[Session.RoomInfo]) -> void:
+	for child: Node in _room_list.get_children():
+		child.queue_free()
+	_rooms_hint.visible = rooms.is_empty()
+	_rooms_hint.text = "No public games right now.\nHost one!"
+	for room: Session.RoomInfo in rooms:
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(0, 44)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.text = "%s's game   %d/%d" % [room.host_name, room.players, room.max_players]
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.disabled = _busy
+		button.pressed.connect(_on_room_pressed.bind(room.code))
+		_room_list.add_child(button)
+
+
+func show_list_connection(connected: bool) -> void:
+	show_rooms([])
+	_rooms_hint.text = "Looking for games..." if connected else "Connecting..."
 
 
 func show_status(text: String) -> void:
@@ -86,6 +120,9 @@ func _set_busy(busy: bool) -> void:
 
 func _update_buttons() -> void:
 	_host_button.disabled = _busy
+	_private_button.disabled = _busy
+	for child: Node in _room_list.get_children():
+		(child as Button).disabled = _busy
 	_join_button.disabled = _busy or _code_edit.text.strip_edges().is_empty()
 
 
@@ -109,8 +146,13 @@ func _on_code_changed(text: String) -> void:
 	_update_buttons()
 
 
-func _on_host_pressed() -> void:
-	host_pressed.emit(_name_edit.text)
+func _on_host_pressed(is_public: bool) -> void:
+	host_pressed.emit(_name_edit.text, is_public)
+
+
+func _on_room_pressed(code: String) -> void:
+	if not _busy:
+		join_pressed.emit(code, _name_edit.text)
 
 
 func _on_join_pressed() -> void:

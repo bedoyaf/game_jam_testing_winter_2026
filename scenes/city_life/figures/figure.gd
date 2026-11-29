@@ -134,7 +134,7 @@ func _build_person() -> void:
 	var thick: float = _look.arm_thickness
 	_body = _part(FigureMeshes.person_body(skin, top, hair, thick), _rig, hips)
 	_body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	var shoulder: float = 0.19 + 0.09 * thick
+	var shoulder: float = 0.145 + 0.085 * thick
 	var arm_mesh: Mesh = FigureMeshes.arm(skin, top, thick)
 	_arm_l = _part(arm_mesh, _body, Vector3(-shoulder, 0.56, 0))
 	_arm_r = _part(arm_mesh, _body, Vector3(shoulder, 0.56, 0))
