@@ -1,0 +1,209 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_gv6dw"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_ri7p1"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_kdmii"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/ufo.tres" id="4_37odl"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/alien.tres" id="5_ajg63"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="6_s1cr7"]
+
+[sub_resource type="Resource" id="Resource_sqe5c"]
+script = ExtResource("2_ri7p1")
+role_name = &"ufo"
+kind = 2
+offset = Vector3(0, 3.5, 0)
+action_name = &"swerve"
+
+[sub_resource type="Resource" id="Resource_xgvl5"]
+script = ExtResource("2_ri7p1")
+role_name = &"gawkers"
+target_role = &"ufo"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_jxnfe"]
+script = ExtResource("2_ri7p1")
+role_name = &"snapper"
+target_role = &"ufo"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_gjy46"]
+script = ExtResource("1_gv6dw")
+duration = 14.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_sqe5c"), SubResource("Resource_xgvl5"), SubResource("Resource_jxnfe")])
+stimulus = &"spectacle"
+stimulus_radius = 12.0
+stimulus_role = &"ufo"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_iks62"]
+script = ExtResource("2_ri7p1")
+role_name = &"ufo"
+action_name = &"shake"
+add_extras = Array[StringName]([&"ufo_beam"])
+
+[sub_resource type="Resource" id="Resource_jj8dl"]
+script = ExtResource("2_ri7p1")
+role_name = &"aliens"
+target_role = &"gawkers"
+action_name = &"tpose"
+
+[sub_resource type="Resource" id="Resource_2mqe7"]
+script = ExtResource("1_gv6dw")
+duration = 2.5
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_iks62"), SubResource("Resource_jj8dl")])
+
+[sub_resource type="Resource" id="Resource_6o6xq"]
+script = ExtResource("2_ri7p1")
+role_name = &"ufo"
+action_name = &"swerve"
+remove_extras = Array[StringName]([&"ufo_beam"])
+
+[sub_resource type="Resource" id="Resource_b7ahb"]
+script = ExtResource("2_ri7p1")
+role_name = &"aliens"
+kind = 2
+ring = 3.0
+
+[sub_resource type="Resource" id="Resource_eyopl"]
+script = ExtResource("1_gv6dw")
+ends_on_arrival = true
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_6o6xq"), SubResource("Resource_b7ahb")])
+
+[sub_resource type="Resource" id="Resource_n57qq"]
+script = ExtResource("2_ri7p1")
+role_name = &"aliens"
+action_name = &"squat"
+
+[sub_resource type="Resource" id="Resource_88wp7"]
+script = ExtResource("2_ri7p1")
+role_name = &"gawkers"
+target_role = &"aliens"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_2kugg"]
+script = ExtResource("2_ri7p1")
+role_name = &"snapper"
+kind = 1
+target_role = &"aliens"
+stop_distance = 2.2
+action_name = &"selfie"
+add_extras = Array[StringName]([&"phone"])
+
+[sub_resource type="Resource" id="Resource_d8pgs"]
+script = ExtResource("1_gv6dw")
+duration = 4.0
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_n57qq"), SubResource("Resource_88wp7"), SubResource("Resource_2kugg")])
+stimulus = &"spectacle"
+stimulus_radius = 12.0
+stimulus_role = &"aliens"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_qdh4a"]
+script = ExtResource("2_ri7p1")
+role_name = &"aliens"
+action_name = &"squat"
+drop_prop = &"poop"
+
+[sub_resource type="Resource" id="Resource_iux0e"]
+script = ExtResource("1_gv6dw")
+duration = 2.0
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_qdh4a")])
+
+[sub_resource type="Resource" id="Resource_c8yc3"]
+script = ExtResource("2_ri7p1")
+role_name = &"aliens"
+kind = 2
+run = true
+stop_distance = 0.3
+
+[sub_resource type="Resource" id="Resource_xqdi4"]
+script = ExtResource("2_ri7p1")
+role_name = &"ufo"
+action_name = &"shake"
+add_extras = Array[StringName]([&"ufo_beam"])
+
+[sub_resource type="Resource" id="Resource_wqdva"]
+script = ExtResource("2_ri7p1")
+role_name = &"gawkers"
+target_role = &"aliens"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_88y50"]
+script = ExtResource("1_gv6dw")
+duration = 6.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_c8yc3"), SubResource("Resource_xqdi4"), SubResource("Resource_wqdva")])
+
+[sub_resource type="Resource" id="Resource_q8psg"]
+script = ExtResource("2_ri7p1")
+role_name = &"aliens"
+action_name = &"hidden"
+
+[sub_resource type="Resource" id="Resource_l3tqs"]
+script = ExtResource("1_gv6dw")
+duration = 1.5
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_q8psg")])
+
+[sub_resource type="Resource" id="Resource_v118k"]
+script = ExtResource("2_ri7p1")
+role_name = &"ufo"
+kind = 2
+run = true
+offset = Vector3(0, 45, 0)
+action_name = &"swerve"
+remove_extras = Array[StringName]([&"ufo_beam"])
+
+[sub_resource type="Resource" id="Resource_7duoy"]
+script = ExtResource("2_ri7p1")
+role_name = &"gawkers"
+target_role = &"ufo"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_02eo3"]
+script = ExtResource("2_ri7p1")
+role_name = &"snapper"
+target_role = &"ufo"
+action_name = &"laugh"
+
+[sub_resource type="Resource" id="Resource_g6fvr"]
+script = ExtResource("1_gv6dw")
+duration = 7.0
+actions = Array[ExtResource("2_ri7p1")]([SubResource("Resource_v118k"), SubResource("Resource_7duoy"), SubResource("Resource_02eo3")])
+
+[sub_resource type="Resource" id="Resource_ah6kb"]
+script = ExtResource("3_kdmii")
+role_name = &"ufo"
+source = 1
+definition = ExtResource("4_37odl")
+spawn_offset = Vector3(0, 35, 0)
+
+[sub_resource type="Resource" id="Resource_e5vg5"]
+script = ExtResource("3_kdmii")
+role_name = &"gawkers"
+count = 2
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_mkgi7"]
+script = ExtResource("3_kdmii")
+role_name = &"snapper"
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_2iyyb"]
+script = ExtResource("3_kdmii")
+role_name = &"aliens"
+source = 1
+count = 2
+definition = ExtResource("5_ajg63")
+spawn_ring = 0.7
+join_phase = 1
+
+[resource]
+script = ExtResource("6_s1cr7")
+id = &"32_alien_toilet_break"
+cooldown = 60.0
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 30.0
+roles = Array[ExtResource("3_kdmii")]([SubResource("Resource_ah6kb"), SubResource("Resource_e5vg5"), SubResource("Resource_mkgi7"), SubResource("Resource_2iyyb")])
+phases = Array[ExtResource("1_gv6dw")]([SubResource("Resource_gjy46"), SubResource("Resource_2mqe7"), SubResource("Resource_eyopl"), SubResource("Resource_d8pgs"), SubResource("Resource_iux0e"), SubResource("Resource_88y50"), SubResource("Resource_l3tqs"), SubResource("Resource_g6fvr")])

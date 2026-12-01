@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_w4pxp"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_pskap"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_s85lm"]
+
+[sub_resource type="Resource" id="Resource_lky3y"]
+script = ExtResource("1_w4pxp")
+scale = Vector3(0.8, 0.8, 0.8)
+skin = Color(0.55, 0.85, 0.45, 1)
+top = Color(0.75, 0.78, 0.82, 1)
+bottom = Color(0.75, 0.78, 0.82, 1)
+hair = Color(0.55, 0.85, 0.45, 1)
+extras = Array[StringName]([&"alien_head"])
+
+[resource]
+script = ExtResource("3_s85lm")
+id = &"alien"
+tags = Array[StringName]([&"alien"])
+looks = Array[ExtResource("1_w4pxp")]([SubResource("Resource_lky3y")])
+walk_speed = 1.4
+run_speed = 3.5

@@ -26,6 +26,8 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 - 5 city incidents requested by bedoyaf-admin (granny under roots, bird bomber, "Stop protests!" protester, smoking horse, costume mascot dance): props, poses, agent and incident data (Claude Code)
 - Main menu layout/usability polish: sections, bigger controls, room code entry, player count, focus/Enter handling (Claude Code)
 - Player model and animation polish (with Jaromir's OK): code-built potato reporter model, per-player accent colours, walk/idle animation; NPC pose blending and softer walk (Claude Code)
+- Game name "Clickbait Battle" in project/menu; curb collision fix (player rolls over 15 cm curbs at any speed/angle); incidents 32 alien toilet break and 33 mayor kidnapping (Claude Code)
+- Build pipeline: GitHub Actions workflow `.github/workflows/release.yml` (Godot headless web export, GitHub Releases, itch.io via butler) (Claude Code)
 
 ## AI-generated assets
 *(List any here, with the tool used, if the jam rules allow them.)*
@@ -36,3 +38,4 @@ Each dev's Claude adds entries **only under its own dev's heading**, one short l
 - City life figures, animals, vehicles, props and poses (`scenes/city_life/`): built by Claude Code from primitive meshes, on request by rolloj.
 - New city life props, figures and poses for incidents 27–31 (tree with roots, protest sign, horse cigarette and smoke, costume mascot, bird splat): built by Claude Code from primitive meshes, on request by bedoyaf-admin. The mascot is an original placeholder design, not any brand's mascot.
 - Player character model rebuild (`scenes/player/player_model.gd`): built by Claude Code from primitive meshes on request by bedoyaf-admin, keeping Jaromir's design (white potato, top hat, stick limbs, phone) and adding a PRESS card, a tie and per-player accent colours (PLACEHOLDER colours).
+- Props and figures for incidents 32–33 (UFO, tractor beam, alien head, kidnapper balaclava, mayor's chain of office, getaway van colours): built by Claude Code from primitive meshes on request by bedoyaf-admin (PLACEHOLDER designs).

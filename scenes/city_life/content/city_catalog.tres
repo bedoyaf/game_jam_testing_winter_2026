@@ -38,7 +38,9 @@
 [ext_resource type="Resource" path="res://scenes/city_life/content/agents/dog.tres" id="32_d7jos"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/incidents/31_mascot_dance.tres" id="32_lk54t"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/agents/pigeon.tres" id="33_d7nka"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/incidents/32_alien_toilet_break.tres" id="33_i16br"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/agents/car.tres" id="34_ahdbn"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/incidents/33_mayor_kidnapping.tres" id="34_jwq7g"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/agents/taxi.tres" id="35_0oepl"]
 [ext_resource type="Resource" path="res://scenes/city_life/content/agents/colossal_ass.tres" id="36_x12ig"]
 [ext_resource type="Script" path="res://scenes/city_life/data/city_catalog.gd" id="37_fo5r0"]
@@ -86,4 +88,4 @@ count = 1
 [resource]
 script = ExtResource("37_fo5r0")
 population = Array[ExtResource("28_fk3c6")]([SubResource("Resource_bdpho"), SubResource("Resource_5y2cv"), SubResource("Resource_pcf3x"), SubResource("Resource_07clu"), SubResource("Resource_fj2o5"), SubResource("Resource_4rjnr"), SubResource("Resource_eiufu"), SubResource("Resource_qnpv5")])
-incidents = Array[ExtResource("1_w4q5k")]([ExtResource("2_bplbj"), ExtResource("3_8njb2"), ExtResource("4_2m5l6"), ExtResource("5_7aneb"), ExtResource("6_syyyj"), ExtResource("7_auvem"), ExtResource("8_i16br"), ExtResource("9_jwq7g"), ExtResource("10_lk54t"), ExtResource("11_d3gym"), ExtResource("12_kwgex"), ExtResource("13_qmxhj"), ExtResource("14_lssja"), ExtResource("15_gjlol"), ExtResource("16_1t382"), ExtResource("17_0c2fq"), ExtResource("18_h0k3x"), ExtResource("19_apohx"), ExtResource("20_hkwiw"), ExtResource("21_r6a31"), ExtResource("22_squr5"), ExtResource("23_s7yjc"), ExtResource("24_432ar"), ExtResource("25_yd5eg"), ExtResource("26_850q5"), ExtResource("27_35uly"), ExtResource("28_syyyj"), ExtResource("29_auvem"), ExtResource("30_i16br"), ExtResource("31_jwq7g"), ExtResource("32_lk54t")])
+incidents = Array[ExtResource("1_w4q5k")]([ExtResource("2_bplbj"), ExtResource("3_8njb2"), ExtResource("4_2m5l6"), ExtResource("5_7aneb"), ExtResource("6_syyyj"), ExtResource("7_auvem"), ExtResource("8_i16br"), ExtResource("9_jwq7g"), ExtResource("10_lk54t"), ExtResource("11_d3gym"), ExtResource("12_kwgex"), ExtResource("13_qmxhj"), ExtResource("14_lssja"), ExtResource("15_gjlol"), ExtResource("16_1t382"), ExtResource("17_0c2fq"), ExtResource("18_h0k3x"), ExtResource("19_apohx"), ExtResource("20_hkwiw"), ExtResource("21_r6a31"), ExtResource("22_squr5"), ExtResource("23_s7yjc"), ExtResource("24_432ar"), ExtResource("25_yd5eg"), ExtResource("26_850q5"), ExtResource("27_35uly"), ExtResource("28_syyyj"), ExtResource("29_auvem"), ExtResource("30_i16br"), ExtResource("31_jwq7g"), ExtResource("32_lk54t"), ExtResource("33_i16br"), ExtResource("34_jwq7g")])

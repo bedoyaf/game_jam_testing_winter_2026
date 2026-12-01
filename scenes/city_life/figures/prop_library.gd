@@ -19,6 +19,10 @@ const PROTEST_SIGN_TEXT: String = "Stop protests!"
 # PLACEHOLDER: mascot costume colours, an original design until the team restyles it.
 const MASCOT_FUR := Color(0.98, 0.55, 0.12)
 const MASCOT_BELLY := Color(1.0, 0.88, 0.6)
+# PLACEHOLDER colours for the alien incident.
+const ALIEN_SKIN := Color(0.55, 0.85, 0.45)
+const UFO_METAL := Color(0.72, 0.75, 0.8)
+const GOLD := Color(0.95, 0.75, 0.2)
 
 const _SLOTS: Dictionary[StringName, Slot] = {
 	&"huge_ass": Slot.BODY, &"underpants": Slot.BODY, &"censor": Slot.BODY,
@@ -26,7 +30,8 @@ const _SLOTS: Dictionary[StringName, Slot] = {
 	&"veil": Slot.BODY, &"dress": Slot.BODY, &"trenchcoat": Slot.BODY, &"tears": Slot.BODY,
 	&"vomit_stream": Slot.BODY, &"bow_tie": Slot.BODY, &"collar": Slot.BODY, &"hearts": Slot.BODY,
 	&"granny": Slot.BODY, &"cigarette": Slot.BODY, &"mascot_costume": Slot.BODY,
-	&"head_splat": Slot.BODY,
+	&"head_splat": Slot.BODY, &"ufo_beam": Slot.BODY, &"alien_head": Slot.BODY,
+	&"balaclava": Slot.BODY, &"mayor_chain": Slot.BODY,
 	&"kebab": Slot.HAND, &"sandwich": Slot.HAND, &"phone": Slot.HAND, &"handbag": Slot.HAND,
 	&"flat_sign": Slot.HAND, &"money": Slot.HAND, &"camera": Slot.HAND, &"baton": Slot.HAND,
 	&"protest_sign": Slot.HAND,
@@ -41,8 +46,9 @@ const KINDS: Array[StringName] = [
 	&"pee_puddle", &"blue_puddle", &"gull_splat", &"sewage", &"dropped_sandwich",
 	# Added later: always append, never reorder (other clients decode by position).
 	&"root_tree", &"protest_sign", &"cigarette", &"smoke_cloud", &"mascot_costume", &"head_splat",
+	&"ufo", &"ufo_beam", &"alien_head", &"balaclava", &"mayor_chain",
 ]
-const _SEE_THROUGH: Array[StringName] = [&"gas_cloud", &"smoke_cloud"]
+const _SEE_THROUGH: Array[StringName] = [&"gas_cloud", &"smoke_cloud", &"ufo_beam"]
 
 static var _cache: Dictionary[StringName, Mesh] = {}
 
@@ -249,6 +255,37 @@ static func _build(kind: StringName) -> MeshBuilder:
 			b.ball(Vector3(-0.05, 1.0, 0.04), Vector3(0.12, 0.08, 0.12), splat)
 			for drip: Vector3 in [Vector3(0.1, 0.86, -0.155), Vector3(-0.09, 0.89, -0.155), Vector3(0.155, 0.88, 0.02)]:
 				b.box(drip, Vector3(0.035, 0.16, 0.02), splat)
+		&"ufo":
+			# A flying saucer, its centre at the origin. PLACEHOLDER design.
+			b.ball(Vector3.ZERO, Vector3(3.6, 0.55, 3.6), UFO_METAL)
+			b.ball(Vector3(0, -0.12, 0), Vector3(2.2, 0.4, 2.2), UFO_METAL.darkened(0.3))
+			b.ball(Vector3(0, 0.3, 0), Vector3(1.3, 0.9, 1.3), Color(0.6, 0.95, 0.9))
+			for i: int in 10:
+				var around := Vector3(0, 0, 1.62).rotated(Vector3.UP, TAU * i / 10.0)
+				b.ball(around, Vector3(0.18, 0.18, 0.18), Color(1.0, 0.9, 0.3))
+		&"ufo_beam":
+			# A see-through cone from the saucer down to the ground (it hovers about 3.5 m up).
+			b.tube(Vector3(0, -1.8, 0), 1.5, 0.6, 3.5, Color(0.65, 1.0, 0.6))
+		&"alien_head":
+			# Big bald head over a person's head; skin and hair should be ALIEN_SKIN too.
+			b.ball(Vector3(0, 0.84, 0), Vector3(0.5, 0.58, 0.48), ALIEN_SKIN)
+			for side: float in [-1.0, 1.0]:
+				b.ball(Vector3(side * 0.1, 0.84, -0.215), Vector3(0.15, 0.1, 0.06), Color(0.05, 0.05, 0.08))
+			b.box(Vector3(0, 0.67, -0.2), Vector3(0.08, 0.015, 0.02), Color(0.2, 0.35, 0.15))
+		&"balaclava":
+			b.box(Vector3(0, 0.79, 0), Vector3(0.3, 0.33, 0.3), Color(0.07, 0.07, 0.08))
+			b.box(Vector3(0, 0.8, -0.152), Vector3(0.2, 0.07, 0.01), Color.WHITE)
+			for side: float in [-1.0, 1.0]:
+				b.box(Vector3(side * 0.06, 0.8, -0.158), Vector3(0.035, 0.045, 0.01), Color.BLACK)
+		&"mayor_chain":
+			# Chain of office: gold links over the shoulders down to a medallion.
+			for i: int in 9:
+				var t: float = i / 8.0
+				var x: float = lerpf(-0.15, 0.15, t)
+				var y: float = 0.42 + 0.17 * pow(absf(t * 2.0 - 1.0), 1.5)
+				b.ball(Vector3(x, y, -0.16), Vector3(0.05, 0.05, 0.03), GOLD)
+			b.tube(Vector3(0, 0.36, -0.165), 0.065, 0.065, 0.02, GOLD, Vector3(PI / 2, 0, 0))
+			b.ball(Vector3(0, 0.36, -0.18), Vector3(0.05, 0.05, 0.01), Color(0.8, 0.15, 0.15))
 		_:
 			push_warning("PropLibrary has no '%s'." % kind)
 			b.box(Vector3(0, 0.5, 0), Vector3.ONE, Color.MAGENTA)

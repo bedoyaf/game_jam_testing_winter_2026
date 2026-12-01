@@ -32,7 +32,7 @@ theme_override_constants/separation = 14
 [node name="Title" type="Label" parent="Center/Panel/Margin/Box" unique_id=1324671543]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "TODO TEXT: game title"
+text = "Clickbait Battle"
 horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Center/Panel/Margin/Box" unique_id=312280636]

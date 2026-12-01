@@ -1,3 +1,5 @@
+# Clickbait Battle
+
 Multiplayer game where the player (a journalist) is running around in some urban/city environment, and trying to capture the most unhinged photo.
 
 The city will be procedurally generated, and there will be people, animals, and vehicles moving around, creating interesting and chaotic interactions. The player will have about 5 minutes to capture the most interesting scene, and write the most attention-grabbing clickbait headline.

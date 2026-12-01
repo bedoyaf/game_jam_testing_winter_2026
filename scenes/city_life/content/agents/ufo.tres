@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AgentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/figures/figure_look.gd" id="1_nacbw"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_reaction.gd" id="2_cvqoi"]
+[ext_resource type="Script" path="res://scenes/city_life/data/agent_definition.gd" id="3_gtlhu"]
+
+[sub_resource type="Resource" id="Resource_712b6"]
+script = ExtResource("1_nacbw")
+body = 4
+thing = &"ufo"
+
+[resource]
+script = ExtResource("3_gtlhu")
+id = &"ufo"
+tags = Array[StringName]([&"thing", &"ufo"])
+looks = Array[ExtResource("1_nacbw")]([SubResource("Resource_712b6")])
+flies = true
+walk_speed = 4.0
+run_speed = 9.0

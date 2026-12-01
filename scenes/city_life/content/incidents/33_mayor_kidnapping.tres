@@ -1,0 +1,195 @@
+[gd_resource type="Resource" script_class="IncidentDefinition" format=3]
+
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_phase.gd" id="1_csp5p"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_action.gd" id="2_u4h6l"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_role.gd" id="3_dvpsh"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/mayor.tres" id="4_e5exg"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/kidnapper.tres" id="5_o62mp"]
+[ext_resource type="Resource" path="res://scenes/city_life/content/agents/getaway_van.tres" id="6_32j68"]
+[ext_resource type="Script" path="res://scenes/city_life/data/incident_definition.gd" id="7_th11b"]
+
+[sub_resource type="Resource" id="Resource_rqwyk"]
+script = ExtResource("2_u4h6l")
+role_name = &"mayor"
+target_role = &"crowd"
+action_name = &"preach"
+
+[sub_resource type="Resource" id="Resource_nnbkd"]
+script = ExtResource("2_u4h6l")
+role_name = &"crowd"
+kind = 2
+stop_distance = 0.4
+offset = Vector3(0, 0, 2.6)
+ring = 1.6
+
+[sub_resource type="Resource" id="Resource_aq5qa"]
+script = ExtResource("1_csp5p")
+duration = 10.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_u4h6l")]([SubResource("Resource_rqwyk"), SubResource("Resource_nnbkd")])
+
+[sub_resource type="Resource" id="Resource_3y171"]
+script = ExtResource("2_u4h6l")
+role_name = &"mayor"
+target_role = &"crowd"
+action_name = &"preach"
+
+[sub_resource type="Resource" id="Resource_wmnsn"]
+script = ExtResource("2_u4h6l")
+role_name = &"crowd"
+target_role = &"mayor"
+action_name = &"cheer"
+
+[sub_resource type="Resource" id="Resource_0nlut"]
+script = ExtResource("2_u4h6l")
+role_name = &"kidnappers"
+kind = 1
+target_role = &"mayor"
+run = true
+stop_distance = 0.5
+ring = 0.75
+
+[sub_resource type="Resource" id="Resource_fyfdi"]
+script = ExtResource("2_u4h6l")
+role_name = &"van"
+kind = 2
+stop_distance = 1.0
+offset = Vector3(0, 0, -5.5)
+
+[sub_resource type="Resource" id="Resource_uusgl"]
+script = ExtResource("1_csp5p")
+duration = 12.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_u4h6l")]([SubResource("Resource_3y171"), SubResource("Resource_wmnsn"), SubResource("Resource_0nlut"), SubResource("Resource_fyfdi")])
+
+[sub_resource type="Resource" id="Resource_dxaon"]
+script = ExtResource("2_u4h6l")
+role_name = &"mayor"
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_jtc63"]
+script = ExtResource("2_u4h6l")
+role_name = &"kidnappers"
+target_role = &"mayor"
+action_name = &"push"
+
+[sub_resource type="Resource" id="Resource_p851l"]
+script = ExtResource("2_u4h6l")
+role_name = &"crowd"
+target_role = &"mayor"
+action_name = &"shock"
+
+[sub_resource type="Resource" id="Resource_n7q87"]
+script = ExtResource("1_csp5p")
+duration = 2.5
+actions = Array[ExtResource("2_u4h6l")]([SubResource("Resource_dxaon"), SubResource("Resource_jtc63"), SubResource("Resource_p851l")])
+stimulus = &"spectacle"
+stimulus_radius = 12.0
+stimulus_role = &"mayor"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_d2hhp"]
+script = ExtResource("2_u4h6l")
+role_name = &"mayor"
+kind = 1
+target_role = &"van"
+run = true
+stop_distance = 1.3
+action_name = &"flail"
+
+[sub_resource type="Resource" id="Resource_viuja"]
+script = ExtResource("2_u4h6l")
+role_name = &"kidnappers"
+kind = 1
+target_role = &"mayor"
+run = true
+stop_distance = 0.4
+ring = 0.7
+
+[sub_resource type="Resource" id="Resource_1asad"]
+script = ExtResource("2_u4h6l")
+role_name = &"crowd"
+target_role = &"mayor"
+action_name = &"point"
+
+[sub_resource type="Resource" id="Resource_55ygv"]
+script = ExtResource("1_csp5p")
+duration = 8.0
+ends_on_arrival = true
+actions = Array[ExtResource("2_u4h6l")]([SubResource("Resource_d2hhp"), SubResource("Resource_viuja"), SubResource("Resource_1asad")])
+
+[sub_resource type="Resource" id="Resource_bwqc2"]
+script = ExtResource("2_u4h6l")
+role_name = &"mayor"
+action_name = &"hidden"
+
+[sub_resource type="Resource" id="Resource_ycae5"]
+script = ExtResource("2_u4h6l")
+role_name = &"kidnappers"
+action_name = &"hidden"
+
+[sub_resource type="Resource" id="Resource_xpufy"]
+script = ExtResource("1_csp5p")
+duration = 1.0
+actions = Array[ExtResource("2_u4h6l")]([SubResource("Resource_bwqc2"), SubResource("Resource_ycae5")])
+
+[sub_resource type="Resource" id="Resource_cy782"]
+script = ExtResource("2_u4h6l")
+role_name = &"van"
+kind = 5
+run = true
+
+[sub_resource type="Resource" id="Resource_i6wr2"]
+script = ExtResource("2_u4h6l")
+role_name = &"crowd"
+target_role = &"van"
+action_name = &"cry"
+
+[sub_resource type="Resource" id="Resource_x8cyb"]
+script = ExtResource("1_csp5p")
+duration = 8.0
+actions = Array[ExtResource("2_u4h6l")]([SubResource("Resource_cy782"), SubResource("Resource_i6wr2")])
+stimulus = &"spectacle"
+stimulus_radius = 12.0
+stimulus_role = &"van"
+stimulus_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_bww1l"]
+script = ExtResource("3_dvpsh")
+role_name = &"mayor"
+source = 1
+definition = ExtResource("4_e5exg")
+spawn_offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="Resource_lg6yd"]
+script = ExtResource("3_dvpsh")
+role_name = &"crowd"
+count = 3
+required_tags = Array[StringName]([&"person"])
+
+[sub_resource type="Resource" id="Resource_xhpf1"]
+script = ExtResource("3_dvpsh")
+role_name = &"kidnappers"
+source = 1
+count = 2
+definition = ExtResource("5_o62mp")
+spawn_distance = 12.0
+join_phase = 1
+
+[sub_resource type="Resource" id="Resource_qo6yl"]
+script = ExtResource("3_dvpsh")
+role_name = &"van"
+source = 1
+definition = ExtResource("6_32j68")
+spawn_distance = 30.0
+join_phase = 1
+
+[resource]
+script = ExtResource("7_th11b")
+id = &"33_mayor_kidnapping"
+cooldown = 60.0
+location = 1
+spot_tags = Array[StringName]([&"plaza"])
+recruit_radius = 30.0
+roles = Array[ExtResource("3_dvpsh")]([SubResource("Resource_bww1l"), SubResource("Resource_lg6yd"), SubResource("Resource_xhpf1"), SubResource("Resource_qo6yl")])
+phases = Array[ExtResource("1_csp5p")]([SubResource("Resource_aq5qa"), SubResource("Resource_uusgl"), SubResource("Resource_n7q87"), SubResource("Resource_55ygv"), SubResource("Resource_xpufy"), SubResource("Resource_x8cyb")])
